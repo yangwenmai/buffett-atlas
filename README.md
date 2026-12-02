@@ -4,7 +4,7 @@
 
 本仓库是唯一数据源头。整理、修订和引用都以这里的 Markdown 为准。渲染层使用 Grok Bot Pages：把仓库里的条目做成可读的页面，而不是反过来把页面当作档案。
 
-计划中的公开仓库地址是 `https://github.com/yangwenmai/buffett-atlas`。在仓库所有者于 GitHub 上新建这个公开仓库之前，本目录只是本地骨架，远程仓库尚不存在。
+公开仓库地址：`https://github.com/yangwenmai/buffett-atlas`（已在 GitHub 上建立）。
 
 ## 这份库里有什么
 
@@ -29,23 +29,30 @@ buffett-atlas/
 └── parts/
     ├── timeline/
     │   ├── README.md
+    │   ├── SOURCES.md
     │   └── timeline.md
     ├── investments/
     │   ├── README.md
+    │   ├── INDEX.md
     │   ├── _template.md
     │   └── companies/
     ├── letters/
     │   ├── README.md
+    │   ├── INDEX.md
     │   └── years/
     ├── people/
     │   ├── README.md
+    │   ├── INDEX.md
     │   ├── _template.md
     │   └── profiles/
     ├── network/
     │   ├── README.md
-    │   └── network.md
+    │   ├── SOURCES.md
+    │   ├── network.md
+    │   └── network.json
     └── talks/
         ├── README.md
+        ├── INDEX.md
         ├── _template.md
         └── events/
 ```

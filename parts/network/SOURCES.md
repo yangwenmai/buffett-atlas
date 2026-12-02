@@ -25,6 +25,10 @@
 | Taylor Morrison Form 8-K（2026-05-31签署并购协议） | 每股现金 72.50 美元；合并完成后 Taylor Morrison 成为伯克希尔全资子公司 | https://www.sec.gov/Archives/edgar/data/1562476/000119312526249694/d111152d8k.htm |
 | Berkshire与Taylor Morrison交割新闻稿（2026-07-24） | 双方联合新闻稿：2026-07-24 完成收购，股权对价约 68 亿美元，企业价值约 85 亿美元 | https://investors.taylormorrison.com/news-and-events/news/news-details/2026/Berkshire-Hathaway-Completes-Acquisition-of-Taylor-Morrison/default.aspx |
 | Berkshire Form 10-Q，期间截至2026-06-30（2026-08-08签字） | 确认 OxyChem 现金对价约 94 亿美元（含交割后调整）；Taylor Morrison 于 2026-07-22 获股东批准、2026-07-24 交割，现金对价约 68 亿美元；由 Charles C. Chang 以 Senior Vice President and Principal Financial Officer 签字 | https://www.sec.gov/Archives/edgar/data/1067983/000119312526341032/brka-20260630.htm |
+| 2026-09-18 官方新闻稿及致股东信 | 巴菲特改任名誉董事长、留任董事；Howard G. Buffett 任董事长 | https://berkshirehathaway.com/news/sep1826.pdf |
+| 2026-12-01 官方公告（附 Greg Abel 悼文） | 宣布名誉董事长 Warren E. Buffett 去世，享年 96 岁；悼文点名 Ben Graham、Joe Rosenfield、Tom Murphy、Don Keough、Sandy Gottesman、Walter Scott Jr. | https://www.berkshirehathaway.com/dec0126.pdf |
+| 1977–2025 年股东信（第二轮人物与历史持仓节点） | 人物节点与历史持仓节点的出处，逐条写在节点 `sources` 字段 | https://www.berkshirehathaway.com/letters/letters.html |
+| Form 13F-HR 各季度（第二轮） | 富国银行、IBM、航空股、宝洁的退出季度；达美 2026 年再现 | SEC EDGAR，CIK 0001067983 |
 
 年报与 10-K 的索引页：https://www.berkshirehathaway.com/2025ar/linksannual25.html
 

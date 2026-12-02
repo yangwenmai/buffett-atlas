@@ -25,6 +25,11 @@ network_id: "ajit-jain"
 ## 已知交集
 
 - **1985 / 1986**：据 2009 年股东信，一个星期六走进奥马哈办公室（信中作 1985 年）；公告与较晚的信多写 1986 年加入。（[2009 年股东信](https://www.berkshirehathaway.com/letters/2009ltr.pdf)；[2018-01-10 公告](https://www.berkshirehathaway.com/news/jan1018.pdf)）
+- **1985 还是 1986（第二轮逐封核对，仍未定）**：巴菲特本人的股东信两种写法都有，而且同一个「星期六走进办公室」的故事在不同年份配了不同年份：
+  - 写 1986：2001 年信「since he came with us in 1986」；2007 年信「Since joining Berkshire in 1986」；2008 年信「Ajit came to Berkshire in 1986」；2015、2016 年信「When Ajit entered Berkshire’s office on a Saturday in 1986」；2023 年信「had not joined Berkshire in 1986」。
+  - 写 1985：2009 年信「on a Saturday in 1985」；2010 年信「From a standing start in 1985」及「Ajit in 1985」；2011、2012、2013 年信「From a standing start in 1985」。
+  - 当时的信：1985、1986、1987 年信未提他的名字；最早点名是 1988 年信（与 Dinos Iordanou 等并列为 National Indemnity 管理团队）。
+  - 能定下来的一手来源：伯克希尔或 National Indemnity 的雇用记录，或 1985–1986 年的内部任命文件；这些本稿都拿不到。在此之前两种年份并列，不改写。
 - **1990–2000 年代**：在几乎每年的股东信里，巴菲特都单独评价其承保纪律与为伯克希尔创造的浮存金。
 - **2018-01-09**：当选董事，任保险业务副主席。
 - **2023 年股东信**：回顾 1986 年加入对保险业务的决定性意义。

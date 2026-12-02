@@ -2,11 +2,11 @@
   "meta": {
     "title": "伯克希尔投资机构关系网（初稿）",
     "as_of_primary": "2025-12-31",
-    "as_of_subsequent_events": "2026-07-24",
+    "as_of_subsequent_events": "2026-12-01",
     "currency": "USD millions unless noted",
-    "node_count": 124,
-    "edge_count": 169,
-    "notes": "经营子公司若官方未写明 wholly-owned/100%，关系类型用「控股」而非「全资控股」。业务分组边不是法律控股链条。公开持仓节点不是逐笔投资档案。完整来源见 SOURCES.md。",
+    "node_count": 151,
+    "edge_count": 203,
+    "notes": "经营子公司若官方未写明 wholly-owned/100%，关系类型用「控股」而非「全资控股」。业务分组边不是法律控股链条。公开持仓节点不是逐笔投资档案。完整来源见 SOURCES.md。 第二轮（2026-12-02）补入历史持仓与人物节点，均标「历史」或写明时点，不代表2025-12-31仍持有。",
     "source_labels": {
       "ceo": "2025年报CEO信函",
       "a2": "2025年报附录A-2经营公司",
@@ -39,8 +39,8 @@
       "id": "warren-buffett",
       "name": "Warren E. Buffett（沃伦·巴菲特）",
       "type": "人物",
-      "description": "伯克希尔董事会主席、前任首席执行官。2025年报CEO信函写明其仍任主席，每周五天在办公室，并继续参与保险承保、非保险业务与资本配置（含股票投资）。",
-      "sources": "2025年报CEO信函；2025年报内封「董事与高管」"
+      "description": "2025年报时点：伯克希尔董事会主席、前任首席执行官，CEO信函写明其仍任主席、每周五天在办公室，并继续参与保险承保、非保险业务与资本配置（含股票投资）。期后：2026-09-18起改任名誉董事长（Chairman Emeritus），仍为董事，Howard G. Buffett 任董事长；2026-12-01去世，享年96岁（伯克希尔官方公告）。生日1930-08-30（2013年信「August 30, 1983 – my birthday」与2015年信「August 30, 2030 – my 100th birthday」）。",
+      "sources": "2025年报CEO信函；2025年报内封「董事与高管」；2026-09-18官方新闻稿（sep1826.pdf）；2026-12-01官方公告（dec0126.pdf）；2013、2015年股东信"
     },
     {
       "id": "greg-abel",
@@ -51,7 +51,7 @@
     },
     {
       "id": "ajit-jain",
-      "name": "Ajit Jain（阿吉特·贾恩）",
+      "name": "Ajit Jain（阿吉特·贾殷）",
       "type": "人物",
       "description": "伯克希尔副主席，分管保险业务（Vice Chairman – Insurance Operations）。",
       "sources": "2025年报内封「董事与高管」；2025年报CEO信函"
@@ -895,6 +895,195 @@
       "type": "公司",
       "description": "澳大利亚、新西兰及其他亚太地区的综合保险公司。NICO Group 与其有20%成数分保协议，于2029-12-31到期。此为再保险合约关系，不是股权关系。",
       "sources": "2025 Form 10-K Item 1"
+    },
+    {
+      "id": "charlie-munger",
+      "name": "Charles T. Munger（查理·芒格）",
+      "type": "人物",
+      "description": "巴菲特数十年的业务合伙人、伯克希尔副主席。2023-11-28去世（2023年股东信：距100岁生日只差33天）。人物档案：parts/people/profiles/charlie-munger.md。",
+      "sources": "2023年股东信"
+    },
+    {
+      "id": "benjamin-graham",
+      "name": "Benjamin Graham（本杰明·格雷厄姆）",
+      "type": "人物",
+      "description": "巴菲特的老师；《聪明的投资者》《证券分析》作者。巴菲特1954年起在其 Graham-Newman Corp. 工作，1956年春离开（1988、2001年股东信）。",
+      "sources": "1988年股东信；2001年股东信；2013年股东信"
+    },
+    {
+      "id": "bill-gates",
+      "name": "Bill Gates（比尔·盖茨）",
+      "type": "人物",
+      "description": "巴菲特在股东信中称为朋友。2006-06-26巴菲特致盖茨基金会函，承诺分年捐赠伯克希尔B股。曾任伯克希尔董事，任期本图尚未逐年核实。",
+      "sources": "2006-06-26致比尔及梅琳达·盖茨基金会函"
+    },
+    {
+      "id": "todd-combs",
+      "name": "Todd Combs（托德·库姆斯）",
+      "type": "人物",
+      "description": "2010年起伯克希尔投资经理（2010-10-25公告）。2025年报CEO信函写其原负责的部分组合已由泰德·韦施勒管理（见 ted-weschler 节点）。",
+      "sources": "2010-10-25公告；2010年股东信；2025年报CEO信函"
+    },
+    {
+      "id": "katharine-graham",
+      "name": "Katharine Graham（凯瑟琳·格雷厄姆）",
+      "type": "人物",
+      "description": "华盛顿邮报公司长期管理者。伯克希尔1973年买入该公司股份；巴菲特曾任该公司董事，因 Capital Cities 交易于1986年初离任（1985年股东信）。",
+      "sources": "1985年股东信；1988年股东信"
+    },
+    {
+      "id": "rose-blumkin",
+      "name": "Rose Blumkin（罗丝·布拉姆金）",
+      "type": "人物",
+      "description": "1937年用500美元创办内布拉斯加家具城；1983年把多数股权卖给伯克希尔后继续经营。",
+      "sources": "1983年股东信；1993年股东信"
+    },
+    {
+      "id": "thomas-murphy",
+      "name": "Thomas S. Murphy（汤姆·墨菲）",
+      "type": "人物",
+      "description": "Capital Cities/ABC 的长期管理者；巴菲特多次称为管理上的老师。2003年受邀出任伯克希尔董事（2003年股东信）。",
+      "sources": "1985年股东信；2003年股东信；2024年股东信"
+    },
+    {
+      "id": "lou-simpson",
+      "name": "Lou Simpson（卢·辛普森）",
+      "type": "人物",
+      "description": "1979年起负责 GEICO 的股票投资，2010年退休（2010年股东信）。",
+      "sources": "1995年股东信；2010年股东信"
+    },
+    {
+      "id": "howard-g-buffett",
+      "name": "Howard G. Buffett（霍华德·巴菲特）",
+      "type": "人物",
+      "description": "巴菲特之子。1993年进入伯克希尔董事会（1993年股东信）；2026-09-18起任董事会主席。官方信件对其职责的表述是守护公司文化与价值观，公司由CEO格雷格·阿贝尔经营。2026-12-01以董事会主席身份宣布巴菲特去世。",
+      "sources": "1993年股东信；2026-09-18官方新闻稿及致股东信（sep1826.pdf）；2026-12-01官方公告（dec0126.pdf）"
+    },
+    {
+      "id": "carol-loomis",
+      "name": "Carol Loomis（卡罗尔·卢米斯）",
+      "type": "人物",
+      "description": "长期《财富》记者；股东信多年把她列为年会问答的提问记者之一（例：2013年股东信）。编辑股东信一事见人物档案，属新闻报道口径。",
+      "sources": "2013年股东信"
+    },
+    {
+      "id": "walter-scott-jr",
+      "name": "Walter Scott, Jr.（小沃尔特·斯科特）",
+      "type": "人物",
+      "description": "伯克希尔董事；Level 3 Communications 董事长（1999年信写作时）。把 MidAmerican 介绍给伯克希尔，并与家族一起作为合伙股东持有该公司（2003年信：持有控制性投票权；2019年信：伯克希尔持有BHE 91%，与 Scott 和阿贝尔合伙）。阿贝尔1992年加入的 CalEnergy 由他任董事长（2025年信）。",
+      "sources": "1999年股东信；2003年股东信；2019年股东信；2025年Abel致股东信"
+    },
+    {
+      "id": "don-keough",
+      "name": "Don Keough（唐·基欧）",
+      "type": "人物",
+      "description": "可口可乐前高管，1981年起与 Roberto Goizueta 一起改造公司（1989年信）；巴菲特在奥马哈的老邻居；1993年从可口可乐退休；2003年受邀出任伯克希尔董事。",
+      "sources": "1989年股东信；1993年股东信；2003年股东信；2006年股东信"
+    },
+    {
+      "id": "david-s-gottesman",
+      "name": "David S. \"Sandy\" Gottesman（桑迪·戈特斯曼）",
+      "type": "人物",
+      "description": "巴菲特的朋友；2003年受邀出任伯克希尔董事（2003年股东信）。2026-12-01 Abel悼文点名。",
+      "sources": "2003年股东信；2026-12-01官方公告及悼文"
+    },
+    {
+      "id": "joe-rosenfield",
+      "name": "Joe Rosenfield（乔·罗森菲尔德）",
+      "type": "人物",
+      "description": "巴菲特称为「my Midwestern friend」（2019年信）。2026-12-01 Abel悼文点名。",
+      "sources": "2019年股东信；2026-12-01官方公告及悼文"
+    },
+    {
+      "id": "walter-schloss",
+      "name": "Walter Schloss（沃尔特·施洛斯）",
+      "type": "人物",
+      "description": "曾为格雷厄姆工作；1956–2002年经营投资合伙。巴菲特的长期朋友（2006年信专段）。",
+      "sources": "2006年股东信"
+    },
+    {
+      "id": "bill-ruane",
+      "name": "Bill Ruane（比尔·鲁安）",
+      "type": "人物",
+      "description": "巴菲特称「六十年前」就认定能长期取得超额回报的投资管理人（2016年信）。",
+      "sources": "2016年股东信"
+    },
+    {
+      "id": "susan-t-buffett",
+      "name": "Susan T. Buffett（苏珊·巴菲特）",
+      "type": "人物",
+      "description": "巴菲特的妻子；1990年信写她当时为伯克希尔第二大股东，并被提名接替 Ken Chace 出任董事；1993年信称她「几年前」当选董事。仅记公开角色。",
+      "sources": "1990年股东信；1993年股东信"
+    },
+    {
+      "id": "washington-post",
+      "name": "The Washington Post Company（华盛顿邮报公司，后为 Graham Holdings）",
+      "type": "公司",
+      "description": "历史持仓。1973年年中买入（1985年信）；2013年以所持股票交换经营性资产后退出（2014年股东信）。投资档案：washington-post.md。",
+      "sources": "1985年股东信；2014年股东信"
+    },
+    {
+      "id": "dexter-shoe",
+      "name": "Dexter Shoe（德克斯特鞋业）",
+      "type": "公司",
+      "description": "历史收购，1993年以伯克希尔股票收购；竞争优势数年内消失，巴菲特在2007、2014年信中作为错误案例回顾。",
+      "sources": "2007年股东信；2014年股东信"
+    },
+    {
+      "id": "wells-fargo",
+      "name": "Wells Fargo & Company（富国银行）",
+      "type": "公司",
+      "description": "历史持仓。1989年首次买入（投资档案依据1989–1990年信）；13F显示2020年起大幅减持，2022-03-31的13F已无持仓。卖出理由未在信件或会议实录中找到。",
+      "sources": "各年股东信；Form 13F-HR（2020Q2–2022Q1）"
+    },
+    {
+      "id": "goldman-sachs",
+      "name": "The Goldman Sachs Group, Inc.（高盛）",
+      "type": "公司",
+      "description": "2008年10月买入优先股与权证；优先股于2011-04-18被全部赎回；权证存续至2013-10-01。",
+      "sources": "2008年股东信；伯克希尔 Form 10-Q（2008Q3、2012Q1、2013Q1）"
+    },
+    {
+      "id": "capital-cities-abc",
+      "name": "Capital Cities Communications / Capital Cities/ABC",
+      "type": "公司",
+      "description": "历史持仓。1977–1980年曾短暂持有；1985年3月承诺大额投资、1986年初完成；1996年初随迪士尼收购换成迪士尼股票。迪士尼持仓的退出时间尚未核实。",
+      "sources": "1977–1980、1984、1985、1994、1996年股东信"
+    },
+    {
+      "id": "gillette",
+      "name": "The Gillette Company（吉列）",
+      "type": "公司",
+      "description": "历史持仓。1989年7月买入6亿美元可转换优先股，1991-04-01转换为普通股；2005年并入宝洁。",
+      "sources": "1989、1990、1991、2005年股东信"
+    },
+    {
+      "id": "procter-gamble",
+      "name": "The Procter & Gamble Company（宝洁）",
+      "type": "公司",
+      "description": "吉列并入后承接的持仓；2016年用所持宝洁股票交换 Duracell。13F 至2023-06-30仍有315,400股，2023-09-30已无。",
+      "sources": "2005–2016年股东信；Form 13F-HR（2023Q2–Q3）"
+    },
+    {
+      "id": "ibm",
+      "name": "International Business Machines Corporation（IBM）",
+      "type": "公司",
+      "description": "历史持仓。2011年起买入（2011年末63,905,931股）；13F显示2017年逐季减持，2018-03-31已无持仓；巴菲特2018-05-04 CNBC采访称「I think we have zero」。",
+      "sources": "2011–2016年股东信；Form 13F-HR（2017Q1–2018Q1）；CNBC 2018-05-04采访"
+    },
+    {
+      "id": "us-airlines-portfolio",
+      "name": "美国航空公司持仓（汇总：达美、西南、美联航、美国航空）",
+      "type": "其他机构",
+      "description": "汇总节点。13F 2020-03-31：DAL 71,886,963股、LUV 53,642,713股、UAL 22,157,608股、AAL 41,909,000股；2020-06-30全部为零（巴菲特在2020年股东大会说已全部卖出）。另：13F 显示达美航空 2026 年再次出现（2026-09-30：64,450,000股），属期后事项。早年 USAir 优先股见投资档案 us-airlines.md。",
+      "sources": "Form 13F-HR（2020Q1–Q2、2026Q1–Q3）；2020年股东大会实录"
+    },
+    {
+      "id": "byd",
+      "name": "BYD Company Limited（比亚迪）",
+      "type": "公司",
+      "description": "由 BHE 持有（2021年信脚注）。2008年信：持有约10%；2009–2021年持股表：225,000,000股，成本2.32亿美元。2021年后的持股变化本图尚未核实（港交所权益披露可以定案）。",
+      "sources": "2008年股东信；2009–2021年股东信持股表"
     }
   ],
   "edges": [
@@ -902,8 +1091,8 @@
       "from": "warren-buffett",
       "to": "berkshire-hathaway",
       "relation": "任职",
-      "description": "董事会主席、前任CEO。时点：2025年报内封及CEO信函（信函描述为现任主席、已卸任CEO）。",
-      "sources": "2025年报内封「董事与高管」；2025年报CEO信函"
+      "description": "2025年报时点：董事会主席、前任CEO。2026-09-18起改任名誉董事长并留任董事；2026-12-01去世。",
+      "sources": "2025年报内封「董事与高管」；2025年报CEO信函；sep1826.pdf；dec0126.pdf"
     },
     {
       "from": "greg-abel",
@@ -2080,6 +2269,244 @@
       "relation": "表决约定",
       "description": "自1995年起，同意将相当部分股份按美国运通董事会建议投票，并应美联储要求作出被动承诺，因而不以权益法核算（尽管持股22.1%）。时点：2025-12-31仍有效（10-K附注4）。",
       "sources": "2025 Form 10-K 附注4"
+    },
+    {
+      "from": "howard-g-buffett",
+      "to": "berkshire-hathaway",
+      "relation": "任职",
+      "description": "1993年起董事；2026-09-18起董事会主席。",
+      "sources": "1993年股东信；2026-09-18官方新闻稿（sep1826.pdf）"
+    },
+    {
+      "from": "charlie-munger",
+      "to": "berkshire-hathaway",
+      "relation": "任职",
+      "description": "副主席，至2023-11-28去世。",
+      "sources": "2023年股东信"
+    },
+    {
+      "from": "todd-combs",
+      "to": "berkshire-hathaway",
+      "relation": "任职",
+      "description": "2010年起投资经理。",
+      "sources": "2010-10-25公告"
+    },
+    {
+      "from": "lou-simpson",
+      "to": "geico",
+      "relation": "任职",
+      "description": "1979年起负责 GEICO 股票投资，2010年退休。",
+      "sources": "2010年股东信"
+    },
+    {
+      "from": "rose-blumkin",
+      "to": "nebraska-furniture-mart",
+      "relation": "任职",
+      "description": "创办人（1937年），1983年把多数股权卖给伯克希尔后继续经营。",
+      "sources": "1983年股东信；1993年股东信"
+    },
+    {
+      "from": "thomas-murphy",
+      "to": "capital-cities-abc",
+      "relation": "任职",
+      "description": "长期管理者（董事长/CEO，具体职衔逐年变化，本图不细分）。",
+      "sources": "1985年股东信"
+    },
+    {
+      "from": "thomas-murphy",
+      "to": "berkshire-hathaway",
+      "relation": "任职",
+      "description": "2003年受邀出任董事。",
+      "sources": "2003年股东信"
+    },
+    {
+      "from": "katharine-graham",
+      "to": "washington-post",
+      "relation": "任职",
+      "description": "长期管理者。",
+      "sources": "1985年股东信"
+    },
+    {
+      "from": "warren-buffett",
+      "to": "washington-post",
+      "relation": "任职",
+      "description": "1973年以后任董事，1986年初因 Capital Cities 交易离任。",
+      "sources": "1985年股东信"
+    },
+    {
+      "from": "warren-buffett",
+      "to": "benjamin-graham",
+      "relation": "师承",
+      "description": "1950–51年在哥伦比亚大学商学院（1995年信）；1954年起在 Graham-Newman 工作（1988年信：24岁时），1956年春离开（2001年信）。",
+      "sources": "1988年股东信；1995年股东信；2001年股东信"
+    },
+    {
+      "from": "walter-schloss",
+      "to": "benjamin-graham",
+      "relation": "任职",
+      "description": "曾为格雷厄姆工作，选股方法来自这段经历。",
+      "sources": "2006年股东信"
+    },
+    {
+      "from": "warren-buffett",
+      "to": "bill-gates",
+      "relation": "捐赠承诺",
+      "description": "2006-06-26致盖茨基金会函：承诺分年捐赠伯克希尔B股。",
+      "sources": "2006-06-26致比尔及梅琳达·盖茨基金会函"
+    },
+    {
+      "from": "carol-loomis",
+      "to": "berkshire-hathaway",
+      "relation": "公开交集",
+      "description": "股东信列为年会问答的提问记者之一（例：2013年）。",
+      "sources": "2013年股东信"
+    },
+    {
+      "from": "walter-scott-jr",
+      "to": "berkshire-hathaway",
+      "relation": "任职",
+      "description": "董事（1999年信写作时已任）。",
+      "sources": "1999年股东信；2025年Abel致股东信"
+    },
+    {
+      "from": "walter-scott-jr",
+      "to": "bhe",
+      "relation": "持有",
+      "description": "与家族作为 MidAmerican/BHE 的合伙股东；2003年信写其持有控制性投票权（PUHCA 限制下伯克希尔投票权9.9%）；2019年信写伯克希尔持有91%。现时是否仍持股本图尚未核实（bhe 节点写明2024年后为全资子公司）。",
+      "sources": "2003年股东信；2019年股东信"
+    },
+    {
+      "from": "don-keough",
+      "to": "berkshire-hathaway",
+      "relation": "任职",
+      "description": "2003年受邀出任董事；2006年信称其为伯克希尔董事。",
+      "sources": "2003年股东信；2006年股东信"
+    },
+    {
+      "from": "don-keough",
+      "to": "coca-cola",
+      "relation": "任职",
+      "description": "1981年起与 Goizueta 一起改造可口可乐；1993年退休。",
+      "sources": "1989年股东信；1993年股东信"
+    },
+    {
+      "from": "david-s-gottesman",
+      "to": "berkshire-hathaway",
+      "relation": "任职",
+      "description": "2003年受邀出任董事。",
+      "sources": "2003年股东信"
+    },
+    {
+      "from": "susan-t-buffett",
+      "to": "berkshire-hathaway",
+      "relation": "任职",
+      "description": "1990年信写被提名接替 Ken Chace 出任董事；1993年信称「几年前」当选。",
+      "sources": "1990年股东信；1993年股东信"
+    },
+    {
+      "from": "joe-rosenfield",
+      "to": "warren-buffett",
+      "relation": "朋友",
+      "description": "巴菲特称「my Midwestern friend」。",
+      "sources": "2019年股东信"
+    },
+    {
+      "from": "walter-schloss",
+      "to": "warren-buffett",
+      "relation": "朋友",
+      "description": "巴菲特称「my long-time friend」。",
+      "sources": "2006年股东信"
+    },
+    {
+      "from": "bill-ruane",
+      "to": "warren-buffett",
+      "relation": "公开交集",
+      "description": "巴菲特称六十年前就认定其能长期取得超额回报。",
+      "sources": "2016年股东信"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "washington-post",
+      "relation": "历史持仓",
+      "description": "1973年买入，2013年以股换资产退出。",
+      "sources": "1985年股东信；2014年股东信"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "dexter-shoe",
+      "relation": "历史控股",
+      "description": "1993年以伯克希尔股票收购；后价值归零。",
+      "sources": "2007年股东信；2014年股东信"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "wells-fargo",
+      "relation": "历史持仓",
+      "description": "1989年买入；2022-03-31的13F已无持仓。",
+      "sources": "各年股东信；Form 13F-HR"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "goldman-sachs",
+      "relation": "历史持有优先股",
+      "description": "2008年10月买入50亿美元优先股及权证；2011-04-18优先股被赎回。",
+      "sources": "2008年股东信；Form 10-Q"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "capital-cities-abc",
+      "relation": "历史持仓",
+      "description": "1985–1986年大额投资；1996年初换成迪士尼股票。",
+      "sources": "1985年股东信；1996年股东信"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "gillette",
+      "relation": "历史持仓",
+      "description": "1989年买入可转换优先股，1991年转为普通股，2005年随合并换成宝洁股票。",
+      "sources": "1989、1991、2005年股东信"
+    },
+    {
+      "from": "gillette",
+      "to": "procter-gamble",
+      "relation": "被并购",
+      "description": "2005年吉列并入宝洁。",
+      "sources": "2005年股东信"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "procter-gamble",
+      "relation": "历史持仓",
+      "description": "2005年起持有；2016年大部分用于交换 Duracell；13F 2023-09-30已无。",
+      "sources": "2014–2016年股东信；Form 13F-HR"
+    },
+    {
+      "from": "procter-gamble",
+      "to": "duracell",
+      "relation": "交换",
+      "description": "2016年伯克希尔以所持宝洁股票交换 Duracell。会计口径本图未展开。",
+      "sources": "2014年股东信；2016年股东信"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "ibm",
+      "relation": "历史持仓",
+      "description": "2011年起买入，2018-03-31的13F已无持仓。",
+      "sources": "2011年股东信；Form 13F-HR"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "us-airlines-portfolio",
+      "relation": "历史持仓",
+      "description": "2016年起买入四家美国航空公司，2020年全部卖出；达美2026年重新出现在13F。",
+      "sources": "2016年股东信；Form 13F-HR；2020年股东大会实录"
+    },
+    {
+      "from": "bhe",
+      "to": "byd",
+      "relation": "持仓",
+      "description": "225,000,000股（2009–2021年持股表；2021年信脚注称由BHE持有）。2021年后尚未核实。",
+      "sources": "2008年股东信；2021年股东信"
     }
   ]
 }

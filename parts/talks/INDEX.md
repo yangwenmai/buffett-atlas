@@ -41,10 +41,10 @@
 | 2005-04-30 | 伯克希尔年会 | 股东大会 | [2005 年会页](https://buffett.cnbc.com/2005-berkshire-hathaway-annual-meeting/) | 同年会页同步稿 | 尚无 |
 | 2006-05-06 | 伯克希尔年会 | 股东大会 | [2006 年会页](https://buffett.cnbc.com/2006-berkshire-hathaway-annual-meeting/) | 同年会页同步稿 | 尚无 |
 | 2007-05-05 | 伯克希尔年会 | 股东大会 | [2007 年会页](https://buffett.cnbc.com/2007-berkshire-hathaway-annual-meeting/) | 同年会页同步稿 | 尚无 |
-| 2008-05-03 | 伯克希尔年会（金融危机前夕） | 股东大会 | [2008 年会页](https://buffett.cnbc.com/2008-berkshire-hathaway-annual-meeting/) | 同年会页同步稿 | 尚无 |
-| 2009-05-02 | 伯克希尔年会（危机之后） | 股东大会 | [2009 年会页](https://buffett.cnbc.com/2009-berkshire-hathaway-annual-meeting/) | 同年会页同步稿 | 尚无 |
+| 2008-05-03 | 伯克希尔年会（金融危机前夕） | 股东大会 | [2008 年会页](https://buffett.cnbc.com/2008-berkshire-hathaway-annual-meeting/) | 同年会页同步稿 | [有](events/2008-05-03-berkshire-annual-meeting.md)（第二轮） |
+| 2009-05-02 | 伯克希尔年会（危机之后） | 股东大会 | [2009 年会页](https://buffett.cnbc.com/2009-berkshire-hathaway-annual-meeting/) | 同年会页同步稿 | [有](events/2009-05-02-berkshire-annual-meeting.md)（第二轮） |
 | 2010-05-01 | 伯克希尔年会 | 股东大会 | [2010 年会页](https://buffett.cnbc.com/2010-berkshire-hathaway-annual-meeting/) | 同年会页同步稿 | 尚无 |
-| 2011-04-30 | 伯克希尔年会（涉及 David Sokol 与 Lubrizol） | 股东大会 | [2011 年会页](https://buffett.cnbc.com/2011-berkshire-hathaway-annual-meeting/) | 同年会页同步稿 | 尚无 |
+| 2011-04-30 | 伯克希尔年会（涉及 David Sokol 与 Lubrizol） | 股东大会 | [2011 年会页](https://buffett.cnbc.com/2011-berkshire-hathaway-annual-meeting/) | 同年会页同步稿 | [有](events/2011-04-30-berkshire-annual-meeting.md)（第二轮） |
 | 2012-05-05 | 伯克希尔年会 | 股东大会 | [2012 年会页](https://buffett.cnbc.com/2012-berkshire-hathaway-annual-meeting/) | 同年会页同步稿 | 尚无 |
 | 2013-05-04 | 伯克希尔年会 | 股东大会 | [2013 年会页](https://buffett.cnbc.com/2013-berkshire-hathaway-annual-meeting/) | 同年会页同步稿 | 尚无 |
 | 2014-05-03 | 伯克希尔年会 | 股东大会 | [2014 年会页](https://buffett.cnbc.com/2014-berkshire-hathaway-annual-meeting/) | 同年会页同步稿 | 尚无 |
@@ -55,7 +55,7 @@
 | 2019-05-04 | 伯克希尔年会 | 股东大会 | [2019 年会页](https://buffett.cnbc.com/2019-berkshire-hathaway-annual-meeting/) | 同年会页同步稿 | 尚无 |
 | 2020-05-02 | 伯克希尔年会（第一场线上年会；芒格未到场） | 股东大会 | [2020 年会页](https://buffett.cnbc.com/2020-berkshire-hathaway-annual-meeting/) | 同年会页同步稿 | [有](events/2020-05-02-berkshire-annual-meeting.md) |
 | 2021-05-01 | 伯克希尔年会（第二场线上年会，洛杉矶，芒格在场） | 股东大会 | [2021 年会页](https://buffett.cnbc.com/2021-berkshire-hathaway-annual-meeting/) | 同年会页同步稿 | [有](events/2021-05-01-berkshire-annual-meeting.md) |
-| 2022-04-30 | 伯克希尔年会（2019 年后首场恢复现场） | 股东大会 | [2022 年会页](https://buffett.cnbc.com/2022-berkshire-hathaway-annual-meeting/) | 同年会页同步稿 | 尚无 |
+| 2022-04-30 | 伯克希尔年会（2019 年后首场恢复现场） | 股东大会 | [2022 年会页](https://buffett.cnbc.com/2022-berkshire-hathaway-annual-meeting/) | 同年会页同步稿 | [有](events/2022-04-30-berkshire-annual-meeting.md)（第二轮） |
 | 2023-05-06 | 伯克希尔年会（芒格最后一次出席） | 股东大会 | [2023 年会页](https://buffett.cnbc.com/2023-berkshire-hathaway-annual-meeting/) | 同年会页同步稿 | [有](events/2023-05-06-berkshire-annual-meeting.md) |
 | 2024-05-04 | 伯克希尔年会（芒格去世后第一场） | 股东大会 | [2024 年会页](https://buffett.cnbc.com/2024-berkshire-hathaway-annual-meeting/) | 同年会页同步稿 | [有](events/2024-05-04-berkshire-annual-meeting.md) |
 | 2025-05-03 | 伯克希尔年会（宣布将卸任首席执行官） | 股东大会 | [2025 年会页](https://buffett.cnbc.com/2025-berkshire-hathaway-annual-meeting/) | 同年会页同步稿 | [有](events/2025-05-03-berkshire-annual-meeting.md) |
@@ -92,7 +92,7 @@ Charlie Rose 官方嘉宾页还列有多场未在本轮打开单集链接的节�
 | 日期（暂列，待核对） | 场合 | 类型 | 说明 |
 | --- | --- | --- | --- |
 | 1984（精确日期待核） | 哥伦比亚大学演讲，后以《The Superinvestors of Graham-and-Doddsville》发表 | 其他大会 | 有正式出版物可核正文；本轮未核到官方视频。 |
-| 1991-09-04（常见记载，待核） | 就 Salomon 债券事件在美国国会听证 | 其他大会 | 公开索引常指向 C-SPAN 节目《Securities Trading Investigation》（节目号 21029-1）。本环境访问 c-span.org 返回 403，未打开当前视频页，故不写入链接。 |
+| 1991-09-04（常见记载，待核） | 就 Salomon 债券事件在美国国会听证 | 其他大会 | （第二轮：Greg Abel 2025 年致股东信写明伯克希尔年会 25 年多来都播放这段「1991 Salomon Brothers Congressional testimony」并转引原话，可证证词存在；具体日期与官方视频仍待核。）公开索引常指向 C-SPAN 节目《Securities Trading Investigation》（节目号 21029-1）。本环境访问 c-span.org 返回 403，未打开当前视频页，故不写入链接。 |
 | 1998-10-15（常见记载，待核） | 佛罗里达大学 Warrington 商学院讲座 | 其他大会 | 网上流传甚广，但本轮未核到大学官方或 C-SPAN 等一手视频页。 |
 | 其他大学讲座、HBO 纪录片《Becoming Warren Buffett》、Adam Smith《Money World》等 | 各场合 | 访谈 / 其他大会 | 未在本轮核到可写入的官方或一手视频 URL。纪录片尤其应注意版权，本库只做索引，不存成片。 |
 
@@ -100,9 +100,9 @@ Charlie Rose 官方嘉宾页还列有多场未在本轮打开单集链接的节�
 
 ## 缺口与下一轮建议
 
-- 年为单位补年会专文：优先 2008、2009、2011、2022 等高信号年份，摘句仍须来自档案同步逐字稿。
+- 年为单位补年会专文：第二轮（2026-12-02）已补 2008、2009、2011、2022 四场；下一轮可补 2017（「希望被记住为老师」、IBM 退出前后）、2018、2020（航空股清仓）等，摘句仍须来自档案同步逐字稿。
 - 把 CNBC Interviews 栏目做成可勾选清单，避免和年会重复计数（年会直播的 Becky Quick 提问已算在股东大会，不另当访谈）。
 - 补 Charlie Rose 嘉宾页其余各集的独立链接与摘句；核对 C-SPAN 1991 年听证及该站其他官方节目页。
 - 大学讲座只在找到学校、C-SPAN 或同等一手出处后才写专文。
 - 2026-05-02 年会上巴菲特在董事席的简短发言，以及同日主席访谈，均待补逐字稿摘句。
-- 本环境直接访问 `buffett.cnbc.com` 首页曾被拒绝（403）；年会页、分场视频页和 FAQ 可通过抓取工具打开。C-SPAN 人物页同样 403。以后若页面改址，以站点当时的官方入口为准。
+- 本环境直接访问 `buffett.cnbc.com` 首页曾被拒绝（403）；年会页、分场视频页和 FAQ 可通过抓取工具打开（第二轮用浏览器 User-Agent 直接请求年会页与分场页也可读取）。C-SPAN 人物页同样 403。以后若页面改址，以站点当时的官方入口为准。

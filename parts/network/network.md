@@ -36,21 +36,21 @@ flowchart TB
 
 ## 节点
 
-共 124 个节点。`id` 为英文小写连字符，供人物、投资档案中的 `network_id` 对齐（已与 `american-express`、`coca-cola`、`geico`、`sees-candies` 等档案文件名对齐）。
+共 151 个节点。`id` 为英文小写连字符，供人物、投资档案中的 `network_id` 对齐（已与 `american-express`、`coca-cola`、`geico`、`sees-candies` 等档案文件名对齐）。
 
 ### 控股公司与治理人物
 
 | id | 名称 | 类型 | 说明 | 来源 |
 | --- | --- | --- | --- | --- |
 | `adam-johnson` | Adam Johnson（亚当·约翰逊） | 人物 | 消费品、服务与零售业务总裁，负责一个由32家公司组成的组合；此前任 NetJets CEO 十年，在伯克希尔工作近30年。 | 2025年报CEO信函 |
-| `ajit-jain` | Ajit Jain（阿吉特·贾恩） | 人物 | 伯克希尔副主席，分管保险业务（Vice Chairman – Insurance Operations）。 | 2025年报内封「董事与高管」；2025年报CEO信函 |
+| `ajit-jain` | Ajit Jain（阿吉特·贾殷） | 人物 | 伯克希尔副主席，分管保险业务（Vice Chairman – Insurance Operations）。 | 2025年报内封「董事与高管」；2025年报CEO信函 |
 | `charles-chang` | Charles C. Chang（查克·张） | 人物 | 2025年报CEO信函宣布：Marc Hamburg 于2026-06-01交出CFO职责，由 Chuck Chang 继任，Hamburg 于2027-06-01退休。2026-08-08的Form 10-Q由 Charles C. Chang 以 Senior Vice President and Principal Financial Officer 签字。 | 2025年报CEO信函；Berkshire Form 10-Q，期间截至2026-06-30（2026-08-08签字） |
 | `greg-abel` | Gregory E. Abel（格雷格·阿贝尔） | 人物 | 伯克希尔首席执行官。2025年报为其首封致股东信；2025 Form 10-K于2026-02-28由他以「Director—President and Chief Executive Officer」签字。信函写明资本配置与非保险业务的最终责任在CEO。 | 2025年报CEO信函；2025 Form 10-K 签字页（2026-02-28）；2025年报内封「董事与高管」 |
 | `katie-farmer` | Katie Farmer（凯蒂·法默） | 人物 | 2025年报CEO信函在股东大会安排中将其与 BNSF 并列介绍（Katie Farmer (BNSF)）。具体法定职务名称在本图未再从委任文件逐条核对，标为尚未单独核实。 | 2025年报CEO信函 |
 | `marc-hamburg` | Marc D. Hamburg（马克·汉堡） | 人物 | 2025年报内封仍列为高级副总裁兼CFO；10-K于2026-02-28由其以 Senior Vice President—Principal Financial Officer 签字。其后职务交接见 charles-chang 节点。 | 2025年报内封「董事与高管」；2025 Form 10-K 签字页（2026-02-28）；2025年报CEO信函 |
 | `rebecca-liebert` | Rebecca Liebert（丽贝卡·利伯特） | 人物 | Lubrizol 首席执行官；2025年报称其在收购 OxyChem 中发挥重要作用，并在 OxyChem CEO Wade Alleman 之外，同时承担对 OxyChem 的责任。 | 2025年报CEO信函 |
 | `ted-weschler` | Ted Weschler（泰德·韦施勒） | 人物 | 2025年报CEO信函：管理约6%的投资组合，并包括原由 Todd Combs 负责的一部分；亦参与重大机会评估。 | 2025年报CEO信函 |
-| `warren-buffett` | Warren E. Buffett（沃伦·巴菲特） | 人物 | 伯克希尔董事会主席、前任首席执行官。2025年报CEO信函写明其仍任主席，每周五天在办公室，并继续参与保险承保、非保险业务与资本配置（含股票投资）。 | 2025年报CEO信函；2025年报内封「董事与高管」 |
+| `warren-buffett` | Warren E. Buffett（沃伦·巴菲特） | 人物 | 2025年报时点：伯克希尔董事会主席、前任首席执行官，CEO信函写明其仍任主席、每周五天在办公室，并继续参与保险承保、非保险业务与资本配置（含股票投资）。期后：2026-09-18起改任名誉董事长（Chairman Emeritus），仍为董事，Howard G. Buffett 任董事长；2026-12-01去世，享年96岁（伯克希尔官方公告）。生日1930-08-30（2013年信「August 30, 1983 – my birthday」与2015年信「August 30, 2030 – my 100th birthday」）。 | 2025年报CEO信函；2025年报内封「董事与高管」；2026-09-18官方新闻稿（sep1826.pdf）；2026-12-01官方公告（dec0126.pdf）；2013、2015年股东信 |
 | `berkshire-hathaway` | Berkshire Hathaway Inc.（伯克希尔·哈撒韦） | 公司 | 特拉华州注册控股公司，总部内布拉斯加州奥马哈 Farnam Street 3555。经营保险（直接与再保险）、货运铁路、公用事业与能源，以及众多制造、服务与零售业务。2025年末全球雇员约387,800人（附录合计387,815人）；保险浮存金约1,760亿美元。截至2026-01-31：A类普通股511,820股、B类1,389,605,139股。 | 2025 Form 10-K Item 1；2025年报附录A-2经营公司 |
 
 ### 保险业务
@@ -192,15 +192,49 @@ flowchart TB
 | `berkadia` | Berkadia Commercial Mortgage LLC | 其他机构 | 伯克希尔持有50%权益的合资公司，从事商业/多户住宅按揭银行、投资销售与贷款服务。另一半由 Jefferies Financial Group 持有。Berkadia 商业票据额度上限15亿美元，由伯克希尔保险子公司出具的保证保险支持；Jefferies 须赔偿伯克希尔在该保单项下损失的一半。2025-12-31账面价值450百万美元（未披露公允价值）。 | 2025 Form 10-K 附注5 |
 | `equity-securities-portfolio` | 伯克希尔公开股票投资组合（权益证券） | 其他机构 | 汇总节点，便于画图。2025-12-31公允价值297,778百万美元，成本基础85,389百万美元，净未实现收益212,389百万美元；不含按权益法核算的 Kraft Heinz 与 Occidental 普通股。五大持仓（美国运通、苹果、美国银行、可口可乐、雪佛龙）占该组合公允价值的65%。同期13F（仅美国13F可报告证券）申报总值274,160百万美元，42个发行人，与年报口径不可直接等同（年报含日本商社等、并排除权益法普通股）。 | 2025 Form 10-K 附注4；2025年报CEO信函；Form 13F-HR，报告日2025-12-31，2026-02-17申报 |
 
+### 人物与历史持仓（第二轮补，2026-12-02）
+
+这些节点对应 `parts/people/profiles/` 与 `parts/investments/companies/` 中已有档案。历史持仓节点不表示 2025-12-31 仍持有。
+
+| id | 名称 | 类型 | 说明 | 来源 |
+| --- | --- | --- | --- | --- |
+| `charlie-munger` | Charles T. Munger（查理·芒格） | 人物 | 巴菲特数十年的业务合伙人、伯克希尔副主席。2023-11-28去世（2023年股东信：距100岁生日只差33天）。人物档案：parts/people/profiles/charlie-munger.md。 | 2023年股东信 |
+| `benjamin-graham` | Benjamin Graham（本杰明·格雷厄姆） | 人物 | 巴菲特的老师；《聪明的投资者》《证券分析》作者。巴菲特1954年起在其 Graham-Newman Corp. 工作，1956年春离开（1988、2001年股东信）。 | 1988年股东信；2001年股东信；2013年股东信 |
+| `bill-gates` | Bill Gates（比尔·盖茨） | 人物 | 巴菲特在股东信中称为朋友。2006-06-26巴菲特致盖茨基金会函，承诺分年捐赠伯克希尔B股。曾任伯克希尔董事，任期本图尚未逐年核实。 | 2006-06-26致比尔及梅琳达·盖茨基金会函 |
+| `todd-combs` | Todd Combs（托德·库姆斯） | 人物 | 2010年起伯克希尔投资经理（2010-10-25公告）。2025年报CEO信函写其原负责的部分组合已由泰德·韦施勒管理（见 ted-weschler 节点）。 | 2010-10-25公告；2010年股东信；2025年报CEO信函 |
+| `katharine-graham` | Katharine Graham（凯瑟琳·格雷厄姆） | 人物 | 华盛顿邮报公司长期管理者。伯克希尔1973年买入该公司股份；巴菲特曾任该公司董事，因 Capital Cities 交易于1986年初离任（1985年股东信）。 | 1985年股东信；1988年股东信 |
+| `rose-blumkin` | Rose Blumkin（罗丝·布拉姆金） | 人物 | 1937年用500美元创办内布拉斯加家具城；1983年把多数股权卖给伯克希尔后继续经营。 | 1983年股东信；1993年股东信 |
+| `thomas-murphy` | Thomas S. Murphy（汤姆·墨菲） | 人物 | Capital Cities/ABC 的长期管理者；巴菲特多次称为管理上的老师。2003年受邀出任伯克希尔董事（2003年股东信）。 | 1985年股东信；2003年股东信；2024年股东信 |
+| `lou-simpson` | Lou Simpson（卢·辛普森） | 人物 | 1979年起负责 GEICO 的股票投资，2010年退休（2010年股东信）。 | 1995年股东信；2010年股东信 |
+| `howard-g-buffett` | Howard G. Buffett（霍华德·巴菲特） | 人物 | 巴菲特之子。1993年进入伯克希尔董事会（1993年股东信）；2026-09-18起任董事会主席。官方信件对其职责的表述是守护公司文化与价值观，公司由CEO格雷格·阿贝尔经营。2026-12-01以董事会主席身份宣布巴菲特去世。 | 1993年股东信；2026-09-18官方新闻稿及致股东信（sep1826.pdf）；2026-12-01官方公告（dec0126.pdf） |
+| `carol-loomis` | Carol Loomis（卡罗尔·卢米斯） | 人物 | 长期《财富》记者；股东信多年把她列为年会问答的提问记者之一（例：2013年股东信）。编辑股东信一事见人物档案，属新闻报道口径。 | 2013年股东信 |
+| `walter-scott-jr` | Walter Scott, Jr.（小沃尔特·斯科特） | 人物 | 伯克希尔董事；Level 3 Communications 董事长（1999年信写作时）。把 MidAmerican 介绍给伯克希尔，并与家族一起作为合伙股东持有该公司（2003年信：持有控制性投票权；2019年信：伯克希尔持有BHE 91%，与 Scott 和阿贝尔合伙）。阿贝尔1992年加入的 CalEnergy 由他任董事长（2025年信）。 | 1999年股东信；2003年股东信；2019年股东信；2025年Abel致股东信 |
+| `don-keough` | Don Keough（唐·基欧） | 人物 | 可口可乐前高管，1981年起与 Roberto Goizueta 一起改造公司（1989年信）；巴菲特在奥马哈的老邻居；1993年从可口可乐退休；2003年受邀出任伯克希尔董事。 | 1989年股东信；1993年股东信；2003年股东信；2006年股东信 |
+| `david-s-gottesman` | David S. "Sandy" Gottesman（桑迪·戈特斯曼） | 人物 | 巴菲特的朋友；2003年受邀出任伯克希尔董事（2003年股东信）。2026-12-01 Abel悼文点名。 | 2003年股东信；2026-12-01官方公告及悼文 |
+| `joe-rosenfield` | Joe Rosenfield（乔·罗森菲尔德） | 人物 | 巴菲特称为「my Midwestern friend」（2019年信）。2026-12-01 Abel悼文点名。 | 2019年股东信；2026-12-01官方公告及悼文 |
+| `walter-schloss` | Walter Schloss（沃尔特·施洛斯） | 人物 | 曾为格雷厄姆工作；1956–2002年经营投资合伙。巴菲特的长期朋友（2006年信专段）。 | 2006年股东信 |
+| `bill-ruane` | Bill Ruane（比尔·鲁安） | 人物 | 巴菲特称「六十年前」就认定能长期取得超额回报的投资管理人（2016年信）。 | 2016年股东信 |
+| `susan-t-buffett` | Susan T. Buffett（苏珊·巴菲特） | 人物 | 巴菲特的妻子；1990年信写她当时为伯克希尔第二大股东，并被提名接替 Ken Chace 出任董事；1993年信称她「几年前」当选董事。仅记公开角色。 | 1990年股东信；1993年股东信 |
+| `washington-post` | The Washington Post Company（华盛顿邮报公司，后为 Graham Holdings） | 公司 | 历史持仓。1973年年中买入（1985年信）；2013年以所持股票交换经营性资产后退出（2014年股东信）。投资档案：washington-post.md。 | 1985年股东信；2014年股东信 |
+| `dexter-shoe` | Dexter Shoe（德克斯特鞋业） | 公司 | 历史收购，1993年以伯克希尔股票收购；竞争优势数年内消失，巴菲特在2007、2014年信中作为错误案例回顾。 | 2007年股东信；2014年股东信 |
+| `wells-fargo` | Wells Fargo & Company（富国银行） | 公司 | 历史持仓。1989年首次买入（投资档案依据1989–1990年信）；13F显示2020年起大幅减持，2022-03-31的13F已无持仓。卖出理由未在信件或会议实录中找到。 | 各年股东信；Form 13F-HR（2020Q2–2022Q1） |
+| `goldman-sachs` | The Goldman Sachs Group, Inc.（高盛） | 公司 | 2008年10月买入优先股与权证；优先股于2011-04-18被全部赎回；权证存续至2013-10-01。 | 2008年股东信；伯克希尔 Form 10-Q（2008Q3、2012Q1、2013Q1） |
+| `capital-cities-abc` | Capital Cities Communications / Capital Cities/ABC | 公司 | 历史持仓。1977–1980年曾短暂持有；1985年3月承诺大额投资、1986年初完成；1996年初随迪士尼收购换成迪士尼股票。迪士尼持仓的退出时间尚未核实。 | 1977–1980、1984、1985、1994、1996年股东信 |
+| `gillette` | The Gillette Company（吉列） | 公司 | 历史持仓。1989年7月买入6亿美元可转换优先股，1991-04-01转换为普通股；2005年并入宝洁。 | 1989、1990、1991、2005年股东信 |
+| `procter-gamble` | The Procter & Gamble Company（宝洁） | 公司 | 吉列并入后承接的持仓；2016年用所持宝洁股票交换 Duracell。13F 至2023-06-30仍有315,400股，2023-09-30已无。 | 2005–2016年股东信；Form 13F-HR（2023Q2–Q3） |
+| `ibm` | International Business Machines Corporation（IBM） | 公司 | 历史持仓。2011年起买入（2011年末63,905,931股）；13F显示2017年逐季减持，2018-03-31已无持仓；巴菲特2018-05-04 CNBC采访称「I think we have zero」。 | 2011–2016年股东信；Form 13F-HR（2017Q1–2018Q1）；CNBC 2018-05-04采访 |
+| `us-airlines-portfolio` | 美国航空公司持仓（汇总：达美、西南、美联航、美国航空） | 其他机构 | 汇总节点。13F 2020-03-31：DAL 71,886,963股、LUV 53,642,713股、UAL 22,157,608股、AAL 41,909,000股；2020-06-30全部为零（巴菲特在2020年股东大会说已全部卖出）。另：13F 显示达美航空 2026 年再次出现（2026-09-30：64,450,000股），属期后事项。早年 USAir 优先股见投资档案 us-airlines.md。 | Form 13F-HR（2020Q1–Q2、2026Q1–Q3）；2020年股东大会实录 |
+| `byd` | BYD Company Limited（比亚迪） | 公司 | 由 BHE 持有（2021年信脚注）。2008年信：持有约10%；2009–2021年持股表：225,000,000股，成本2.32亿美元。2021年后的持股变化本图尚未核实（港交所权益披露可以定案）。 | 2008年股东信；2009–2021年股东信持股表 |
+
 ## 边
 
-共 169 条边。`从` / `到` 均为上表已有 `id`。
+共 203 条边。`从` / `到` 均为上表已有 `id`。
 
 ### 治理与任职
 
 | 从 | 到 | 关系类型 | 说明 | 来源 |
 | --- | --- | --- | --- | --- |
-| `warren-buffett` | `berkshire-hathaway` | 任职 | 董事会主席、前任CEO。时点：2025年报内封及CEO信函（信函描述为现任主席、已卸任CEO）。 | 2025年报内封「董事与高管」；2025年报CEO信函 |
+| `warren-buffett` | `berkshire-hathaway` | 任职 | 2025年报时点：董事会主席、前任CEO。2026-09-18起改任名誉董事长并留任董事；2026-12-01去世。 | 2025年报内封「董事与高管」；2025年报CEO信函；sep1826.pdf；dec0126.pdf |
 | `greg-abel` | `berkshire-hathaway` | 任职 | 首席执行官、总裁、董事。10-K签字日2026-02-28已以其CEO身份签署；2025年报为其首封CEO信函。公开材料将其履新与巴菲特卸任CEO相衔接，具体生效日若需精确到日，可再核董事会公告，此处不单造日期。 | 2025 Form 10-K 签字页（2026-02-28）；2025年报CEO信函；2025年报内封「董事与高管」 |
 | `ajit-jain` | `berkshire-hathaway` | 任职 | 副主席（保险业务）。时点：2025年报内封。 | 2025年报内封「董事与高管」 |
 | `ted-weschler` | `berkshire-hathaway` | 任职 | 管理约6%的投资（含原 Todd Combs 负责的一部分）。时点：2025年报CEO信函所述之2025年情况。 | 2025年报CEO信函 |
@@ -390,6 +424,45 @@ flowchart TB
 | `berkshire-hathaway` | `berkadia` | 担保 | Berkadia 商业票据额度上限15亿美元，由伯克希尔保险子公司的保证保险支持；Jefferies 须赔偿该保单项下损失的一半。时点：2025 Form 10-K 附注5。 | 2025 Form 10-K 附注5 |
 | `berkshire-hathaway` | `american-express` | 表决约定 | 自1995年起，同意将相当部分股份按美国运通董事会建议投票，并应美联储要求作出被动承诺，因而不以权益法核算（尽管持股22.1%）。时点：2025-12-31仍有效（10-K附注4）。 | 2025 Form 10-K 附注4 |
 
+### 人物与历史持仓（第二轮补）
+
+| 从 | 到 | 关系类型 | 说明 | 来源 |
+| --- | --- | --- | --- | --- |
+| `howard-g-buffett` | `berkshire-hathaway` | 任职 | 1993年起董事；2026-09-18起董事会主席。 | 1993年股东信；2026-09-18官方新闻稿（sep1826.pdf） |
+| `charlie-munger` | `berkshire-hathaway` | 任职 | 副主席，至2023-11-28去世。 | 2023年股东信 |
+| `todd-combs` | `berkshire-hathaway` | 任职 | 2010年起投资经理。 | 2010-10-25公告 |
+| `lou-simpson` | `geico` | 任职 | 1979年起负责 GEICO 股票投资，2010年退休。 | 2010年股东信 |
+| `rose-blumkin` | `nebraska-furniture-mart` | 任职 | 创办人（1937年），1983年把多数股权卖给伯克希尔后继续经营。 | 1983年股东信；1993年股东信 |
+| `thomas-murphy` | `capital-cities-abc` | 任职 | 长期管理者（董事长/CEO，具体职衔逐年变化，本图不细分）。 | 1985年股东信 |
+| `thomas-murphy` | `berkshire-hathaway` | 任职 | 2003年受邀出任董事。 | 2003年股东信 |
+| `katharine-graham` | `washington-post` | 任职 | 长期管理者。 | 1985年股东信 |
+| `warren-buffett` | `washington-post` | 任职 | 1973年以后任董事，1986年初因 Capital Cities 交易离任。 | 1985年股东信 |
+| `warren-buffett` | `benjamin-graham` | 师承 | 1950–51年在哥伦比亚大学商学院（1995年信）；1954年起在 Graham-Newman 工作（1988年信：24岁时），1956年春离开（2001年信）。 | 1988年股东信；1995年股东信；2001年股东信 |
+| `walter-schloss` | `benjamin-graham` | 任职 | 曾为格雷厄姆工作，选股方法来自这段经历。 | 2006年股东信 |
+| `warren-buffett` | `bill-gates` | 捐赠承诺 | 2006-06-26致盖茨基金会函：承诺分年捐赠伯克希尔B股。 | 2006-06-26致比尔及梅琳达·盖茨基金会函 |
+| `carol-loomis` | `berkshire-hathaway` | 公开交集 | 股东信列为年会问答的提问记者之一（例：2013年）。 | 2013年股东信 |
+| `walter-scott-jr` | `berkshire-hathaway` | 任职 | 董事（1999年信写作时已任）。 | 1999年股东信；2025年Abel致股东信 |
+| `walter-scott-jr` | `bhe` | 持有 | 与家族作为 MidAmerican/BHE 的合伙股东；2003年信写其持有控制性投票权（PUHCA 限制下伯克希尔投票权9.9%）；2019年信写伯克希尔持有91%。现时是否仍持股本图尚未核实（bhe 节点写明2024年后为全资子公司）。 | 2003年股东信；2019年股东信 |
+| `don-keough` | `berkshire-hathaway` | 任职 | 2003年受邀出任董事；2006年信称其为伯克希尔董事。 | 2003年股东信；2006年股东信 |
+| `don-keough` | `coca-cola` | 任职 | 1981年起与 Goizueta 一起改造可口可乐；1993年退休。 | 1989年股东信；1993年股东信 |
+| `david-s-gottesman` | `berkshire-hathaway` | 任职 | 2003年受邀出任董事。 | 2003年股东信 |
+| `susan-t-buffett` | `berkshire-hathaway` | 任职 | 1990年信写被提名接替 Ken Chace 出任董事；1993年信称「几年前」当选。 | 1990年股东信；1993年股东信 |
+| `joe-rosenfield` | `warren-buffett` | 朋友 | 巴菲特称「my Midwestern friend」。 | 2019年股东信 |
+| `walter-schloss` | `warren-buffett` | 朋友 | 巴菲特称「my long-time friend」。 | 2006年股东信 |
+| `bill-ruane` | `warren-buffett` | 公开交集 | 巴菲特称六十年前就认定其能长期取得超额回报。 | 2016年股东信 |
+| `berkshire-hathaway` | `washington-post` | 历史持仓 | 1973年买入，2013年以股换资产退出。 | 1985年股东信；2014年股东信 |
+| `berkshire-hathaway` | `dexter-shoe` | 历史控股 | 1993年以伯克希尔股票收购；后价值归零。 | 2007年股东信；2014年股东信 |
+| `berkshire-hathaway` | `wells-fargo` | 历史持仓 | 1989年买入；2022-03-31的13F已无持仓。 | 各年股东信；Form 13F-HR |
+| `berkshire-hathaway` | `goldman-sachs` | 历史持有优先股 | 2008年10月买入50亿美元优先股及权证；2011-04-18优先股被赎回。 | 2008年股东信；Form 10-Q |
+| `berkshire-hathaway` | `capital-cities-abc` | 历史持仓 | 1985–1986年大额投资；1996年初换成迪士尼股票。 | 1985年股东信；1996年股东信 |
+| `berkshire-hathaway` | `gillette` | 历史持仓 | 1989年买入可转换优先股，1991年转为普通股，2005年随合并换成宝洁股票。 | 1989、1991、2005年股东信 |
+| `gillette` | `procter-gamble` | 被并购 | 2005年吉列并入宝洁。 | 2005年股东信 |
+| `berkshire-hathaway` | `procter-gamble` | 历史持仓 | 2005年起持有；2016年大部分用于交换 Duracell；13F 2023-09-30已无。 | 2014–2016年股东信；Form 13F-HR |
+| `procter-gamble` | `duracell` | 交换 | 2016年伯克希尔以所持宝洁股票交换 Duracell。会计口径本图未展开。 | 2014年股东信；2016年股东信 |
+| `berkshire-hathaway` | `ibm` | 历史持仓 | 2011年起买入，2018-03-31的13F已无持仓。 | 2011年股东信；Form 13F-HR |
+| `berkshire-hathaway` | `us-airlines-portfolio` | 历史持仓 | 2016年起买入四家美国航空公司，2020年全部卖出；达美2026年重新出现在13F。 | 2016年股东信；Form 13F-HR；2020年股东大会实录 |
+| `bhe` | `byd` | 持仓 | 225,000,000股（2009–2021年持股表；2021年信脚注称由BHE持有）。2021年后尚未核实。 | 2008年股东信；2021年股东信 |
+
 ## 机器可读文件
 
 `network.json` 与上表同源，字段为：
@@ -410,4 +483,5 @@ flowchart TB
 - **13F 中小于 20 亿美元的发行人**：本图未逐一建节点，留给投资档案。
 - **待完成交易**：PacifiCorp 拟出售华盛顿州相关资产（2026-02-15 签约，预期 2027 上半年交割）尚未完成，不画成已剥离。
 - **董事会完整名单**：2025 年报内封另有 Howard G. Buffett、Susan A. Buffett 等董事，人物细节归 `parts/people/`，本图只收与资本配置和经营职责直接相关的任职边。
+- **第二轮补入的历史节点**：华盛顿邮报、德克斯特、富国银行、高盛、Capital Cities/ABC、吉列、宝洁、IBM、航空股汇总、比亚迪等节点来自投资档案，按「历史持仓」或注明时点画边；迪士尼（Capital Cities 换股后的持仓）未建节点，因退出时间尚未核实。人物节点只画股东信或官方公告写明的任职与关系。
 - **组合时点**：公开持仓数字停在 2025-12-31；2026 年季度 13F 若有增减，需后续更新，不在本初稿用第三方汇总倒推。
