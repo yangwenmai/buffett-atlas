@@ -8,11 +8,11 @@
 
 ---
 
-### 1930
+### 1930-08-30
 
 - 事件：在奥马哈出生
-- 说明：伯克希尔官方讣告所附 Greg Abel 悼词写道：Warren was born in Omaha in 1930, as the country entered the Great Depression.（沃伦于 1930 年在奥马哈出生，当时美国正进入大萧条。）悼词还写，他两岁不到，道琼斯工业平均指数跌到 41。官方文件只写到年份和地点，没有写出具体出生日。许多二手辞书和人物条目记为 1930 年 8 月 30 日，本轮未在伯克希尔官方文件中核到逐日记载，故不把精确日期写死。2026-09-18 致股东信中，他写 “Recently, I celebrated my 96th birthday”（最近，我和家人、朋友一起过了 96 岁生日），与夏末前后过生日相符，但单独不能当作精确日期的证明。
-- 来源：[2026-12-01 官方讣告与 Abel 悼词](https://www.berkshirehathaway.com/dec0126.pdf)；生日近况见 [2026-09-18 致股东信](https://berkshirehathaway.com/news/sep1826.pdf)
+- 说明：伯克希尔官方讣告所附 Greg Abel 悼词写道：Warren was born in Omaha in 1930, as the country entered the Great Depression.（沃伦于 1930 年在奥马哈出生，当时美国正进入大萧条。）悼词还写，他两岁不到，道琼斯工业平均指数跌到 41。具体日期来自巴菲特本人的股东信：2013 年信写 I think back to August 30, 1983 – my birthday – when I went to see Mrs. B (Rose Blumkin)（我想起 1983 年 8 月 30 日——我的生日——那天我去见 B 夫人〔罗丝·布拉姆金〕）；2015 年信写 On August 30, 2030 – my 100th birthday – I plan to announce …（2030 年 8 月 30 日——我的 100 岁生日——我打算宣布……）。两句合起来，生日是 8 月 30 日、出生年是 1930 年，与悼词的年份一致。2026-09-18 致股东信中 “Recently, I celebrated my 96th birthday”（最近，我过了 96 岁生日）也与此相符。内布拉斯加家具城投资档案（1983-08-30 他生日那天去见 B 夫人）与 2023-04-12 访谈记录（九十岁生日 2020-08-30 前后开始买日本商社）与本条一致。
+- 来源：[2013 年股东信](https://www.berkshirehathaway.com/letters/2013ltr.pdf)；[2015 年股东信](https://www.berkshirehathaway.com/letters/2015ltr.pdf)；[2026-12-01 官方讣告与 Abel 悼词](https://www.berkshirehathaway.com/dec0126.pdf)；[2026-09-18 致股东信](https://berkshirehathaway.com/news/sep1826.pdf)
 
 ### 1938
 
@@ -38,11 +38,23 @@
 - 说明：2013 年股东信写：I learned most of the thoughts in this investment discussion from Ben’s book The Intelligent Investor, which I bought in 1949. My financial life changed with that purchase.（这次投资讨论里的大多数想法，我是从本的《聪明的投资者》里学来的，那本书我 1949 年买下。我的财务人生因这次购买而改变。）读这本书之前，他试过图表、用市场指标预测走势、坐在经纪行里看行情带，觉得有趣，但总感觉没有进展。
 - 来源：[2013 年股东信](https://www.berkshirehathaway.com/letters/2013ltr.pdf)（信末署期 2014-02-28）
 
+### 1950–1951
+
+- 事件：在哥伦比亚大学商学院读书
+- 说明：1995 年股东信写：I attended Columbia University's business school in 1950-51（我在 1950–51 年就读于哥伦比亚大学商学院）。下面 1951 年 1 月走访 GEICO 一条，就发生在这段求学期间。
+- 来源：[1995 年股东信](https://berkshirehathaway.com/letters/1995.html)
+
 ### 1951-01
 
 - 事件：在哥伦比亚大学因格雷厄姆求学，并走访 GEICO
-- 说明：2010 年股东信（署期 2011-02-26）写：“Sixty years ago last month, GEICO entered my life.”（六十前的上个月，GEICO 走进了我的生活。）按署期回推，走访约在 1951 年 1 月。当时他是 20 岁的哥伦比亚研究生，去那里是因为 “my hero, Ben Graham, taught a once-a-week class at the school”（我的英雄本·格雷厄姆在那里每周教一次课）。他在图书馆翻到格雷厄姆是 Government Employees Insurance Co.（后称 GEICO）董事长，次日周六坐早班火车去公司。不久毕业，回奥马哈做证券推销，主推 GEICO；并在见过公司的 Lorimer Davidson（信中称 Davy）后，把 GEICO 做成自己约 9,800 美元投资组合的 75%。他说即便如此，仍觉得 “over-diversified”（分散得过头了）。本科就读路径（沃顿、内布拉斯加等）常见于活动简介，股东信无完整自述，本稿不写。
+- 说明：2010 年股东信（署期 2011-02-26）写：“Sixty years ago last month, GEICO entered my life.”（六十年前的上个月，GEICO 走进了我的生活。）按署期回推，走访约在 1951 年 1 月。当时他是 20 岁的哥伦比亚研究生，去那里是因为 “my hero, Ben Graham, taught a once-a-week class at the school”（我的英雄本·格雷厄姆在那里每周教一次课）。他在图书馆翻到格雷厄姆是 Government Employees Insurance Co.（后称 GEICO）董事长，次日周六坐早班火车去公司。不久毕业，回奥马哈做证券推销，主推 GEICO；并在见过公司的 Lorimer Davidson（信中称 Davy）后，把 GEICO 做成自己约 9,800 美元投资组合的 75%。他说即便如此，仍觉得 “over-diversified”（分散得过头了）。本科就读路径（沃顿、内布拉斯加等）常见于活动简介，股东信无完整自述，本稿不写。
 - 来源：[2010 年股东信](https://www.berkshirehathaway.com/letters/2010ltr.pdf)；GEICO 日后被买下的背景亦见 [1995 年股东信](https://berkshirehathaway.com/letters/1995.html)
+
+### 1954–1956 春
+
+- 事件：在纽约为格雷厄姆的 Graham-Newman Corp. 工作
+- 说明：1988 年股东信讲套利时写：I participated in one of these when I was 24 and working in New York for Graham-Newman Corp.（我 24 岁、在纽约为 Graham-Newman 公司工作时，参与过一笔这样的交易。）按 1930 年出生，24 岁即 1954–1955 年。2001 年股东信写：In August 1955, I was one of five employees, including two secretaries, working for the three managers of Graham-Newman Corporation（1955 年 8 月，我是为 Graham-Newman 公司三位管理人工作的五名员工之一，其中两位是秘书）；同一封信写到一笔 just before I left Graham-Newman in the spring of 1956（就在我 1956 年春离开 Graham-Newman 之前）完成的收购。入职的具体月份，信里没有写。
+- 来源：[1988 年股东信](https://berkshirehathaway.com/letters/1988.html)；[2001 年股东信](https://www.berkshirehathaway.com/letters/2001pdf.pdf)
 
 ### 1956
 
@@ -50,17 +62,17 @@
 - 说明：2020 年股东信写：Before my Berkshire years, I managed money for many individuals through a series of partnerships, the first three of those formed in 1956.（在伯克希尔岁月之前，我通过一系列合伙基金为许多人管钱，其中最早的三只成立于 1956 年。）这是他从替人管钱走向后来控股公司模式的起点。
 - 来源：[2020 年股东信](https://www.berkshirehathaway.com/letters/2020ltr.pdf)
 
-### 1959
-
-- 事件：与查理·芒格初次见面
-- 说明：2023 年股东信写，芒格虽然也在奥马哈出生、长大，但一生中 80% 的时间住在别处，Consequently, it was not until 1959 when he was 35 that I first met him.（因此，直到 1959 年他 35 岁时，我才第一次见到他。）两人早年都在奥马哈公立学校读书，办公室后来也离芒格童年住处不远，但相识更晚。这段友谊后来跨越六十多年，是伯克希尔史上最重要的人物关系之一。
-- 来源：[2023 年股东信](https://www.berkshirehathaway.com/letters/2023ltr.pdf)
-
 ### 约 1958–1959（信未写死年份）
 
 - 事件：以 31,500 美元买下奥马哈的房子，此后长期居住
 - 说明：2010 年股东信（2011-02-26）写：For the $31,500 I paid for our house, my family and I gained 52 years of terrific memories with more to come.（我为这栋房子付了 31,500 美元，家人和我由此得到了 52 年的美好记忆，而且还会有更多。）按“52 年记忆”回推，购房约在 1958–1959 年前后，信本身没有写出精确年份，正文不把某一年写死。他在同一段还写：The two best investments were wedding rings.（两笔最好的投资是结婚戒指。）未给出婚期。Abel 悼词则说，他在创办合伙基金后不久 “bought the modest Omaha house he would never leave”（买下那栋他再也不会离开的朴素奥马哈房子），这是官方悼词中的转述。
 - 来源：[2010 年股东信](https://www.berkshirehathaway.com/letters/2010ltr.pdf)；悼词表述见 [2026-12-01 Abel 悼词](https://www.berkshirehathaway.com/dec0126.pdf)
+
+### 1959
+
+- 事件：与查理·芒格初次见面
+- 说明：2023 年股东信写，芒格虽然也在奥马哈出生、长大，但一生中 80% 的时间住在别处，Consequently, it was not until 1959 when he was 35 that I first met him.（因此，直到 1959 年他 35 岁时，我才第一次见到他。）两人早年都在奥马哈公立学校读书，办公室后来也离芒格童年住处不远，但相识更晚。这段友谊后来跨越六十多年，是伯克希尔史上最重要的人物关系之一。
+- 来源：[2023 年股东信](https://www.berkshirehathaway.com/letters/2023ltr.pdf)
 
 ### 1962
 
@@ -131,8 +143,8 @@
 ### 1991-08-18
 
 - 事件：出任 Salomon Inc 临时董事长
-- 说明：1991 年股东信写：On August 18 of last year, when I was elected Interim Chairman of Salomon Inc, it was a different story: I put my mouth where our money was.（去年 8 月 18 日，当我被选为 Salomon Inc 临时董事长时，情形正好相反：我把嘴放到了我们的钱所在的地方。）这是所罗门国债拍卖违规事件后的危机处理。他在信中说，决定接手本身传达了一个信息：伯克希尔的经营管理者足够出色，他可以明显减少花在本公司的时间，而不担心公司进展停摆。常被引用的那句关于“亏钱可以理解、损失声誉则绝不宽贷”的话，本轮未核到国会证词或官方逐字稿，暂不加引号、不当作已核实原话。
-- 来源：[1991 年股东信](https://berkshirehathaway.com/letters/1991.html)。国会证词原文待补。
+- 说明：1991 年股东信写：On August 18 of last year, when I was elected Interim Chairman of Salomon Inc, it was a different story: I put my mouth where our money was.（去年 8 月 18 日，当我被选为 Salomon Inc 临时董事长时，情形正好相反：我把嘴放到了我们的钱所在的地方。）这是所罗门国债拍卖违规事件后的危机处理。他在信中说，决定接手本身传达了一个信息：伯克希尔的经营管理者足够出色，他可以明显减少花在本公司的时间，而不担心公司进展停摆。常被引用的那句声誉原话，Greg Abel 2025 年致股东信有引用：For over 25 years, at each shareholder meeting we played a clip from Warren’s 1991 Salomon Brothers Congressional testimony: “Lose money for the firm, and I will be understanding; lose a shred of reputation for the firm, and I will be ruthless.”（25 年多来，我们每次股东大会都会播放沃伦 1991 年在国会就所罗门兄弟作证的一段视频：「让公司亏钱，我会理解；让公司丢掉一丝声誉，我会毫不留情。」）这是伯克希尔官方信件对证词的转引，国会记录原文本稿仍未取得。巴菲特本人在 2010 年股东信所附致经理人备忘录里写过同一意思：We can afford to lose money – even a lot of money. But we can’t afford to lose reputation – even a shred of reputation.（我们亏得起钱——哪怕很多钱。但我们亏不起声誉——哪怕一丝声誉。）他说这句话自己已在这类备忘录里写了 25 年以上。
+- 来源：[1991 年股东信](https://berkshirehathaway.com/letters/1991.html)；[2025 年 Abel 致股东信](https://www.berkshirehathaway.com/letters/2025ltr.pdf)；[2010 年股东信](https://www.berkshirehathaway.com/letters/2010ltr.pdf)（附经理人备忘录）。国会记录原文待补。
 
 ### 1992-06
 
@@ -206,6 +218,12 @@
 - 说明：他在 Giving Pledge 承诺书《My Philanthropic Pledge》中重申：First, my pledge: More than 99% of my wealth will go to philanthropy during my lifetime or at death.（首先，我的承诺：我超过 99% 的财富将在有生之年或去世时用于慈善。）他写，自己和家人并不会因履行这 99% 的承诺而失去任何需要或想要的东西；并提到“including shares given by my late wife, Susan Buffett”（包括我已故的妻子苏珊·巴菲特给出的股份）。承诺书署年 2010，网站标注 “Pledged in 2010”，本轮未在该页核到更精确的签署日。妻子去世的精确日期未在本轮核到的伯克希尔信件中写出，故不补写。
 - 来源：[Giving Pledge 承诺书](https://www.givingpledge.org/pledger/warren-buffett/)
 
+### 2011-04-30
+
+- 事件：在股东大会上说，希望被记住为「老师」
+- 说明：年会上芒格先接话，转述巴菲特说过葬礼上希望别人说「这是我见过最老的遗体」。巴菲特随后答：Yeah, I would — if you really ask me, I'd probably like "teacher." I enjoy teaching a lot. … I've benefited by some fabulous teachers, starting with my dad, but going on to Ben Graham, going on to Tom Murphy, I mean, lots of great teachers.（是的，如果你真要问我，我大概会选「老师」。我很喜欢教书。……我受益于一些了不起的老师，从我父亲开始，然后是本·格雷厄姆，然后是汤姆·墨菲，很多很棒的老师。）
+- 来源：[CNBC Warren Buffett Archive，2011 年股东大会上午场实录](https://buffett.cnbc.com/video/2011/04/30/morning-session---2011-berkshire-hathaway-annual-meeting.html)
+
 ### 2013
 
 - 事件：在股东信中公布给妻子信托的投资指示
@@ -217,6 +235,12 @@
 - 事件：十年对赌结束：指数基金总收益 125.8%，年复合 8.5%
 - 说明：2017 年股东信公布最终成绩。他挑选的标普 500 指数基金十年总收益 125.8%，平均年收益 8.5%；五只“基金的基金”的最终总收益分别为 21.7%、42.3%、87.7%、2.8%、27.0%，平均年收益分别为 2.0%、3.6%、6.5%、0.3%、2.4%。2008 年五只基金曾全部击败指数，此后九年总体都落后。2012 年末，双方同意卖掉原先为奖金账户买的债券，改买 11,200 股伯克希尔 B 股。结果：Girls Inc. of Omaha found itself receiving $2,222,279 last month rather than the $1 million it had originally hoped for.（奥马哈女孩公司上个月收到了 2,222,279 美元，而不是最初指望的 100 万美元。）按 2017 年信通常在 2018 年 2 月发布推算，“上个月”约为 2018 年 1 月。
 - 来源：[2017 年股东信（收入 2017 年报）](https://www.berkshirehathaway.com/2017ar/2017ar.pdf)
+
+### 2017-05-06
+
+- 事件：再次在年会上说，最想被记住的是教书
+- 说明：一位股东提到自己 2011 年问过他想被后人记住什么，这次问芒格。巴菲特答：It — I really like teaching. So, basically, I've been doing it formally and, you could say, somewhat informally, all my life. And I certainly had the greatest teachers you can imagine. So, if somebody thought that I did a decent job at teaching, I'd feel very good about that.（我真的很喜欢教书。我一辈子都在做这件事，有正式的，也可以说有不那么正式的。我也确实遇到了你能想象的最好的老师。所以，如果有人觉得我教得还不错，我会感觉很好。）2025 年年会下午场谈到芒格等老师时，他又说：and, of course, my dad was an incredible teacher.（当然，我父亲是一位了不起的老师。）2021 年股东信「Thanks」一节还写：I taught my first investing class 70 years ago. … finally “retiring” from that pursuit in 2018.（我七十年前教了第一堂投资课……直到 2018 年才从这件事上「退休」。）
+- 来源：[CNBC Warren Buffett Archive，2017 年股东大会下午场实录](https://buffett.cnbc.com/video/2017/05/06/afternoon-session---2017-berkshire-hathaway-annual-meeting.html)；2025 年下午场实录见 talks/ 中 2025-05-03 条目所列 CNBC 页面；[2021 年股东信](https://www.berkshirehathaway.com/letters/2021ltr.pdf)
 
 ### 2018 初
 
@@ -274,6 +298,6 @@
 
 ### 2026-12-01
 
-- 事件：在奥马哈安详去世，享年 96 岁
-- 说明：伯克希尔 2026-12-01 官方新闻稿宣布：Warren E. Buffett, its Chairman Emeritus, passed away peacefully today at the age of 96.（其名誉董事长沃伦·E·巴菲特于今日安详去世，享年 96 岁。）公告未公布时刻与死因，本稿不推测。董事长 Howard Buffett 代表家属确认，并说在家人和朋友之后，父亲最爱的就是伯克希尔，他深切关心公司在自己离去后仍能继续兴旺。CEO Greg Abel 附悼词，称历史会记录他是最伟大的投资者，而读过他信件或见过他的人会记住更罕见的一点：一个从未停止学习和教学的人。悼词里“希望被记住为老师”、以及 2025 年年会称父亲是 “an incredible teacher”（一位了不起的老师）等原话，目前依据 Abel 转述和新闻报道，本轮尚未回听年会录像，不把二手转写当作已核原话。公司和家属将在下一次伯克希尔年会上纪念他的一生。
+- 事件：去世，享年 96 岁（公告电头为内布拉斯加州奥马哈；去世地点公告未写）
+- 说明：伯克希尔 2026-12-01 官方新闻稿宣布：Warren E. Buffett, its Chairman Emeritus, passed away peacefully today at the age of 96.（其名誉董事长沃伦·E·巴菲特于今日安详去世，享年 96 岁。）公告未公布时刻与死因，本稿不推测。董事长 Howard Buffett 代表家属确认，并说在家人和朋友之后，父亲最爱的就是伯克希尔，他深切关心公司在自己离去后仍能继续兴旺。CEO Greg Abel 附悼词，称历史会记录他是最伟大的投资者，而读过他信件或见过他的人会记住更罕见的一点：一个从未停止学习和教学的人。「老师」一说，巴菲特本人在 2011、2017 年年会上都讲过，2025 年年会又称父亲是 an incredible teacher，原话见本时间线 2011-04-30、2017-05-06 两条（据 CNBC 年会实录）。公司和家属将在下一次伯克希尔年会上纪念他的一生。
 - 来源：[2026-12-01 官方讣告与 Abel 悼词](https://www.berkshirehathaway.com/dec0126.pdf)

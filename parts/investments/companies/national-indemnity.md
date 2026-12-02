@@ -15,7 +15,7 @@ status: "持有中"
 - 中文通行名：国家赔偿保险公司 / National Indemnity
 - 证券代码 / 交易所：无（非上市公司；伯克希尔全资保险子公司）
 - 持有状态（以来源为准）：持有中（1967 年起）
-- 相关关系网节点 id（如有）：
+- 相关关系网节点 id（如有）：`nico-primary`、`nico-group`（`nico-primary` 为直保初级业务，`nico-group` 为再保险通道）
 
 ## 为什么投
 

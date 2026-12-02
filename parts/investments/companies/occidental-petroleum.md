@@ -15,13 +15,29 @@ status: "持有中"
 - 中文通行名：西方石油 / 西方石油公司
 - 证券代码 / 交易所：OXY / 纽约证券交易所
 - 持有状态（以来源为准）：持有中。结构包括：按权益法核算的普通股、不可投票的累计永久优先股，以及普通股权证。2025 年信仍将其与 Kraft Heinz 并列为主要权益法投资。另，Abel 2025 年信宣布收购其化工子公司 OxyChem，那是经营性收购，应另档记录，不与这笔证券投资混成一笔。
-- 相关关系网节点 id（如有）：
+- 相关关系网节点 id（如有）：`occidental`、`oxychem`（`oxychem` 为 2026-01-02 交割收购的化工业务）
 
 ## 为什么投
 
 2019 年信在持股表脚注中记录了 100 亿美元「由优先股和购买普通股的权证组成」的投资，但没有用单独章节展开「为什么是西方石油」。更完整的商业理由（对管理层、页岩资产或与伯克希尔能源业务的协同）若要写入，需补 2019 年前后信件未覆盖的公告、年会问答或后续信件专段，本稿不补二手转述。出处：[2019 年股东信](https://www.berkshirehathaway.com/letters/2019ltr.pdf)。
 
 2025 年信在讨论经营性收购时说，OxyChem 是他们「通过在西方石油的投资而首次接触到的、管理良好的工业化工生意」。这是后见的业务接触，不是 2019 年买入时写下的理由。出处：[2025 年股东信](https://www.berkshirehathaway.com/letters/2025ltr.pdf)。
+
+**巴菲特本人的话（第二轮补）。** 2022 年年会上，他解释为何 2 月底开始买入普通股：
+
+> And in the case of Occidental specifically, they'd had an analyst presentation … I read it over a weekend — and that was the weekend when the annual report came out — I read it over a weekend. And what [CEO] Vicki Hollub was saying made nothing but sense. And I decided that it was a good place to put Berkshire's money.
+
+译文：具体到西方石油，他们做过一次分析师说明会……我在一个周末读完了——就是年报发布的那个周末。[CEO] Vicki Hollub 说的话，句句在理。我认定，这是放伯克希尔的钱的好地方。
+
+他还说，大约两周就买到了西方石油 14% 的股份。出处：[CNBC 巴菲特档案 2022 年会上午场逐字稿](https://buffett.cnbc.com/video/2022/05/02/morning-session---2022-meeting.html)。
+
+2023 年股东信把西方石油和可口可乐、运通并列为「预期无限期持有」的仓位，并写明不打算收购或经营它：
+
+> Though we very much like our ownership, as well as the option, Berkshire has no interest in purchasing or managing Occidental. We particularly like its vast oil and gas holdings in the United States, as well as its leadership in carbon-capture initiatives, though the economic feasibility of this technique has yet to be proven.
+
+译文：尽管我们非常喜欢这笔持股和那份期权，伯克希尔无意收购或经营西方石油。我们特别看重它在美国庞大的油气资产，以及它在碳捕集方面的领先地位，尽管这项技术的经济可行性尚未得到证明。
+
+同信评价：「Vicki does know how to separate oil from rock, and that’s an uncommon talent」（Vicki 确实懂得如何把油从岩石里分离出来，这是一种不常见的才能）。2023 年末持有 27.8% 普通股。出处：[2023 年股东信](https://www.berkshirehathaway.com/letters/2023ltr.pdf)。2024 年年会上，他补充说西方石油「是 Cities Service 的延续」，那是他买的第一只股票（[2024 年会下午场逐字稿](https://buffett.cnbc.com/video/2024/05/06/afternoon-session---2024-meeting.html)）。
 
 ## 投了什么
 
@@ -35,6 +51,8 @@ status: "持有中"
   出处：[2024 年 10-K](https://www.berkshirehathaway.com/2024ar/202410-k.pdf) 附注 4、附注 5 及相关 MD&A。
 - 普通股是何时、以何成本从零增至 28.2%，2019 年信的 100 亿美元口径只覆盖优先股和权证，不包含后来的普通股买入。增持路径尚未按各季 13F 或年报逐笔排列。
 - 2025 年信：仍持有权益法投资，主要是 Kraft Heinz 和 Occidental；并宣布收购 OxyChem。OxyChem 的对价和交割条件以该信及随后公告为准，不写入本档案的「投了什么」作为同一笔证券投资。
+
+- 13F 口径（普通股季末股数，第二轮补）：2022-03-31 136,373,000；2022-06-30 158,549,729；2022-09-30 至 12-31 194,351,650；2023-03-31 211,707,119；2023-06-30 至 09-30 224,129,192；2023-12-31 243,715,804；2024-03-31 248,018,128；2024-06-30 至 09-30 255,281,524；2024-12-31 264,178,414；2025-03-31 起至 2026-09-30 264,941,431。另：13F 在 2019-09-30、2019-12-31、2020-03-31 申报过 7,467,508 / 18,933,054 / 18,933,054 股西方石油普通股，2020-06-30 归零；这段小仓位的来历信件未说明，本稿不推测。出处：伯克希尔 13F-HR，SEC EDGAR CIK 1067983。
 
 ## 投后收益
 
