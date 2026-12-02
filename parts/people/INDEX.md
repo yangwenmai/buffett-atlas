@@ -18,7 +18,7 @@
 | [阿吉特·贾殷](profiles/ajit-jain.md) | 1985 或 1986 年起主持再保险（股东信两种写法并存，见档案）；2018 年起保险业务副主席 |
 | [比尔·盖茨](profiles/bill-gates.md) | 长期朋友；2006 年起巴菲特向盖茨基金会作出大额、不可撤销的伯克希尔股票捐赠承诺 |
 | [托德·库姆斯](profiles/todd-combs.md) | 2010 年起投资经理，后续也负责 GEICO 运营整顿 |
-| [泰德·韦施勒](profiles/ted-weschler.md) | 2012 年起投资经理，与库姆斯一起承接证券组合 |
+| [泰德·韦施勒](profiles/ted-weschler.md) | 2012 年起投资经理，与库姆斯一起承接证券组合；2010、2011 年 GLIDE 慈善午餐得主（当时匿名，见档案与 lunches/） |
 | [罗丝·布拉姆金](profiles/rose-blumkin.md) | 内布拉斯加家具城创始人；1983 年把控股权卖给伯克希尔 |
 | [凯瑟琳·格雷厄姆](profiles/katharine-graham.md) | 《华盛顿邮报》公司长期管理者；1973 年起的投资与董事会关系 |
 | [汤姆·墨菲](profiles/thomas-murphy.md) | Capital Cities/ABC 管理者；巴菲特多次称为管理上的老师 |

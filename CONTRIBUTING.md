@@ -101,3 +101,12 @@
 ## 提交
 
 提交说明写清改了哪一类条目。PR 请按 `.github/PULL_REQUEST_TEMPLATE.md` 逐项核对。一次 PR 尽量围绕同一主题（同一家公司、同一年股东信、同一组关系），便于复核来源。
+
+## 新增一场慈善午餐整理
+
+1. 先读 `parts/lunches/README.md` 与 `SOURCES.md`。复制 `parts/lunches/_template.md` 为 `parts/lunches/auctions/YYYY.md`（若不是 2000–2022 年巴菲特主持的 Power of One 场次，用更明确的 slug）。
+2. 写清拍卖年份、得标价、得主（若公开）、用餐地点，并给出 GLIDE、eBay、得主本人或当日可核对报道的来源。
+3. 常见汇总博客不足以单独落下一笔价格或一个名字。来源冲突时并列，不要自行选一个写成定论。
+4. 在 `parts/lunches/INDEX.md` 的编年表中补一行，并在「相关条目」里链到已有的时间线或人物档案；对方页面也要加回链。
+5. 不要把午餐得主默认写入 `parts/network/`。关系网目前按伯克希尔投资与治理机构收录。
+

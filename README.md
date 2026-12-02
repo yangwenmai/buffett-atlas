@@ -8,7 +8,7 @@
 
 ## 这份库里有什么
 
-六个部分，目录与含义固定：
+七个部分，目录与含义固定：
 
 1. 人生履历时间线 — `parts/timeline/`
 2. 逐笔投资档案 — `parts/investments/`（每家公司写清：为什么投、投了什么、投后收益、持有时长）
@@ -16,6 +16,7 @@
 4. 人物关系（芒格等好友）— `parts/people/`
 5. 伯克希尔投资机构关系网 — `parts/network/`
 6. 访谈与大会视频 — `parts/talks/`（访谈、伯克希尔股东大会，以及其他公开大会；条目链官方或一手视频，不把成片默认放进仓库）
+7. 慈善午餐 — `parts/lunches/`（GLIDE Foundation 的 Power of One 拍卖；2000–2022 年由巴菲特主持，另有 2026 年独立合作场次）
 
 本仓库先搭结构。条目必须有来源，不编造日期、引文、收益或持仓。
 
@@ -26,6 +27,8 @@ buffett-atlas/
 ├── README.md
 ├── CONTRIBUTING.md
 ├── LICENSE
+├── assets/
+│   └── portraits/          # 可合法再利用的肖像与 ATTRIBUTION.md
 └── parts/
     ├── timeline/
     │   ├── README.md
@@ -50,14 +53,20 @@ buffett-atlas/
     │   ├── SOURCES.md
     │   ├── network.md
     │   └── network.json
-    └── talks/
+    ├── talks/
+    │   ├── README.md
+    │   ├── INDEX.md
+    │   ├── _template.md
+    │   └── events/
+    └── lunches/
         ├── README.md
         ├── INDEX.md
+        ├── SOURCES.md
         ├── _template.md
-        └── events/
+        └── auctions/
 ```
 
-`timeline.md` 与 `network.md`、以及 `companies/`、`years/`、`profiles/` 下的条目文件，是各部分的数据文件，按对应目录里的 README 和模板来写。
+`timeline.md` 与 `network.md`、以及 `companies/`、`years/`、`profiles/`、`auctions/` 下的条目文件，是各部分的数据文件，按对应目录里的 README 和模板来写。可合法使用的肖像在 `assets/portraits/`，许可与署名见该目录的 `ATTRIBUTION.md`。
 
 ## 渲染与更新
 

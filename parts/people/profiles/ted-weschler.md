@@ -20,11 +20,14 @@ network_id: "ted-weschler"
 
 公告写明：在巴菲特不再担任 CEO 之后，库姆斯与韦施勒——或许再加一位管理人——将在当时的 CEO 与董事会总体指导下，负责伯克希尔全部股票与债券组合。2011 年股东信说，两人都有出色的投资技能和对伯克希尔的深层认同；2012 年每人将管理数十亿美元，但他们「有头脑、判断力和品格」，足以在巴菲特与芒格不再经营时管理全部组合。信中还说，两人有很好的「商业头脑」，能帮助下一任 CEO 做收购。
 
+GLIDE 后来的沿革页写，韦施勒是 2010 年和 2011 年 Power of One 慈善午餐拍卖的得主，当时要求匿名；2011 年加入伯克希尔前后，这一参与才被公开。伯克希尔 2011-09-12 聘用公告本身没有提到午餐。相识与两次晚餐的经过，见报道转述和午餐专栏，不要写成官方公告里的句子。
+
 ## 已知交集
 
 - **2011-09-12**：官方宣布将于 2012 年初加入。（[公告](https://www.berkshirehathaway.com/news/sep1211.pdf)）
 - **2012 年初**：就任。（2011 年股东信：「年刚过不久，泰德·韦施勒也加入了。」）
 - **2014 年专信**：与库姆斯并列，被巴菲特称为「在所有方面都是一流的」。
+- **2010 年、2011 年**：GLIDE 后来写明，他是这两年慈善午餐拍卖的得主，当时要求匿名。金额分别为 2,626,311 美元与 2,626,411 美元。见 [2010 年](../../lunches/auctions/2010.md)、[2011 年](../../lunches/auctions/2011.md)。
 
 ## 原话摘录
 
@@ -53,3 +56,4 @@ network_id: "ted-weschler"
 - [2011 年 9 月 12 日公告](https://www.berkshirehathaway.com/news/sep1211.pdf)
 - [2011 年年报](https://www.berkshirehathaway.com/2011ar/2011ar.pdf)
 - [2014 年专信 *Berkshire – Past, Present and Future*](https://www.berkshirehathaway.com/SpecialLetters/WEB%20past%20present%20future%202014.pdf)
+- 午餐相关：[GLIDE 2024 年沿革页](https://www.glide.org/2024-power-of-one-auction-passes-the-torch/)；[CNBC 2011-09-12，转述 Carol Loomis / Fortune](https://www.cnbc.com/2011/09/12/53m-dinners-with-warren-buffett-lead-to-dream-job-for-money-manager.html)；专栏总入口 [parts/lunches/INDEX.md](../../lunches/INDEX.md)
