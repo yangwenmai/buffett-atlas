@@ -1,0 +1,2085 @@
+{
+  "meta": {
+    "title": "伯克希尔投资机构关系网（初稿）",
+    "as_of_primary": "2025-12-31",
+    "as_of_subsequent_events": "2026-07-24",
+    "currency": "USD millions unless noted",
+    "node_count": 124,
+    "edge_count": 169,
+    "notes": "经营子公司若官方未写明 wholly-owned/100%，关系类型用「控股」而非「全资控股」。业务分组边不是法律控股链条。公开持仓节点不是逐笔投资档案。完整来源见 SOURCES.md。",
+    "source_labels": {
+      "ceo": "2025年报CEO信函",
+      "a2": "2025年报附录A-2经营公司",
+      "cover": "2025年报内封「董事与高管」",
+      "i1": "2025 Form 10-K Item 1",
+      "n2": "2025 Form 10-K 附注2",
+      "n4": "2025 Form 10-K 附注4",
+      "n5": "2025 Form 10-K 附注5",
+      "nci": "2025 Form 10-K 非控股权益收购叙述（约K-115）",
+      "mda": "2025 Form 10-K Item 7 MD&A",
+      "sig": "2025 Form 10-K 签字页（2026-02-28）",
+      "13f": "Form 13F-HR，报告日2025-12-31，2026-02-17申报",
+      "subs": "伯克希尔官方子公司链接页（检索于2026-12-02）",
+      "bhe": "BHE Form 10-K，期间截至2025-12-31（截至2026-01-31的股权表述）",
+      "tm8k": "Taylor Morrison Form 8-K（2026-05-31签署并购协议）",
+      "tmpr": "Berkshire与Taylor Morrison交割新闻稿（2026-07-24）",
+      "q2": "Berkshire Form 10-Q，期间截至2026-06-30（2026-08-08签字）",
+      "ex21": "2025 Form 10-K Exhibit 21（截至2025-12-31的法律子公司名单）"
+    }
+  },
+  "nodes": [
+    {
+      "id": "berkshire-hathaway",
+      "name": "Berkshire Hathaway Inc.（伯克希尔·哈撒韦）",
+      "type": "公司",
+      "description": "特拉华州注册控股公司，总部内布拉斯加州奥马哈 Farnam Street 3555。经营保险（直接与再保险）、货运铁路、公用事业与能源，以及众多制造、服务与零售业务。2025年末全球雇员约387,800人（附录合计387,815人）；保险浮存金约1,760亿美元。截至2026-01-31：A类普通股511,820股、B类1,389,605,139股。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司"
+    },
+    {
+      "id": "warren-buffett",
+      "name": "Warren E. Buffett（沃伦·巴菲特）",
+      "type": "人物",
+      "description": "伯克希尔董事会主席、前任首席执行官。2025年报CEO信函写明其仍任主席，每周五天在办公室，并继续参与保险承保、非保险业务与资本配置（含股票投资）。",
+      "sources": "2025年报CEO信函；2025年报内封「董事与高管」"
+    },
+    {
+      "id": "greg-abel",
+      "name": "Gregory E. Abel（格雷格·阿贝尔）",
+      "type": "人物",
+      "description": "伯克希尔首席执行官。2025年报为其首封致股东信；2025 Form 10-K于2026-02-28由他以「Director—President and Chief Executive Officer」签字。信函写明资本配置与非保险业务的最终责任在CEO。",
+      "sources": "2025年报CEO信函；2025 Form 10-K 签字页（2026-02-28）；2025年报内封「董事与高管」"
+    },
+    {
+      "id": "ajit-jain",
+      "name": "Ajit Jain（阿吉特·贾恩）",
+      "type": "人物",
+      "description": "伯克希尔副主席，分管保险业务（Vice Chairman – Insurance Operations）。",
+      "sources": "2025年报内封「董事与高管」；2025年报CEO信函"
+    },
+    {
+      "id": "ted-weschler",
+      "name": "Ted Weschler（泰德·韦施勒）",
+      "type": "人物",
+      "description": "2025年报CEO信函：管理约6%的投资组合，并包括原由 Todd Combs 负责的一部分；亦参与重大机会评估。",
+      "sources": "2025年报CEO信函"
+    },
+    {
+      "id": "adam-johnson",
+      "name": "Adam Johnson（亚当·约翰逊）",
+      "type": "人物",
+      "description": "消费品、服务与零售业务总裁，负责一个由32家公司组成的组合；此前任 NetJets CEO 十年，在伯克希尔工作近30年。",
+      "sources": "2025年报CEO信函"
+    },
+    {
+      "id": "katie-farmer",
+      "name": "Katie Farmer（凯蒂·法默）",
+      "type": "人物",
+      "description": "2025年报CEO信函在股东大会安排中将其与 BNSF 并列介绍（Katie Farmer (BNSF)）。具体法定职务名称在本图未再从委任文件逐条核对，标为尚未单独核实。",
+      "sources": "2025年报CEO信函"
+    },
+    {
+      "id": "charles-chang",
+      "name": "Charles C. Chang（查克·张）",
+      "type": "人物",
+      "description": "2025年报CEO信函宣布：Marc Hamburg 于2026-06-01交出CFO职责，由 Chuck Chang 继任，Hamburg 于2027-06-01退休。2026-08-08的Form 10-Q由 Charles C. Chang 以 Senior Vice President and Principal Financial Officer 签字。",
+      "sources": "2025年报CEO信函；Berkshire Form 10-Q，期间截至2026-06-30（2026-08-08签字）"
+    },
+    {
+      "id": "marc-hamburg",
+      "name": "Marc D. Hamburg（马克·汉堡）",
+      "type": "人物",
+      "description": "2025年报内封仍列为高级副总裁兼CFO；10-K于2026-02-28由其以 Senior Vice President—Principal Financial Officer 签字。其后职务交接见 charles-chang 节点。",
+      "sources": "2025年报内封「董事与高管」；2025 Form 10-K 签字页（2026-02-28）；2025年报CEO信函"
+    },
+    {
+      "id": "rebecca-liebert",
+      "name": "Rebecca Liebert（丽贝卡·利伯特）",
+      "type": "人物",
+      "description": "Lubrizol 首席执行官；2025年报称其在收购 OxyChem 中发挥重要作用，并在 OxyChem CEO Wade Alleman 之外，同时承担对 OxyChem 的责任。",
+      "sources": "2025年报CEO信函"
+    },
+    {
+      "id": "bh-primary",
+      "name": "Berkshire Hathaway Primary Group（BH Primary）",
+      "type": "其他机构",
+      "description": "10-K 将伯克希尔保险承保业务分为三组之一：由多家独立管理的保险公司组成，主要向美国保单持有人提供多种保险。2025年净承保保费近90%来自美国，其中约40%为非许可（non-admitted）业务。此节点是业务分组，不是单独披露的法律控股公司。",
+      "sources": "2025 Form 10-K Item 1"
+    },
+    {
+      "id": "bhrg",
+      "name": "Berkshire Hathaway Reinsurance Group（BHRG）",
+      "type": "其他机构",
+      "description": "10-K 所述全球再保险组合，在23个国家开展业务，通过 NICO Group、General Re Group 与 TransRe Group 承保财产、责任、寿险与健康险再保险。此节点是业务分组。",
+      "sources": "2025 Form 10-K Item 1"
+    },
+    {
+      "id": "geico",
+      "name": "GEICO",
+      "type": "子公司",
+      "description": "总部马里兰州。主要向美国50州及哥伦比亚特区个人销售私家车保险，按保费计2025年市场份额约11.6%，为第三大。2025年末雇员29,541人（附录A-2）。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "nico-primary",
+      "name": "NICO Primary Group（国民赔偿初级保险）",
+      "type": "子公司",
+      "description": "通过内布拉斯加州注册的 National Indemnity Company 及关联公司，在许可与过剩/剩余额度基础上承保商业车险与一般责任险，主要通过代理人和经纪人全国销售。附录A-2列为 National Indemnity Primary Group，雇员896人。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司"
+    },
+    {
+      "id": "bh-homestate",
+      "name": "Berkshire Hathaway Homestate Companies",
+      "type": "子公司",
+      "description": "通过 Berkshire Hathaway Homestate Insurance Company 及关联公司提供工伤补偿、商业车险与商业财产保险，总部奥马哈。附录雇员1,258人。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "bh-specialty",
+      "name": "Berkshire Hathaway Specialty Insurance",
+      "type": "子公司",
+      "description": "通过 Berkshire Hathaway Specialty Insurance Company 及关联公司提供商业财产与责任、高管与职业责任等保险；总部波士顿，并在美国、澳大利亚、加拿大、新西兰及亚洲、欧洲设有机构。附录雇员1,481人。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "rsui",
+      "name": "RSUI Group",
+      "type": "子公司",
+      "description": "与 CapSpecialty 一并在10-K中作为 BH Primary 成员描述：在美国以许可与非许可方式开展财产与责任保险，重点为财产、伞式/超额责任、职业责任、董事责任与一般责任。附录将 RSUI and CapSpecialty 合计雇员692人。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司"
+    },
+    {
+      "id": "capspecialty",
+      "name": "CapSpecialty",
+      "type": "子公司",
+      "description": "见 rsui 节点。10-K 将二者并列描述，未在此拆分各自保费或雇员。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司"
+    },
+    {
+      "id": "medpro",
+      "name": "MedPro Group",
+      "type": "子公司",
+      "description": "美国医疗责任保险主要提供者之一，总部印第安纳州韦恩堡，向医师、医院及养老等机构提供定制医疗责任保险，亦通过关联公司向国际市场及其他专业责任、意外健康领域扩展。附录雇员1,295人。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "mlmic",
+      "name": "MLMIC Insurance Company",
+      "type": "子公司",
+      "description": "总部纽约州奥尔巴尼，主要通过经纪人和直销在纽约州向医疗与牙科专业人士、医疗机构承保医疗职业责任保险。附录雇员229人。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "usli",
+      "name": "United States Liability Insurance Group（USLI）",
+      "type": "子公司",
+      "description": "由五家专业保险公司组成，在许可与过剩/剩余额度基础上承保商业、职业与个人保险，通过批发与零售代理人在美国50州、哥伦比亚特区及加拿大销售。总部宾夕法尼亚州韦恩。附录雇员1,231人。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "bh-direct",
+      "name": "Berkshire Hathaway Direct Insurance Company（THREE / BH Direct）",
+      "type": "子公司",
+      "description": "与 GUARD 一并主要向中小企业提供商业保险。官方子公司页亦单列 biBERK Business Insurance，其与 BH Direct 的法律从属关系在本图尚未单独核实。附录雇员1,123人。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "guard",
+      "name": "Berkshire Hathaway GUARD Insurance Companies",
+      "type": "子公司",
+      "description": "与 BH Direct 一并主要向中小企业提供商业保险。附录雇员993人。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "nico-group",
+      "name": "NICO Group（再保险）",
+      "type": "子公司",
+      "description": "BHRG 三条承保通道之一。提供传统财产与责任再保险（超额赔款与成数）、巨灾超额条约与临分，以及针对极大或不寻常风险的超额直接保险。10-K 称其年度再保险保费中相当部分来自与 Insurance Australia Group Limited（IAG）的20%成数分保协议，该协议于2029-12-31到期。附录「Berkshire Hathaway Reinsurance Group」雇员923人，口径是否完全等同本节点尚未单独核实。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司"
+    },
+    {
+      "id": "general-re",
+      "name": "General Re（通用再保险）",
+      "type": "子公司",
+      "description": "全球财产与责任再保险集团，亦经营全球寿险与健康再保险。北美主要通过 General Reinsurance Corporation 以直接方式展业；国际再保险亦主要以直接方式开展。附录雇员2,281人。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "transre",
+      "name": "TransRe Group（全大西洋再保险）",
+      "type": "子公司",
+      "description": "BHRG 三条承保通道之一，总部纽约。来自2022年收购的 Alleghany。附录雇员671人。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司"
+    },
+    {
+      "id": "alleghany",
+      "name": "Alleghany Corporation",
+      "type": "子公司",
+      "description": "列于官方子公司链接页。10-K 写明 IPS 因2022年收购 Alleghany 而并入；TransRe、RSUI、CapSpecialty 等亦源于该收购。本图不将 Alleghany 默认画成上述公司的现时法律母公司（中间控股层级尚未按 Exhibit 21 逐层核实）。",
+      "sources": "伯克希尔官方子公司链接页（检索于2026-12-02）；2025 Form 10-K Item 1"
+    },
+    {
+      "id": "biberk",
+      "name": "biBERK Business Insurance",
+      "type": "子公司",
+      "description": "列于官方子公司链接页。与 BH Direct 的精确法律关系尚未核实。",
+      "sources": "伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "gateway-underwriters",
+      "name": "Gateway Underwriters Agency",
+      "type": "子公司",
+      "description": "列于官方子公司链接页。未在2025年报附录A-2单独列示。",
+      "sources": "伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "bnsf",
+      "name": "BNSF（伯灵顿北圣太菲）",
+      "type": "子公司",
+      "description": "Burlington Northern Santa Fe, LLC 运营北美最大铁路系统之一。附录雇员34,880人。2025年末未偿债务241亿美元（10-K MD&A）。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）；2025 Form 10-K Item 7 MD&A"
+    },
+    {
+      "id": "bhe",
+      "name": "Berkshire Hathaway Energy Company（BHE）",
+      "type": "子公司",
+      "description": "总部艾奥瓦州的能源控股公司。2024年9月30日回购5.85%少数股权，对价29亿美元；2024年9–10月伯克希尔以2,291,631股B类股（估值10.45亿美元）收购余下2.12%。此后 BHE 成为伯克希尔全资子公司。优先股于2025年赎回。BHE 自身10-K：截至2026-01-31全部流通普通股由伯克希尔持有。Item 1 称 BHE 雇员约24,000人。附录「铁路、公用事业与能源」栏合计58,791人，其中含 BNSF 34,880人，其余为 BHE 各单位（含 HomeServices 5,220人）；与 Item 1 的24,000人是否同一口径，本图不自行调和。",
+      "sources": "2025 Form 10-K 非控股权益收购叙述（约K-115）；2025 Form 10-K Item 7 MD&A；BHE Form 10-K，期间截至2025-12-31（截至2026-01-31的股权表述）；2025 Form 10-K Item 1；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "pacificorp",
+      "name": "PacifiCorp",
+      "type": "子公司",
+      "description": "BHE 旗下受监管美国公用事业之一。附录雇员5,243人。2026-02-15，PacifiCorp 与 Portland General Electric 及其关联方签署协议，拟以19亿美元现金另加交割时特定资产对价，出售华盛顿州相关资产与负债，尚待监管批准，预期2027上半年交割——此为待完成交易，本图不把它画成已完成的剥离。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司；2025 Form 10-K 非控股权益收购叙述（约K-115）"
+    },
+    {
+      "id": "midamerican-energy",
+      "name": "MidAmerican Energy",
+      "type": "子公司",
+      "description": "BHE 旗下受监管美国公用事业。BHE 10-K：其普通股由 MHC Inc. 持有，MHC 为 MidAmerican Funding, LLC 的全资子公司，后者成员权益全部由 BHE 持有。附录雇员3,596人。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司；BHE Form 10-K，期间截至2025-12-31（截至2026-01-31的股权表述）"
+    },
+    {
+      "id": "nv-energy",
+      "name": "NV Energy",
+      "type": "子公司",
+      "description": "BHE 旗下受监管美国公用事业，主要包括 Nevada Power 与 Sierra Pacific。附录雇员2,628人。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司；BHE Form 10-K，期间截至2025-12-31（截至2026-01-31的股权表述）"
+    },
+    {
+      "id": "northern-powergrid",
+      "name": "Northern Powergrid",
+      "type": "子公司",
+      "description": "BHE 在英国的输电配电业务，主要包括 Northern Powergrid (Northeast) plc 与 Northern Powergrid (Yorkshire) plc。附录雇员3,162人。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司"
+    },
+    {
+      "id": "bhe-pipeline-group",
+      "name": "BHE Pipeline Group",
+      "type": "其他机构",
+      "description": "BHE 业务板块，主要包括 BHE GT&S、Northern Natural Gas 与 Kern River。10-K：美国州际天然气管道约20,900英里，设计容量约216亿立方英尺/日。附录雇员2,733人。此节点是业务分组。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司"
+    },
+    {
+      "id": "bhe-gts",
+      "name": "BHE GT&S",
+      "type": "子公司",
+      "description": "总部弗吉尼亚，运营三条州际天然气管道系统，约5,400英里管道及东部地区17个地下储气库，并投资多个液化天然气设施。",
+      "sources": "2025 Form 10-K Item 1"
+    },
+    {
+      "id": "northern-natural-gas",
+      "name": "Northern Natural Gas",
+      "type": "子公司",
+      "description": "总部内布拉斯加。10-K 称按管道里程计为美国最大的州际天然气管道系统，约14,100英里，自西得克萨斯延伸至密歇根上半岛。",
+      "sources": "2025 Form 10-K Item 1"
+    },
+    {
+      "id": "kern-river",
+      "name": "Kern River",
+      "type": "子公司",
+      "description": "总部犹他州，州际天然气管道约1,400英里，自落基山脉供气区延伸至犹他、内华达与加利福尼亚消费市场。",
+      "sources": "2025 Form 10-K Item 1"
+    },
+    {
+      "id": "bhe-transmission",
+      "name": "BHE Transmission",
+      "type": "其他机构",
+      "description": "BHE 业务板块，包括 BHE Canada（主要为 AltaLink）与 BHE U.S. Transmission。附录雇员765人。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司"
+    },
+    {
+      "id": "altalink",
+      "name": "AltaLink",
+      "type": "子公司",
+      "description": "BHE 在加拿大的输电业务，列于 Exhibit 21（AltaLink, L.P.，加拿大）。",
+      "sources": "2025 Form 10-K Item 1；2025 Form 10-K Exhibit 21（截至2025-12-31的法律子公司名单）"
+    },
+    {
+      "id": "bhe-renewables",
+      "name": "BHE Renewables",
+      "type": "子公司",
+      "description": "BHE 可再生能源与独立发电投资组合。附录雇员530人。Item 1：BHE 及其子公司在独立发电项目中拥有约6,400净兆瓦权益（原文 net）。累计自有可再生能源与储能投资截至2025-12-31为380亿美元。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司"
+    },
+    {
+      "id": "cove-point",
+      "name": "Cove Point LNG",
+      "type": "子公司",
+      "description": "液化天然气出口、进口与储存设施。2023-09，BHE 子公司以33亿美元再购50%有限合伙权益，经济权益由25%增至75%；此前已持有100%普通合伙人权益并已并表。其余25%经济权益的持有人在本图尚未核实。",
+      "sources": "2025 Form 10-K Item 1；2025 Form 10-K 非控股权益收购叙述（约K-115）；2025 Form 10-K Exhibit 21（截至2025-12-31的法律子公司名单）"
+    },
+    {
+      "id": "homeservices",
+      "name": "HomeServices of America",
+      "type": "子公司",
+      "description": "BHE 的非能源业务：美国住宅房地产经纪，另提供按揭、产权过户、保险、质保与搬迁等。以46个品牌、近35,000名经纪人、770余家经纪门店覆盖35州及哥伦比亚特区；特许网络另有250余家特许商。附录雇员5,220人。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "acme",
+      "name": "Acme Brick / Acme Building Brands",
+      "type": "子公司",
+      "description": "砖与建筑产品。附录雇员1,733人。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "bell-laboratories",
+      "name": "Bell Laboratories",
+      "type": "子公司",
+      "description": "2025-07-31 收购的鼠类防治产品公司（10-K 写作 Bell Laboratories, LLC）。附录雇员535人。对价与是否100%股权在「重大收购」附注中未单列，比例视为尚未单独核实，但已作为经营子公司列入年报附录与 Exhibit 21。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司；2025 Form 10-K Exhibit 21（截至2025-12-31的法律子公司名单）；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "benjamin-moore",
+      "name": "Benjamin Moore & Co.",
+      "type": "子公司",
+      "description": "北美高端建筑涂料制造商之一，总部新泽西州蒙特维尔。附录雇员1,886人。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "brooks",
+      "name": "Brooks Sports",
+      "type": "子公司",
+      "description": "运动鞋服。附录雇员1,420人。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "clayton-homes",
+      "name": "Clayton Homes",
+      "type": "子公司",
+      "description": "工业化住宅、现场建造住宅及相关金融。2025年收入129亿美元。附录雇员22,246人。其现场建造分部为 Clayton Properties Group。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司；2025 Form 10-K Item 7 MD&A；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "ctb",
+      "name": "CTB Inc.",
+      "type": "子公司",
+      "description": "农业与加工设备等。附录雇员2,588人。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "duracell",
+      "name": "Duracell",
+      "type": "子公司",
+      "description": "电池。附录雇员3,172人。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "fechheimer",
+      "name": "Fechheimer Brothers",
+      "type": "子公司",
+      "description": "制服。附录雇员420人。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "forest-river",
+      "name": "Forest River",
+      "type": "子公司",
+      "description": "休闲车等。附录雇员11,252人。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "fruit-of-the-loom",
+      "name": "Fruit of the Loom",
+      "type": "子公司",
+      "description": "基本款服装，总部肯塔基州鲍灵格林。附录雇员11,256人。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "garan",
+      "name": "Garan Incorporated",
+      "type": "子公司",
+      "description": "服装。附录雇员3,118人。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "hh-brown",
+      "name": "H.H. Brown Shoe Group",
+      "type": "子公司",
+      "description": "鞋类。附录雇员1,137人。官方子公司页另列 Justin Brands，其与本集团的法律从属关系尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "imc",
+      "name": "IMC International Metalworking Companies（伊斯卡等）",
+      "type": "子公司",
+      "description": "全球三大消耗性精密硬质合金金属切削工具制造商之一，主要品牌含 ISCAR、TaeguTec、Ingersoll、Tungaloy、NTK。附录雇员14,206人。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "jazwares",
+      "name": "Jazwares",
+      "type": "子公司",
+      "description": "玩具等。附录雇员1,386人。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "johns-manville",
+      "name": "Johns Manville",
+      "type": "子公司",
+      "description": "建材与保温等。附录雇员7,891人。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "larson-juhl",
+      "name": "Larson-Juhl（Albecca / 画框）",
+      "type": "子公司",
+      "description": "画框。附录雇员477人。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "liquidpower",
+      "name": "LiquidPower Specialty Products Inc.（LSPI）",
+      "type": "子公司",
+      "description": "管道减阻剂等。附录雇员501人。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "lubrizol",
+      "name": "Lubrizol Corporation",
+      "type": "子公司",
+      "description": "特种化学品，全球运营。附录雇员7,690人。2025年报称 Lubrizol 团队参与 OxyChem 收购，其CEO此后同时承担对 OxyChem 的责任。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司；2025年报CEO信函；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "marmon",
+      "name": "Marmon Holdings, Inc.",
+      "type": "子公司",
+      "description": "全球工业集团，11个业务组、120余家自主经营的制造与服务企业（附录脚注）。总部芝加哥。附录雇员28,387人。2025年收入128亿美元。本图未找到2025年报中关于剩余少数股权的单独百分比，持股比例除「经营子公司」外视为尚未单独核实。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司；2025 Form 10-K Item 7 MD&A；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "mitek",
+      "name": "MiTek Inc.",
+      "type": "子公司",
+      "description": "建筑连接件与系统，总部密苏里州切斯特菲尔德。附录雇员6,495人。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "precision-castparts",
+      "name": "Precision Castparts Corp.（PCC）",
+      "type": "子公司",
+      "description": "复杂金属构件与产品，总部俄勒冈州莱克奥斯威戈。附录雇员25,168人。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "richline",
+      "name": "Richline Group",
+      "type": "子公司",
+      "description": "珠宝制造等。附录雇员2,023人。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "shaw",
+      "name": "Shaw Industries",
+      "type": "子公司",
+      "description": "地毯与地板等，亦运营人造草坪相关业务。附录雇员17,714人。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "ww-afco-steel",
+      "name": "W&W/AFCO Steel",
+      "type": "子公司",
+      "description": "钢材结构等。附录雇员2,906人。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "clayton-properties-group",
+      "name": "Clayton Properties Group（CPG）",
+      "type": "其他机构",
+      "description": "Clayton Homes 的现场建造住宅分部。2025 Form 10-K：包括17个州的九家建造商。2026-07-24交割新闻稿改称「15家成熟的区域与本地建造商」——两个数字时点不同，本图不擅自调和。此节点是业务分部，不是单独核实过的法律实体名单。",
+      "sources": "2025 Form 10-K Item 1；Berkshire与Taylor Morrison交割新闻稿（2026-07-24）"
+    },
+    {
+      "id": "scott-fetzer",
+      "name": "Scott Fetzer Companies",
+      "type": "子公司",
+      "description": "列于官方子公司链接页。未在2025年报附录A-2单独列示，具体并表口径与股权比例尚未单独核实。",
+      "sources": "伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "justin-brands",
+      "name": "Justin Brands",
+      "type": "子公司",
+      "description": "列于官方子公司链接页。与 H.H. Brown Shoe Group 的法律从属关系尚未单独核实。",
+      "sources": "伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "oxychem",
+      "name": "OxyChem（西方化学）",
+      "type": "子公司",
+      "description": "原 Occidental Petroleum 的化学品业务。2025-10-01签署最终协议，2026-01-02交割。2025 Form 10-K：向 Occidental 支付对价约95亿美元，可按协议调整；Occidental 保留 OxyChem 既往环境负债。2026年第二季度10-Q：现金对价约94亿美元（含交割后调整）。总部达拉斯，约4,000名雇员与承包商。",
+      "sources": "2025 Form 10-K 附注2；2025 Form 10-K Item 1；Berkshire Form 10-Q，期间截至2026-06-30（2026-08-08签字）；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "affordable-housing-partners",
+      "name": "Affordable Housing Partners",
+      "type": "子公司",
+      "description": "附录雇员32人。",
+      "sources": "2025年报附录A-2经营公司"
+    },
+    {
+      "id": "ben-bridge",
+      "name": "Ben Bridge Jeweler",
+      "type": "子公司",
+      "description": "珠宝零售。附录雇员483人。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "bh-automotive",
+      "name": "Berkshire Hathaway Automotive",
+      "type": "子公司",
+      "description": "汽车经销。附录雇员10,138人。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "borsheims",
+      "name": "Borsheims Fine Jewelry",
+      "type": "子公司",
+      "description": "珠宝零售。附录雇员139人。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "business-wire",
+      "name": "Business Wire",
+      "type": "子公司",
+      "description": "商业新闻发布。附录雇员369人。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "charter-brokerage",
+      "name": "Charter Brokerage",
+      "type": "子公司",
+      "description": "附录雇员174人。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "cort",
+      "name": "CORT Business Services",
+      "type": "子公司",
+      "description": "办公与家具租赁等。附录雇员2,170人。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "dairy-queen",
+      "name": "International Dairy Queen",
+      "type": "子公司",
+      "description": "特许餐饮。附录雇员538人（ Dairy Queen ）。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "detlev-louis",
+      "name": "Detlev Louis（Louis Motorcycle & Leisure）",
+      "type": "子公司",
+      "description": "摩托车及休闲用品零售，主要在德语地区。附录雇员1,623人。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "flightsafety",
+      "name": "FlightSafety International",
+      "type": "子公司",
+      "description": "飞行员与航空培训。附录雇员4,774人。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "helzberg",
+      "name": "Helzberg Diamonds",
+      "type": "子公司",
+      "description": "珠宝零售。附录雇员1,523人。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "ips",
+      "name": "IPS（Integrated Project Services）",
+      "type": "子公司",
+      "description": "因2022年收购 Alleghany 而并入。附录雇员4,055人。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "jordans-furniture",
+      "name": "Jordan's Furniture",
+      "type": "子公司",
+      "description": "家具零售。附录雇员1,074人。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "mclane",
+      "name": "McLane Company",
+      "type": "子公司",
+      "description": "向全美50州提供批发配送，客户包括便利店与餐饮等。附录雇员24,876人。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "nebraska-furniture-mart",
+      "name": "Nebraska Furniture Mart（NFM）",
+      "type": "子公司",
+      "description": "家具零售。附录雇员4,563人。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "netjets",
+      "name": "NetJets",
+      "type": "子公司",
+      "description": "分时公务航空。附录雇员9,438人。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "oriental-trading",
+      "name": "Oriental Trading Company",
+      "type": "子公司",
+      "description": "附录雇员1,020人。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "pampered-chef",
+      "name": "Pampered Chef",
+      "type": "子公司",
+      "description": "附录雇员276人。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "pilot",
+      "name": "Pilot Travel Centers（Pilot / Flying J）",
+      "type": "子公司",
+      "description": "北美最大旅行中心运营商之一。2017年获38.6%非控股权益；2023-01-31再购41.4%（约82亿美元）取得控制并自2023-02-01并表；2024-01-16收购余下20%（约26亿美元），成为间接全资子公司。2025年运营675家旅行中心与82家仅加油零售点。附录雇员29,285人。",
+      "sources": "2025 Form 10-K Item 1；2025 Form 10-K 附注2；2025 Form 10-K 非控股权益收购叙述（约K-115）；2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "rc-willey",
+      "name": "R.C. Willey Home Furnishings",
+      "type": "子公司",
+      "description": "家具零售。附录雇员2,160人。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "sees-candies",
+      "name": "See's Candies（喜诗糖果）",
+      "type": "子公司",
+      "description": "糖果。附录雇员2,132人。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "star-furniture",
+      "name": "Star Furniture",
+      "type": "子公司",
+      "description": "家具零售。附录雇员259人。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "tti",
+      "name": "TTI, Inc.",
+      "type": "子公司",
+      "description": "电子元器件分销等。附录雇员9,035人。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "wplg",
+      "name": "WPLG Local 10",
+      "type": "子公司",
+      "description": "电视台。附录雇员251人。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "xtra",
+      "name": "XTRA Corporation",
+      "type": "子公司",
+      "description": "拖车租赁等。附录雇员369人。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "boatus",
+      "name": "BoatU.S.（Boat America）",
+      "type": "子公司",
+      "description": "列于官方子公司链接页；Exhibit 21 有 Boat America Corporation（弗吉尼亚）。未在附录A-2单独列示。",
+      "sources": "伯克希尔官方子公司链接页（检索于2026-12-02）；2025 Form 10-K Exhibit 21（截至2025-12-31的法律子公司名单）"
+    },
+    {
+      "id": "taylor-morrison",
+      "name": "Taylor Morrison Home Corporation",
+      "type": "子公司",
+      "description": "全美社区开发与住宅建造商，总部亚利桑那州斯科茨代尔。2026-05-31签署并购协议，每股现金72.50美元；股东于2026-07-22批准，2026-07-24交割，成为伯克希尔全资子公司。股权对价约68亿美元，企业价值约85亿美元（交割新闻稿）；10-Q 确认现金对价约68亿美元。交割后将与 Clayton Properties Group 的现场建造业务统筹运营，但新闻稿未说 Taylor Morrison 在法律上并入 Clayton。",
+      "sources": "Taylor Morrison Form 8-K（2026-05-31签署并购协议）；Berkshire与Taylor Morrison交割新闻稿（2026-07-24）；Berkshire Form 10-Q，期间截至2026-06-30（2026-08-08签字）；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "id": "equity-securities-portfolio",
+      "name": "伯克希尔公开股票投资组合（权益证券）",
+      "type": "其他机构",
+      "description": "汇总节点，便于画图。2025-12-31公允价值297,778百万美元，成本基础85,389百万美元，净未实现收益212,389百万美元；不含按权益法核算的 Kraft Heinz 与 Occidental 普通股。五大持仓（美国运通、苹果、美国银行、可口可乐、雪佛龙）占该组合公允价值的65%。同期13F（仅美国13F可报告证券）申报总值274,160百万美元，42个发行人，与年报口径不可直接等同（年报含日本商社等、并排除权益法普通股）。",
+      "sources": "2025 Form 10-K 附注4；2025年报CEO信函；Form 13F-HR，报告日2025-12-31，2026-02-17申报"
+    },
+    {
+      "id": "apple",
+      "name": "Apple Inc.（苹果）",
+      "type": "公司",
+      "description": "核心公开持仓。2025-12-31：持股比例1.6%，成本6,255百万美元，市值61,962百万美元，当年股息280百万美元。13F：227,917,808股，申报价值约61,962百万美元。",
+      "sources": "2025年报CEO信函；Form 13F-HR，报告日2025-12-31，2026-02-17申报"
+    },
+    {
+      "id": "american-express",
+      "name": "American Express Company（美国运通）",
+      "type": "公司",
+      "description": "核心公开持仓。2025-12-31：持股22.1%，151.6百万股，成本1,287百万美元，市值56,088百万美元，当年股息479百万美元。自1995年起与美国运通有协议，将相当部分股份按该公司董事会建议投票，并应美联储要求作出被动承诺；伯克希尔因此判断无法施加重大影响，不以权益法核算。",
+      "sources": "2025年报CEO信函；2025 Form 10-K 附注4"
+    },
+    {
+      "id": "coca-cola",
+      "name": "The Coca-Cola Company（可口可乐）",
+      "type": "公司",
+      "description": "核心公开持仓。2025-12-31：持股9.3%，成本1,299百万美元，市值27,964百万美元，当年股息816百万美元。13F：400,000,000股，申报价值27,964百万美元。",
+      "sources": "2025年报CEO信函；Form 13F-HR，报告日2025-12-31，2026-02-17申报"
+    },
+    {
+      "id": "moodys",
+      "name": "Moody's Corporation（穆迪）",
+      "type": "公司",
+      "description": "核心公开持仓。2025-12-31：持股13.9%，成本248百万美元，市值12,603百万美元，当年股息93百万美元。13F：24,669,778股。",
+      "sources": "2025年报CEO信函；Form 13F-HR，报告日2025-12-31，2026-02-17申报"
+    },
+    {
+      "id": "bank-of-america",
+      "name": "Bank of America Corporation（美国银行）",
+      "type": "公司",
+      "description": "2025 Form 10-K 附注4将美国银行列为五大持仓之一（与美国运通、苹果、可口可乐、雪佛龙合计占权益证券组合公允价值65%），但未在CEO信函核心持股表中披露持股比例。13F（2025-12-31）：517,295,934股，申报价值28,451百万美元。对公司总股本的比例尚未在年报中找到对应披露，标注尚未核实。",
+      "sources": "2025 Form 10-K 附注4；Form 13F-HR，报告日2025-12-31，2026-02-17申报"
+    },
+    {
+      "id": "chevron",
+      "name": "Chevron Corporation（雪佛龙）",
+      "type": "公司",
+      "description": "2025 Form 10-K 附注4列为五大持仓之一，CEO信函核心持股表未列持股比例。13F（2025-12-31）：130,156,362股，申报价值19,837百万美元。对公司总股本的比例尚未核实。",
+      "sources": "2025 Form 10-K 附注4；Form 13F-HR，报告日2025-12-31，2026-02-17申报"
+    },
+    {
+      "id": "mitsubishi",
+      "name": "Mitsubishi Corporation（三菱商事）",
+      "type": "公司",
+      "description": "日本商社持仓，CEO信函将其重要性与美国核心持仓并列。2025-12-31：持股10.8%，成本4,248百万美元，市值9,207百万美元，当年股息273百万美元。",
+      "sources": "2025年报CEO信函"
+    },
+    {
+      "id": "itochu",
+      "name": "ITOCHU Corporation（伊藤忠商事）",
+      "type": "公司",
+      "description": "2025-12-31：持股10.1%，成本4,165百万美元，市值8,886百万美元，当年股息181百万美元。",
+      "sources": "2025年报CEO信函"
+    },
+    {
+      "id": "mitsui",
+      "name": "Mitsui & Co., Ltd.（三井物产）",
+      "type": "公司",
+      "description": "2025-12-31：持股10.4%，成本3,490百万美元，市值8,785百万美元，当年股息201百万美元。",
+      "sources": "2025年报CEO信函"
+    },
+    {
+      "id": "marubeni",
+      "name": "Marubeni Corporation（丸红）",
+      "type": "公司",
+      "description": "2025-12-31：持股9.8%，成本1,572百万美元，市值4,468百万美元，当年股息105百万美元。",
+      "sources": "2025年报CEO信函"
+    },
+    {
+      "id": "sumitomo",
+      "name": "Sumitomo Corporation（住友商事）",
+      "type": "公司",
+      "description": "2025-12-31：持股9.7%，成本1,907百万美元，市值4,022百万美元，当年股息102百万美元。",
+      "sources": "2025年报CEO信函"
+    },
+    {
+      "id": "chubb",
+      "name": "Chubb Limited（安达保险）",
+      "type": "公司",
+      "description": "未列入CEO信函核心持股表，亦非附注4点名的五大持仓。13F（2025-12-31）：34,249,183股，申报价值10,690百万美元。持股比例尚未核实。本节点仅作组合中的大额持仓节点，细节见投资档案。",
+      "sources": "Form 13F-HR，报告日2025-12-31，2026-02-17申报"
+    },
+    {
+      "id": "alphabet",
+      "name": "Alphabet Inc.（谷歌）A类",
+      "type": "公司",
+      "description": "13F（2025-12-31）：A类17,846,142股，申报价值5,586百万美元。持股比例尚未核实。",
+      "sources": "Form 13F-HR，报告日2025-12-31，2026-02-17申报"
+    },
+    {
+      "id": "davita",
+      "name": "DaVita Inc.",
+      "type": "公司",
+      "description": "13F（2025-12-31）：31,759,065股，申报价值3,608百万美元。持股比例尚未核实。",
+      "sources": "Form 13F-HR，报告日2025-12-31，2026-02-17申报"
+    },
+    {
+      "id": "kroger",
+      "name": "The Kroger Co.（克罗格）",
+      "type": "公司",
+      "description": "13F（2025-12-31）：50,000,000股，申报价值3,124百万美元。持股比例尚未核实。",
+      "sources": "Form 13F-HR，报告日2025-12-31，2026-02-17申报"
+    },
+    {
+      "id": "visa",
+      "name": "Visa Inc. A类",
+      "type": "公司",
+      "description": "13F（2025-12-31）：8,297,460股，申报价值2,910百万美元。持股比例尚未核实。",
+      "sources": "Form 13F-HR，报告日2025-12-31，2026-02-17申报"
+    },
+    {
+      "id": "sirius-xm",
+      "name": "Sirius XM Holdings Inc.",
+      "type": "公司",
+      "description": "13F（2025-12-31）：124,807,117股，申报价值2,496百万美元。持股比例尚未核实。",
+      "sources": "Form 13F-HR，报告日2025-12-31，2026-02-17申报"
+    },
+    {
+      "id": "mastercard",
+      "name": "Mastercard Incorporated A类",
+      "type": "公司",
+      "description": "13F（2025-12-31）：3,986,648股，申报价值2,276百万美元。持股比例尚未核实。",
+      "sources": "Form 13F-HR，报告日2025-12-31，2026-02-17申报"
+    },
+    {
+      "id": "verisign",
+      "name": "VeriSign Inc.",
+      "type": "公司",
+      "description": "13F（2025-12-31）：8,989,880股，申报价值2,184百万美元。持股比例尚未核实。",
+      "sources": "Form 13F-HR，报告日2025-12-31，2026-02-17申报"
+    },
+    {
+      "id": "kraft-heinz",
+      "name": "The Kraft Heinz Company（卡夫亨氏）",
+      "type": "公司",
+      "description": "权益法核算的普通股投资。2025-12-31：持股27.5%，账面价值8,634百万美元，公允价值7,897百万美元（13F：325,634,818股，申报价值7,897百万美元）。2025年第二季度确认约50亿美元税前减值。2025-05-19，伯克希尔在卡夫亨氏董事会的代表辞职，自2025年第二季度起对卡夫亨氏改按滞后一个季度确认权益法结果。",
+      "sources": "2025 Form 10-K 附注5；Form 13F-HR，报告日2025-12-31，2026-02-17申报"
+    },
+    {
+      "id": "occidental",
+      "name": "Occidental Petroleum Corporation（西方石油）",
+      "type": "公司",
+      "description": "权益法核算的普通股投资，另持有不按权益法核算的优先股与认股权证（计入权益证券）。2025-12-31：普通股持股26.9%，账面价值与公允价值均为10,894百万美元（13F：264,941,431股）。优先股按年息8%计息，自2029年起可由 Occidental 按清算价值的105%赎回；清算价值合计约85亿美元；迄今因超额分配已赎回约15亿美元清算价值。认股权证可按每股59.59美元购买最多8,390万股普通股，可行权至优先股全部赎回后一年。2025年第四季度对普通股确认约57亿美元税前减值；10-K 称当时无意出售普通股。权益法结果按滞后一个季度确认。",
+      "sources": "2025 Form 10-K 附注4；2025 Form 10-K 附注5；Form 13F-HR，报告日2025-12-31，2026-02-17申报"
+    },
+    {
+      "id": "berkadia",
+      "name": "Berkadia Commercial Mortgage LLC",
+      "type": "其他机构",
+      "description": "伯克希尔持有50%权益的合资公司，从事商业/多户住宅按揭银行、投资销售与贷款服务。另一半由 Jefferies Financial Group 持有。Berkadia 商业票据额度上限15亿美元，由伯克希尔保险子公司出具的保证保险支持；Jefferies 须赔偿伯克希尔在该保单项下损失的一半。2025-12-31账面价值450百万美元（未披露公允价值）。",
+      "sources": "2025 Form 10-K 附注5"
+    },
+    {
+      "id": "jefferies",
+      "name": "Jefferies Financial Group Inc.",
+      "type": "公司",
+      "description": "Berkadia 50%合资对手方。",
+      "sources": "2025 Form 10-K 附注5"
+    },
+    {
+      "id": "iag",
+      "name": "Insurance Australia Group Limited（IAG）",
+      "type": "公司",
+      "description": "澳大利亚、新西兰及其他亚太地区的综合保险公司。NICO Group 与其有20%成数分保协议，于2029-12-31到期。此为再保险合约关系，不是股权关系。",
+      "sources": "2025 Form 10-K Item 1"
+    }
+  ],
+  "edges": [
+    {
+      "from": "warren-buffett",
+      "to": "berkshire-hathaway",
+      "relation": "任职",
+      "description": "董事会主席、前任CEO。时点：2025年报内封及CEO信函（信函描述为现任主席、已卸任CEO）。",
+      "sources": "2025年报内封「董事与高管」；2025年报CEO信函"
+    },
+    {
+      "from": "greg-abel",
+      "to": "berkshire-hathaway",
+      "relation": "任职",
+      "description": "首席执行官、总裁、董事。10-K签字日2026-02-28已以其CEO身份签署；2025年报为其首封CEO信函。公开材料将其履新与巴菲特卸任CEO相衔接，具体生效日若需精确到日，可再核董事会公告，此处不单造日期。",
+      "sources": "2025 Form 10-K 签字页（2026-02-28）；2025年报CEO信函；2025年报内封「董事与高管」"
+    },
+    {
+      "from": "ajit-jain",
+      "to": "berkshire-hathaway",
+      "relation": "任职",
+      "description": "副主席（保险业务）。时点：2025年报内封。",
+      "sources": "2025年报内封「董事与高管」"
+    },
+    {
+      "from": "ted-weschler",
+      "to": "berkshire-hathaway",
+      "relation": "任职",
+      "description": "管理约6%的投资（含原 Todd Combs 负责的一部分）。时点：2025年报CEO信函所述之2025年情况。",
+      "sources": "2025年报CEO信函"
+    },
+    {
+      "from": "adam-johnson",
+      "to": "berkshire-hathaway",
+      "relation": "任职",
+      "description": "消费品、服务与零售业务总裁，负责32家公司。时点：2025年报CEO信函。",
+      "sources": "2025年报CEO信函"
+    },
+    {
+      "from": "adam-johnson",
+      "to": "netjets",
+      "relation": "任职",
+      "description": "信函称其担任 NetJets CEO 十年，并在此基础上出任组合总裁。是否仍兼任 NetJets CEO，本图尚未单独核实。",
+      "sources": "2025年报CEO信函"
+    },
+    {
+      "from": "katie-farmer",
+      "to": "bnsf",
+      "relation": "任职",
+      "description": "CEO信函在股东大会介绍中将其与 BNSF 并列。法定职务名称尚未单独核实。",
+      "sources": "2025年报CEO信函"
+    },
+    {
+      "from": "marc-hamburg",
+      "to": "berkshire-hathaway",
+      "relation": "任职",
+      "description": "2025年报内封及2026-02-28的10-K签字页：高级副总裁、首席财务官/Principal Financial Officer。信函宣布2026-06-01交出CFO职责，2027-06-01退休。",
+      "sources": "2025年报内封「董事与高管」；2025 Form 10-K 签字页（2026-02-28）；2025年报CEO信函"
+    },
+    {
+      "from": "charles-chang",
+      "to": "berkshire-hathaway",
+      "relation": "任职",
+      "description": "继任CFO。2026-08-08的Form 10-Q由其以 Senior Vice President and Principal Financial Officer 签字，说明至迟在该日已承担该职责。",
+      "sources": "2025年报CEO信函；Berkshire Form 10-Q，期间截至2026-06-30（2026-08-08签字）"
+    },
+    {
+      "from": "rebecca-liebert",
+      "to": "lubrizol",
+      "relation": "任职",
+      "description": "Lubrizol 首席执行官。时点：2025年报CEO信函。",
+      "sources": "2025年报CEO信函"
+    },
+    {
+      "from": "rebecca-liebert",
+      "to": "oxychem",
+      "relation": "任职",
+      "description": "在 OxyChem CEO 之外，同时承担对 OxyChem 的责任。时点：2025年报CEO信函（收购宣布与交割前后的安排）。",
+      "sources": "2025年报CEO信函"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "bh-primary",
+      "relation": "业务分组",
+      "description": "10-K 将保险承保业务分为 GEICO、BH Primary、BHRG 三组。时点：2025年。",
+      "sources": "2025 Form 10-K Item 1"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "bhrg",
+      "relation": "业务分组",
+      "description": "同上。",
+      "sources": "2025 Form 10-K Item 1"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "geico",
+      "relation": "控股",
+      "description": "保险承保三组之一，列于官方子公司页与年报附录。10-K 未在 Item 1 写明「100%」，比例除并表子公司身份外尚未单独核实（实务上一般视为全资，但本图不补写官方未使用的字样）。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "nico-primary",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司页，并在10-K中作为 BH Primary 成员描述。若无「全资/100%」原文，持股比例标注尚未单独核实。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司"
+    },
+    {
+      "from": "bh-primary",
+      "to": "nico-primary",
+      "relation": "业务分组",
+      "description": "按2025 Form 10-K Item 1 的承保分组归入 BH Primary。不是单独核实过的法律控股关系。",
+      "sources": "2025 Form 10-K Item 1"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "bh-homestate",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司页，并在10-K中作为 BH Primary 成员描述。若无「全资/100%」原文，持股比例标注尚未单独核实。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司"
+    },
+    {
+      "from": "bh-primary",
+      "to": "bh-homestate",
+      "relation": "业务分组",
+      "description": "按2025 Form 10-K Item 1 的承保分组归入 BH Primary。不是单独核实过的法律控股关系。",
+      "sources": "2025 Form 10-K Item 1"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "bh-specialty",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司页，并在10-K中作为 BH Primary 成员描述。若无「全资/100%」原文，持股比例标注尚未单独核实。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司"
+    },
+    {
+      "from": "bh-primary",
+      "to": "bh-specialty",
+      "relation": "业务分组",
+      "description": "按2025 Form 10-K Item 1 的承保分组归入 BH Primary。不是单独核实过的法律控股关系。",
+      "sources": "2025 Form 10-K Item 1"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "rsui",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司页，并在10-K中作为 BH Primary 成员描述。若无「全资/100%」原文，持股比例标注尚未单独核实。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司"
+    },
+    {
+      "from": "bh-primary",
+      "to": "rsui",
+      "relation": "业务分组",
+      "description": "按2025 Form 10-K Item 1 的承保分组归入 BH Primary。不是单独核实过的法律控股关系。",
+      "sources": "2025 Form 10-K Item 1"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "capspecialty",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司页，并在10-K中作为 BH Primary 成员描述。若无「全资/100%」原文，持股比例标注尚未单独核实。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司"
+    },
+    {
+      "from": "bh-primary",
+      "to": "capspecialty",
+      "relation": "业务分组",
+      "description": "按2025 Form 10-K Item 1 的承保分组归入 BH Primary。不是单独核实过的法律控股关系。",
+      "sources": "2025 Form 10-K Item 1"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "medpro",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司页，并在10-K中作为 BH Primary 成员描述。若无「全资/100%」原文，持股比例标注尚未单独核实。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司"
+    },
+    {
+      "from": "bh-primary",
+      "to": "medpro",
+      "relation": "业务分组",
+      "description": "按2025 Form 10-K Item 1 的承保分组归入 BH Primary。不是单独核实过的法律控股关系。",
+      "sources": "2025 Form 10-K Item 1"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "mlmic",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司页，并在10-K中作为 BH Primary 成员描述。若无「全资/100%」原文，持股比例标注尚未单独核实。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司"
+    },
+    {
+      "from": "bh-primary",
+      "to": "mlmic",
+      "relation": "业务分组",
+      "description": "按2025 Form 10-K Item 1 的承保分组归入 BH Primary。不是单独核实过的法律控股关系。",
+      "sources": "2025 Form 10-K Item 1"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "usli",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司页，并在10-K中作为 BH Primary 成员描述。若无「全资/100%」原文，持股比例标注尚未单独核实。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司"
+    },
+    {
+      "from": "bh-primary",
+      "to": "usli",
+      "relation": "业务分组",
+      "description": "按2025 Form 10-K Item 1 的承保分组归入 BH Primary。不是单独核实过的法律控股关系。",
+      "sources": "2025 Form 10-K Item 1"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "bh-direct",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司页，并在10-K中作为 BH Primary 成员描述。若无「全资/100%」原文，持股比例标注尚未单独核实。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司"
+    },
+    {
+      "from": "bh-primary",
+      "to": "bh-direct",
+      "relation": "业务分组",
+      "description": "按2025 Form 10-K Item 1 的承保分组归入 BH Primary。不是单独核实过的法律控股关系。",
+      "sources": "2025 Form 10-K Item 1"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "guard",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司页，并在10-K中作为 BH Primary 成员描述。若无「全资/100%」原文，持股比例标注尚未单独核实。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司"
+    },
+    {
+      "from": "bh-primary",
+      "to": "guard",
+      "relation": "业务分组",
+      "description": "按2025 Form 10-K Item 1 的承保分组归入 BH Primary。不是单独核实过的法律控股关系。",
+      "sources": "2025 Form 10-K Item 1"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "nico-group",
+      "relation": "控股",
+      "description": "BHRG 承保通道之一，通过 National Indemnity Company 及关联公司开展再保险。中间法律层级尚未按 Exhibit 21 展开。",
+      "sources": "2025 Form 10-K Item 1"
+    },
+    {
+      "from": "bhrg",
+      "to": "nico-group",
+      "relation": "业务分组",
+      "description": "按10-K，BHRG 业务通过 NICO Group、General Re Group 与 TransRe Group 开展。",
+      "sources": "2025 Form 10-K Item 1"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "general-re",
+      "relation": "控股",
+      "description": "列于官方子公司页与年报附录，并在10-K中作为 BHRG 成员描述。持股比例除并表子公司身份外尚未单独核实。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "bhrg",
+      "to": "general-re",
+      "relation": "业务分组",
+      "description": "按10-K 归入 BHRG。",
+      "sources": "2025 Form 10-K Item 1"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "transre",
+      "relation": "控股",
+      "description": "列于年报附录，并在10-K中作为 BHRG 成员描述。源于2022年 Alleghany 收购。持股比例除并表子公司身份外尚未单独核实。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司"
+    },
+    {
+      "from": "bhrg",
+      "to": "transre",
+      "relation": "业务分组",
+      "description": "按10-K 归入 BHRG。",
+      "sources": "2025 Form 10-K Item 1"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "alleghany",
+      "relation": "控股",
+      "description": "列于官方子公司链接页。中间控股与下属公司的现时法律归属尚未按 Exhibit 21 逐层核实。",
+      "sources": "伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "biberk",
+      "relation": "控股",
+      "description": "列于官方子公司链接页。与 BH Direct 的关系尚未单独核实。",
+      "sources": "伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "gateway-underwriters",
+      "relation": "控股",
+      "description": "列于官方子公司链接页。未在附录A-2单独列示。",
+      "sources": "伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "nico-group",
+      "to": "iag",
+      "relation": "再保险",
+      "description": "20%成数分保协议，10-K 称其构成 NICO Group 年度再保险保费的相当部分；协议于2029-12-31到期。不是股权关系。",
+      "sources": "2025 Form 10-K Item 1"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "bnsf",
+      "relation": "控股",
+      "description": "伯克希尔的货运铁路业务。列于官方子公司页与年报附录。10-K 未在 Item 1 使用「wholly-owned」字样，比例除并表子公司身份外尚未单独核实。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "bhe",
+      "relation": "全资控股",
+      "description": "2024-09-30，BHE 以29亿美元回购5.85%少数股东所持普通股；2024年9–10月，伯克希尔以2,291,631股B类股（估值10.45亿美元）收购余下2.12%。此后 BHE 成为全资子公司。优先股于2025年赎回。BHE 10-K：截至2026-01-31全部流通普通股由伯克希尔持有。",
+      "sources": "2025 Form 10-K 非控股权益收购叙述（约K-115）；2025 Form 10-K Item 7 MD&A；BHE Form 10-K，期间截至2025-12-31（截至2026-01-31的股权表述）"
+    },
+    {
+      "from": "bhe",
+      "to": "pacificorp",
+      "relation": "控股",
+      "description": "10-K / BHE 10-K 将此业务作为 BHE 的子公司或业务板块描述，并列入年报附录。除 MidAmerican 已写明间接全资链条外，其余精确股权比例如无「wholly owned」原文，标注尚未单独核实。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司；BHE Form 10-K，期间截至2025-12-31（截至2026-01-31的股权表述）"
+    },
+    {
+      "from": "bhe",
+      "to": "midamerican-energy",
+      "relation": "控股",
+      "description": "BHE 10-K：MidAmerican Energy 普通股由 MHC Inc. 持有；MHC 是 MidAmerican Funding, LLC 的直接全资子公司；MidAmerican Funding 的成员权益全部由 BHE 持有。时点：截至2026-01-31。",
+      "sources": "BHE Form 10-K，期间截至2025-12-31（截至2026-01-31的股权表述）"
+    },
+    {
+      "from": "bhe",
+      "to": "nv-energy",
+      "relation": "控股",
+      "description": "10-K / BHE 10-K 将此业务作为 BHE 的子公司或业务板块描述，并列入年报附录。除 MidAmerican 已写明间接全资链条外，其余精确股权比例如无「wholly owned」原文，标注尚未单独核实。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司；BHE Form 10-K，期间截至2025-12-31（截至2026-01-31的股权表述）"
+    },
+    {
+      "from": "bhe",
+      "to": "northern-powergrid",
+      "relation": "控股",
+      "description": "10-K / BHE 10-K 将此业务作为 BHE 的子公司或业务板块描述，并列入年报附录。除 MidAmerican 已写明间接全资链条外，其余精确股权比例如无「wholly owned」原文，标注尚未单独核实。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司；BHE Form 10-K，期间截至2025-12-31（截至2026-01-31的股权表述）"
+    },
+    {
+      "from": "bhe",
+      "to": "bhe-renewables",
+      "relation": "控股",
+      "description": "10-K / BHE 10-K 将此业务作为 BHE 的子公司或业务板块描述，并列入年报附录。除 MidAmerican 已写明间接全资链条外，其余精确股权比例如无「wholly owned」原文，标注尚未单独核实。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司；BHE Form 10-K，期间截至2025-12-31（截至2026-01-31的股权表述）"
+    },
+    {
+      "from": "bhe",
+      "to": "homeservices",
+      "relation": "控股",
+      "description": "10-K / BHE 10-K 将此业务作为 BHE 的子公司或业务板块描述，并列入年报附录。除 MidAmerican 已写明间接全资链条外，其余精确股权比例如无「wholly owned」原文，标注尚未单独核实。",
+      "sources": "2025 Form 10-K Item 1；2025年报附录A-2经营公司；BHE Form 10-K，期间截至2025-12-31（截至2026-01-31的股权表述）"
+    },
+    {
+      "from": "bhe",
+      "to": "bhe-pipeline-group",
+      "relation": "业务分组",
+      "description": "BHE 的管道业务板块。",
+      "sources": "2025 Form 10-K Item 1"
+    },
+    {
+      "from": "bhe",
+      "to": "bhe-gts",
+      "relation": "控股",
+      "description": "BHE Pipeline Group 主要组成公司之一。",
+      "sources": "2025 Form 10-K Item 1"
+    },
+    {
+      "from": "bhe",
+      "to": "northern-natural-gas",
+      "relation": "控股",
+      "description": "BHE Pipeline Group 主要组成公司之一。",
+      "sources": "2025 Form 10-K Item 1"
+    },
+    {
+      "from": "bhe",
+      "to": "kern-river",
+      "relation": "控股",
+      "description": "BHE Pipeline Group 主要组成公司之一。",
+      "sources": "2025 Form 10-K Item 1"
+    },
+    {
+      "from": "bhe-pipeline-group",
+      "to": "bhe-gts",
+      "relation": "业务分组",
+      "description": "按10-K 归入 BHE Pipeline Group。",
+      "sources": "2025 Form 10-K Item 1"
+    },
+    {
+      "from": "bhe-pipeline-group",
+      "to": "northern-natural-gas",
+      "relation": "业务分组",
+      "description": "按10-K 归入 BHE Pipeline Group。",
+      "sources": "2025 Form 10-K Item 1"
+    },
+    {
+      "from": "bhe-pipeline-group",
+      "to": "kern-river",
+      "relation": "业务分组",
+      "description": "按10-K 归入 BHE Pipeline Group。",
+      "sources": "2025 Form 10-K Item 1"
+    },
+    {
+      "from": "bhe",
+      "to": "bhe-transmission",
+      "relation": "业务分组",
+      "description": "BHE 的输电业务板块。",
+      "sources": "2025 Form 10-K Item 1"
+    },
+    {
+      "from": "bhe",
+      "to": "altalink",
+      "relation": "控股",
+      "description": "经 BHE Canada / BHE Transmission 持有的加拿大输电业务。中间法律层级未完全展开。",
+      "sources": "2025 Form 10-K Item 1；2025 Form 10-K Exhibit 21（截至2025-12-31的法律子公司名单）"
+    },
+    {
+      "from": "bhe-transmission",
+      "to": "altalink",
+      "relation": "业务分组",
+      "description": "按10-K，BHE Transmission 包括 BHE Canada（主要为 AltaLink）。",
+      "sources": "2025 Form 10-K Item 1"
+    },
+    {
+      "from": "bhe",
+      "to": "cove-point",
+      "relation": "控股",
+      "description": "经济权益75%（2023-09 以33亿美元再购50%有限合伙权益，由25%增至75%）；此前已持有100%普通合伙人权益并已并表。其余25%经济权益持有人尚未核实。",
+      "sources": "2025 Form 10-K Item 1；2025 Form 10-K 非控股权益收购叙述（约K-115）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "acme",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "bell-laboratories",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "benjamin-moore",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "brooks",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "clayton-homes",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "ctb",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "duracell",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "fechheimer",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "forest-river",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "fruit-of-the-loom",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "garan",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "hh-brown",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "imc",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "jazwares",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "johns-manville",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "larson-juhl",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "liquidpower",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "lubrizol",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "marmon",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "mitek",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "precision-castparts",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "richline",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "shaw",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "ww-afco-steel",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "scott-fetzer",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "justin-brands",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "oxychem",
+      "relation": "全资控股",
+      "description": "2026-01-02完成对 Occidental 化学品业务的收购。10-K 对价约95亿美元（可调整）；2026年第二季度10-Q 记为约94亿美元（含交割后调整）。Occidental 保留既往环境负债。",
+      "sources": "2025 Form 10-K Item 1；2025 Form 10-K 附注2；Berkshire Form 10-Q，期间截至2026-06-30（2026-08-08签字）；Berkshire与Taylor Morrison交割新闻稿（2026-07-24）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "affordable-housing-partners",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "ben-bridge",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "bh-automotive",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "borsheims",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "business-wire",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "charter-brokerage",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "cort",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "dairy-queen",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "detlev-louis",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "flightsafety",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "helzberg",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "ips",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "jordans-furniture",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "mclane",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "nebraska-furniture-mart",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "netjets",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "oriental-trading",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "pampered-chef",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "pilot",
+      "relation": "全资控股",
+      "description": "间接全资。2017年38.6% → 2023-01-31再购41.4%至80%并取得控制 → 2024-01-16收购余下20%（约26亿美元）。10-K：成为间接全资子公司。",
+      "sources": "2025 Form 10-K Item 1；2025 Form 10-K 附注2；2025 Form 10-K 非控股权益收购叙述（约K-115）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "rc-willey",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "sees-candies",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "star-furniture",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "tti",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "wplg",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "xtra",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "boatus",
+      "relation": "控股",
+      "description": "列于2025年报经营公司附录及/或官方子公司链接页，作为并表经营子公司。官方如未写明「全资/100%/wholly-owned」，持股比例标注尚未单独核实。",
+      "sources": "2025年报附录A-2经营公司；伯克希尔官方子公司链接页（检索于2026-12-02）"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "taylor-morrison",
+      "relation": "全资控股",
+      "description": "2026-07-24交割的吸收合并：Taylor Morrison 作为存续公司成为伯克希尔全资子公司（并购协议与交割新闻稿、10-Q）。每股现金72.50美元，股权对价约68亿美元。",
+      "sources": "2025 Form 10-K Item 1；2025 Form 10-K 附注2；Berkshire Form 10-Q，期间截至2026-06-30（2026-08-08签字）；Berkshire与Taylor Morrison交割新闻稿（2026-07-24）"
+    },
+    {
+      "from": "clayton-homes",
+      "to": "clayton-properties-group",
+      "relation": "业务分组",
+      "description": "10-K 将 CPG 描述为 Clayton 的现场建造分部。时点：2025年。",
+      "sources": "2025 Form 10-K Item 1"
+    },
+    {
+      "from": "taylor-morrison",
+      "to": "clayton-properties-group",
+      "relation": "经营整合",
+      "description": "2026-07-24交割新闻稿：Taylor Morrison 将继续由 CEO Sheryl Palmer 领导，并统筹其品牌与 Berkshire 旗下 Clayton Properties Group 的现场建造业务。这是交割后的经营安排，不是「Taylor Morrison 成为 Clayton 子公司」的股权表述。",
+      "sources": "Berkshire与Taylor Morrison交割新闻稿（2026-07-24）"
+    },
+    {
+      "from": "lubrizol",
+      "to": "oxychem",
+      "relation": "管理协作",
+      "description": "CEO信函：Lubrizol 团队参与收购，Lubrizol CEO 在 OxyChem CEO 之外同时承担对 OxyChem 的责任。不是股权关系。",
+      "sources": "2025年报CEO信函"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "equity-securities-portfolio",
+      "relation": "持有",
+      "description": "截至2025-12-31，权益证券公允价值297,778百万美元（不含权益法普通股）。保险子公司持有其中很大一部分；浮存金约1,760亿美元。CEO对资本配置与投资活动负最终责任；Ted Weschler 管理约6%。",
+      "sources": "2025 Form 10-K 附注4；2025 Form 10-K Item 1；2025年报CEO信函"
+    },
+    {
+      "from": "ted-weschler",
+      "to": "equity-securities-portfolio",
+      "relation": "管理",
+      "description": "管理约6%的投资。时点：2025年报CEO信函。",
+      "sources": "2025年报CEO信函"
+    },
+    {
+      "from": "greg-abel",
+      "to": "equity-securities-portfolio",
+      "relation": "管理",
+      "description": "信函：股权投资的责任最终在CEO。时点：2025年报。",
+      "sources": "2025年报CEO信函"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "apple",
+      "relation": "持仓",
+      "description": "持股1.6%，成本6,255百万美元，市值61,962百万美元（2025-12-31）。",
+      "sources": "2025年报CEO信函；2025 Form 10-K 附注4"
+    },
+    {
+      "from": "equity-securities-portfolio",
+      "to": "apple",
+      "relation": "组合构成",
+      "description": "CEO信函列为美国核心持股。四家合计市值158,617百万美元（2025-12-31）。",
+      "sources": "2025年报CEO信函"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "american-express",
+      "relation": "持仓",
+      "description": "持股22.1%，151.6百万股，成本1,287百万美元，市值56,088百万美元（2025-12-31）。不以权益法核算，见表决约定边。",
+      "sources": "2025年报CEO信函；2025 Form 10-K 附注4"
+    },
+    {
+      "from": "equity-securities-portfolio",
+      "to": "american-express",
+      "relation": "组合构成",
+      "description": "CEO信函列为美国核心持股。四家合计市值158,617百万美元（2025-12-31）。",
+      "sources": "2025年报CEO信函"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "coca-cola",
+      "relation": "持仓",
+      "description": "持股9.3%，成本1,299百万美元，市值27,964百万美元（2025-12-31）。",
+      "sources": "2025年报CEO信函；2025 Form 10-K 附注4"
+    },
+    {
+      "from": "equity-securities-portfolio",
+      "to": "coca-cola",
+      "relation": "组合构成",
+      "description": "CEO信函列为美国核心持股。四家合计市值158,617百万美元（2025-12-31）。",
+      "sources": "2025年报CEO信函"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "moodys",
+      "relation": "持仓",
+      "description": "持股13.9%，成本248百万美元，市值12,603百万美元（2025-12-31）。",
+      "sources": "2025年报CEO信函；2025 Form 10-K 附注4"
+    },
+    {
+      "from": "equity-securities-portfolio",
+      "to": "moodys",
+      "relation": "组合构成",
+      "description": "CEO信函列为美国核心持股。四家合计市值158,617百万美元（2025-12-31）。",
+      "sources": "2025年报CEO信函"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "mitsubishi",
+      "relation": "持仓",
+      "description": "持股10.8%，成本4,248百万美元，市值9,207百万美元（2025-12-31）。",
+      "sources": "2025年报CEO信函"
+    },
+    {
+      "from": "equity-securities-portfolio",
+      "to": "mitsubishi",
+      "relation": "组合构成",
+      "description": "CEO信函将五家日本商社与美国核心持仓并列。五家合计市值35,368百万美元（2025-12-31）。美日核心合计约1,940亿美元，占297,778百万美元组合的近三分之二。",
+      "sources": "2025年报CEO信函"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "itochu",
+      "relation": "持仓",
+      "description": "持股10.1%，成本4,165百万美元，市值8,886百万美元（2025-12-31）。",
+      "sources": "2025年报CEO信函"
+    },
+    {
+      "from": "equity-securities-portfolio",
+      "to": "itochu",
+      "relation": "组合构成",
+      "description": "CEO信函将五家日本商社与美国核心持仓并列。五家合计市值35,368百万美元（2025-12-31）。美日核心合计约1,940亿美元，占297,778百万美元组合的近三分之二。",
+      "sources": "2025年报CEO信函"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "mitsui",
+      "relation": "持仓",
+      "description": "持股10.4%，成本3,490百万美元，市值8,785百万美元（2025-12-31）。",
+      "sources": "2025年报CEO信函"
+    },
+    {
+      "from": "equity-securities-portfolio",
+      "to": "mitsui",
+      "relation": "组合构成",
+      "description": "CEO信函将五家日本商社与美国核心持仓并列。五家合计市值35,368百万美元（2025-12-31）。美日核心合计约1,940亿美元，占297,778百万美元组合的近三分之二。",
+      "sources": "2025年报CEO信函"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "marubeni",
+      "relation": "持仓",
+      "description": "持股9.8%，成本1,572百万美元，市值4,468百万美元（2025-12-31）。",
+      "sources": "2025年报CEO信函"
+    },
+    {
+      "from": "equity-securities-portfolio",
+      "to": "marubeni",
+      "relation": "组合构成",
+      "description": "CEO信函将五家日本商社与美国核心持仓并列。五家合计市值35,368百万美元（2025-12-31）。美日核心合计约1,940亿美元，占297,778百万美元组合的近三分之二。",
+      "sources": "2025年报CEO信函"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "sumitomo",
+      "relation": "持仓",
+      "description": "持股9.7%，成本1,907百万美元，市值4,022百万美元（2025-12-31）。",
+      "sources": "2025年报CEO信函"
+    },
+    {
+      "from": "equity-securities-portfolio",
+      "to": "sumitomo",
+      "relation": "组合构成",
+      "description": "CEO信函将五家日本商社与美国核心持仓并列。五家合计市值35,368百万美元（2025-12-31）。美日核心合计约1,940亿美元，占297,778百万美元组合的近三分之二。",
+      "sources": "2025年报CEO信函"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "bank-of-america",
+      "relation": "持仓",
+      "description": "附注4列为五大持仓之一。13F（2025-12-31）：517,295,934股，申报价值28,451百万美元。持股比例尚未在年报核心表中披露，标注尚未核实。",
+      "sources": "2025 Form 10-K 附注4；Form 13F-HR，报告日2025-12-31，2026-02-17申报"
+    },
+    {
+      "from": "equity-securities-portfolio",
+      "to": "bank-of-america",
+      "relation": "组合构成",
+      "description": "五大持仓之一（2025-12-31）。",
+      "sources": "2025 Form 10-K 附注4"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "chevron",
+      "relation": "持仓",
+      "description": "附注4列为五大持仓之一。13F（2025-12-31）：130,156,362股，申报价值19,837百万美元。持股比例尚未核实。",
+      "sources": "2025 Form 10-K 附注4；Form 13F-HR，报告日2025-12-31，2026-02-17申报"
+    },
+    {
+      "from": "equity-securities-portfolio",
+      "to": "chevron",
+      "relation": "组合构成",
+      "description": "五大持仓之一（2025-12-31）。",
+      "sources": "2025 Form 10-K 附注4"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "chubb",
+      "relation": "持仓",
+      "description": "13F申报价值10,690百万美元，34,249,183股（2025-12-31）。持股比例尚未核实。非年报核心持股表或五大持仓点名公司。",
+      "sources": "Form 13F-HR，报告日2025-12-31，2026-02-17申报"
+    },
+    {
+      "from": "equity-securities-portfolio",
+      "to": "chubb",
+      "relation": "组合构成",
+      "description": "13F中申报价值不低于20亿美元的其他美国上市持仓（2025-12-31）。13F另有其余较小发行人，本图不逐一展开。",
+      "sources": "Form 13F-HR，报告日2025-12-31，2026-02-17申报"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "alphabet",
+      "relation": "持仓",
+      "description": "13F申报价值5,586百万美元，17,846,142股（2025-12-31）。持股比例尚未核实。非年报核心持股表或五大持仓点名公司。",
+      "sources": "Form 13F-HR，报告日2025-12-31，2026-02-17申报"
+    },
+    {
+      "from": "equity-securities-portfolio",
+      "to": "alphabet",
+      "relation": "组合构成",
+      "description": "13F中申报价值不低于20亿美元的其他美国上市持仓（2025-12-31）。13F另有其余较小发行人，本图不逐一展开。",
+      "sources": "Form 13F-HR，报告日2025-12-31，2026-02-17申报"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "davita",
+      "relation": "持仓",
+      "description": "13F申报价值3,608百万美元，31,759,065股（2025-12-31）。持股比例尚未核实。非年报核心持股表或五大持仓点名公司。",
+      "sources": "Form 13F-HR，报告日2025-12-31，2026-02-17申报"
+    },
+    {
+      "from": "equity-securities-portfolio",
+      "to": "davita",
+      "relation": "组合构成",
+      "description": "13F中申报价值不低于20亿美元的其他美国上市持仓（2025-12-31）。13F另有其余较小发行人，本图不逐一展开。",
+      "sources": "Form 13F-HR，报告日2025-12-31，2026-02-17申报"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "kroger",
+      "relation": "持仓",
+      "description": "13F申报价值3,124百万美元，50,000,000股（2025-12-31）。持股比例尚未核实。非年报核心持股表或五大持仓点名公司。",
+      "sources": "Form 13F-HR，报告日2025-12-31，2026-02-17申报"
+    },
+    {
+      "from": "equity-securities-portfolio",
+      "to": "kroger",
+      "relation": "组合构成",
+      "description": "13F中申报价值不低于20亿美元的其他美国上市持仓（2025-12-31）。13F另有其余较小发行人，本图不逐一展开。",
+      "sources": "Form 13F-HR，报告日2025-12-31，2026-02-17申报"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "visa",
+      "relation": "持仓",
+      "description": "13F申报价值2,910百万美元，8,297,460股（2025-12-31）。持股比例尚未核实。非年报核心持股表或五大持仓点名公司。",
+      "sources": "Form 13F-HR，报告日2025-12-31，2026-02-17申报"
+    },
+    {
+      "from": "equity-securities-portfolio",
+      "to": "visa",
+      "relation": "组合构成",
+      "description": "13F中申报价值不低于20亿美元的其他美国上市持仓（2025-12-31）。13F另有其余较小发行人，本图不逐一展开。",
+      "sources": "Form 13F-HR，报告日2025-12-31，2026-02-17申报"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "sirius-xm",
+      "relation": "持仓",
+      "description": "13F申报价值2,496百万美元，124,807,117股（2025-12-31）。持股比例尚未核实。非年报核心持股表或五大持仓点名公司。",
+      "sources": "Form 13F-HR，报告日2025-12-31，2026-02-17申报"
+    },
+    {
+      "from": "equity-securities-portfolio",
+      "to": "sirius-xm",
+      "relation": "组合构成",
+      "description": "13F中申报价值不低于20亿美元的其他美国上市持仓（2025-12-31）。13F另有其余较小发行人，本图不逐一展开。",
+      "sources": "Form 13F-HR，报告日2025-12-31，2026-02-17申报"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "mastercard",
+      "relation": "持仓",
+      "description": "13F申报价值2,276百万美元，3,986,648股（2025-12-31）。持股比例尚未核实。非年报核心持股表或五大持仓点名公司。",
+      "sources": "Form 13F-HR，报告日2025-12-31，2026-02-17申报"
+    },
+    {
+      "from": "equity-securities-portfolio",
+      "to": "mastercard",
+      "relation": "组合构成",
+      "description": "13F中申报价值不低于20亿美元的其他美国上市持仓（2025-12-31）。13F另有其余较小发行人，本图不逐一展开。",
+      "sources": "Form 13F-HR，报告日2025-12-31，2026-02-17申报"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "verisign",
+      "relation": "持仓",
+      "description": "13F申报价值2,184百万美元，8,989,880股（2025-12-31）。持股比例尚未核实。非年报核心持股表或五大持仓点名公司。",
+      "sources": "Form 13F-HR，报告日2025-12-31，2026-02-17申报"
+    },
+    {
+      "from": "equity-securities-portfolio",
+      "to": "verisign",
+      "relation": "组合构成",
+      "description": "13F中申报价值不低于20亿美元的其他美国上市持仓（2025-12-31）。13F另有其余较小发行人，本图不逐一展开。",
+      "sources": "Form 13F-HR，报告日2025-12-31，2026-02-17申报"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "kraft-heinz",
+      "relation": "权益法投资",
+      "description": "普通股27.5%（2025-12-31），账面价值8,634百万美元，公允价值7,897百万美元。2025-05-19董事会代表辞职后，自2025年第二季度起按滞后一个季度确认。",
+      "sources": "2025 Form 10-K 附注5"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "occidental",
+      "relation": "权益法投资",
+      "description": "普通股26.9%（2025-12-31），账面价值与公允价值10,894百万美元。按滞后一个季度确认。10-K 称当时无意出售普通股。",
+      "sources": "2025 Form 10-K 附注5"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "occidental",
+      "relation": "持有优先股",
+      "description": "累计永久优先股，年息8%；自2029年起可由发行人按清算价值105%赎回。2025-12-31清算价值合计约85亿美元。已因超额分配赎回约15亿美元清算价值。该优先股按公允价值计入权益证券，不按权益法。",
+      "sources": "2025 Form 10-K 附注4"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "occidental",
+      "relation": "持有认股权证",
+      "description": "可按每股59.59美元购买最多8,390万股普通股；可行权至优先股全部赎回后一年。认股权证按公允价值计入权益证券，不按权益法。",
+      "sources": "2025 Form 10-K 附注4"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "berkadia",
+      "relation": "合资",
+      "description": "持有50%权益（2025-12-31账面价值450百万美元）。",
+      "sources": "2025 Form 10-K 附注5"
+    },
+    {
+      "from": "jefferies",
+      "to": "berkadia",
+      "relation": "合资",
+      "description": "持有另外50%权益。",
+      "sources": "2025 Form 10-K 附注5"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "berkadia",
+      "relation": "担保",
+      "description": "Berkadia 商业票据额度上限15亿美元，由伯克希尔保险子公司的保证保险支持；Jefferies 须赔偿该保单项下损失的一半。时点：2025 Form 10-K 附注5。",
+      "sources": "2025 Form 10-K 附注5"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "american-express",
+      "relation": "表决约定",
+      "description": "自1995年起，同意将相当部分股份按美国运通董事会建议投票，并应美联储要求作出被动承诺，因而不以权益法核算（尽管持股22.1%）。时点：2025-12-31仍有效（10-K附注4）。",
+      "sources": "2025 Form 10-K 附注4"
+    }
+  ]
+}
