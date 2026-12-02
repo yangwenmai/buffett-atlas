@@ -4,7 +4,7 @@
 
 官方新闻稿和信末署期按发布地（多为美国奥马哈或信中写明的当地日期）照录，不把只有日历日期的公告强行换算成亚洲/上海日期。带时区的时刻会另标亚洲/上海。
 
-投资交易的细目见 `parts/investments/`，股东信整理见 `parts/letters/`，人物关系见 `parts/people/`。
+投资交易的细目见 `parts/investments/`，股东信整理见 `parts/letters/`，人物关系见 `parts/people/`，慈善午餐见 `parts/lunches/`。
 
 ---
 
@@ -188,6 +188,12 @@
 - 说明：伯克希尔 2000 年第二季度报告写：股东于 2000-01-27 批准交易，监管批准随后到位，the transaction closed March 14, 2000（交易于 2000 年 3 月 14 日交割）。伯克希尔投入约 12.4 亿美元普通股和不派息可转换优先股，获得约 9.7% 投票权、完全稀释后约 76% 的经济权益，并另购约 4.55 亿美元信托优先证券。这是伯克希尔进入能源行业的起点，后来的 Berkshire Hathaway Energy 由此发展而来。
 - 来源：[2000 年第二季度报告（官方 HTML）](https://www.berkshirehathaway.com/qtrly/2ndqtr00.html)
 
+### 2000
+
+- 事件：开始为旧金山 GLIDE Foundation 拍卖慈善午餐
+- 说明：GLIDE 与 eBay 后来的官方说明写，这场后来称为 Power of One 的拍卖由已故的 Susie Buffett 构想，2000 年首办；最初是现场拍卖，得标价 25,000 美元，收益全部归 GLIDE。精确拍卖日尚未用当年公告核实。2003 年起改到 eBay。巴菲特本人主持的系列在 2022 年终场结束，细目见 lunches 专栏。
+- 来源：[GLIDE 2022-06-17 终场新闻稿](https://www.glide.org/press-releases/glide-ebay-and-warren-buffett-celebrate-the-grand-finale-power-of-one-charity-auction-lunch-with-record-breaking-winning-bid/)；[GLIDE 2024 年沿革页](https://www.glide.org/2024-power-of-one-auction-passes-the-torch/)；整理见 [parts/lunches/INDEX.md](../lunches/INDEX.md)、[2000 年专文](../lunches/auctions/2000.md)
+
 ### 2006-06-26
 
 - 事件：致信盖茨基金会，作出不可撤销的终身捐赠承诺
@@ -224,6 +230,12 @@
 - 说明：年会上芒格先接话，转述巴菲特说过葬礼上希望别人说「这是我见过最老的遗体」。巴菲特随后答：Yeah, I would — if you really ask me, I'd probably like "teacher." I enjoy teaching a lot. … I've benefited by some fabulous teachers, starting with my dad, but going on to Ben Graham, going on to Tom Murphy, I mean, lots of great teachers.（是的，如果你真要问我，我大概会选「老师」。我很喜欢教书。……我受益于一些了不起的老师，从我父亲开始，然后是本·格雷厄姆，然后是汤姆·墨菲，很多很棒的老师。）
 - 来源：[CNBC Warren Buffett Archive，2011 年股东大会上午场实录](https://buffett.cnbc.com/video/2011/04/30/morning-session---2011-berkshire-hathaway-annual-meeting.html)
 
+### 2011-09-12
+
+- 事件：宣布泰德·韦施勒将于 2012 年初加入伯克希尔任投资经理
+- 说明：官方公告宣布第二位投资经理：当时 50 岁、来自弗吉尼亚州夏洛茨维尔的 Ted Weschler 将结束自己的基金，于 2012 年初加入，与 2010 年加入的托德·库姆斯一起工作。公告本身不提慈善午餐。GLIDE 后来的沿革页写，韦施勒是 2010 年和 2011 年 Power of One 拍卖的得主，当时要求匿名，2011 年加入伯克希尔前后，这一参与才被公开。身份披露见《财富》Carol Loomis 的报道及 CNBC 转述，细目见 lunches 专栏与人物档案。
+- 来源：[2011-09-12 公告](https://www.berkshirehathaway.com/news/sep1211.pdf)；[GLIDE 2024 年沿革页](https://www.glide.org/2024-power-of-one-auction-passes-the-torch/)；[CNBC 2011-09-12，转述 Loomis / Fortune](https://www.cnbc.com/2011/09/12/53m-dinners-with-warren-buffett-lead-to-dream-job-for-money-manager.html)；[韦施勒档案](../people/profiles/ted-weschler.md)；[2010 年](../lunches/auctions/2010.md)、[2011 年](../lunches/auctions/2011.md) 午餐专文
+
 ### 2013
 
 - 事件：在股东信中公布给妻子信托的投资指示
@@ -254,6 +266,12 @@
 - 说明：官方新闻稿注明：FOR IMMEDIATE RELEASE 8:30 A.M. (JST) August 31, 2020，即日本时间 2020-08-31 08:30，合亚洲/上海时间 2020-08-31 07:30。新闻稿说，全资子公司 National Indemnity 将在当天开市时向关东财务局报告：已在伊藤忠、丸红、三菱、三井、住友这五家商社各持有略高于 5% 的流通股，股份是过去约十二个月在东京证券交易所常规买入的。巴菲特表态将长期持有，并承诺若无被投资公司董事会的特别批准，持股不超过 9.9%。Abel 悼词回忆，2020 年他 90 岁生日当天（周日），奥马哈办公室一边庆祝，一边准备宣布对这五家日本公司的投资。悼词是事后叙述，精确公告时刻以新闻稿为准。
 - 来源：[2020-08-31 官方新闻稿](https://www.berkshirehathaway.com/news/aug3020.pdf)；生日当天办公室场景见 [2026-12-01 Abel 悼词](https://www.berkshirehathaway.com/dec0126.pdf)（二手叙述）
 
+### 2022-06-17
+
+- 事件：为 GLIDE 举办的 Power of One 慈善午餐拍卖举行终场，得标价 19,000,100 美元
+- 说明：GLIDE 与 eBay 当天新闻稿把这一场称为第 21 场、也是巴菲特本人主持的盛大终场。得主选择匿名。竞拍于太平洋夏令时间 6 月 17 日 19:30 结束（Asia/Shanghai 为 6 月 18 日 10:30）。稿件写，至此累计为 GLIDE 筹得超过 5,300 万美元；2019 年得标价为 4,567,888 美元；2020 年与 2021 年因疫情停办。约定午餐地点仍是纽约 Smith & Wollensky，具体用餐日另约，本轮未核到事后确认。
+- 来源：[GLIDE 2022-06-17 新闻稿](https://www.glide.org/press-releases/glide-ebay-and-warren-buffett-celebrate-the-grand-finale-power-of-one-charity-auction-lunch-with-record-breaking-winning-bid/)；[eBay 同日稿](https://www.ebayinc.com/stories/news/glide-ebay-and-warren-buffett-celebrate-the-grand-finale-power-of-one-charity-auction-lunch-with-record-breaking-winning-bid/)；整理见 [2022 年专文](../lunches/auctions/2022.md)
+
 ### 2023-11-28
 
 - 事件：查理·芒格去世
@@ -283,6 +301,12 @@
 - 事件：Greg Abel 就任总裁兼 CEO
 - 说明：生效日期已写在 2025-05-05 新闻稿中。2026-09-18 新闻稿在回顾交班时，称 Abel 为 Chief Executive Officer，并转述巴菲特的话：他已在各个意义上接过了 CEO 工作，重大决策已由他作出一段时间，自己对其中任何一项都不必再想第二遍。巴菲特在 2026 年 1 月 1 日这一天仍是董事长，直到 9 月才改任名誉董事长。
 - 来源：[2025-05-05 官方新闻稿](https://www.berkshirehathaway.com/news/may0525.pdf)；事后确认见 [2026-09-18 官方新闻稿及附信](https://berkshirehathaway.com/news/sep1826.pdf)
+
+### 2026-05-14
+
+- 事件：「A Seat at the Table」慈善拍卖结束，匿名得标价 9,000,100 美元
+- 说明：这不是 2000–2022 年 Power of One 系列的延续场次。GLIDE、eBay 与 Eat. Learn. Play. Foundation 的官方说明写，这是一场受原系列启发、独立举办的新合作，巴菲特与 Stephen Curry、Ayesha Curry 共同出席，拍价收益由 GLIDE 与 Eat. Learn. Play. 平分。竞拍于太平洋时间 5 月 14 日 19:30 结束（Asia/Shanghai 为 5 月 15 日 10:30）。巴菲特在开拍前声明，将向两家机构各作一笔与得标额相等的捐款；结果稿确认了匹配承诺，但未刊出结算总额。约定 2026-06-24 在奥马哈用餐，本轮未核到官方事后确认是否如期举行。
+- 来源：[GLIDE 2026-04-14 预告稿](https://www.glide.org/press-releases/three-icons-one-table-extraordinary-impact-lunch-with-warren-buffett-stephen-curry-and-ayesha-curry/)；[Eat. Learn. Play. 2026-05-14 结果稿](https://www.eatlearnplay.org/news/currys-warren-buffett-auction-results)；整理见 [2026 年专文](../lunches/auctions/2026-seat-at-the-table.md)
 
 ### 2026-09-18
 

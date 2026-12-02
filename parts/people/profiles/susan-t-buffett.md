@@ -45,3 +45,7 @@ network_id: "susan-t-buffett"
 ## 来源
 
 - 巴菲特，1990、1993、2003 年股东信
+
+## 相关条目
+
+GLIDE Foundation 与 eBay 的官方说明写：慈善午餐拍卖的构想出自已故的 Susie Buffett；GLIDE 并写，她是 Glide Memorial Church 的活跃成员，曾在膳食和节日项目中做义工。这是慈善机构的公开叙述，不是股东信里的表述。本页仍不写家庭私生活，也不补股东信未写出的去世日期。详见 [慈善午餐专栏](../../lunches/INDEX.md) 与 [2000 年专文](../../lunches/auctions/2000.md)。
