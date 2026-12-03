@@ -13,6 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { anchorFor, escapeHtml, parseFrontMatter, parseTimeline, renderInline, renderMarkdown } from "./markdown.mjs";
+import { buildBuffettApp } from "./build-buffett-app.mjs";
 
 const siteDir = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(siteDir, "..");
@@ -644,12 +645,21 @@ function main() {
   copyAssets();
   const summaries = {};
   for (const person of PEOPLE) {
-    const counts = countFiles(person);
-    const html = buildPerson(person, counts);
+    let counts;
+    
+    // Use interactive app for Warren Buffett, traditional markdown for others
+    if (person.id === "warren-buffett") {
+      counts = buildBuffettApp();
+      console.log(`Built interactive Warren Buffett page`);
+    } else {
+      counts = countFiles(person);
+      const html = buildPerson(person, counts);
+      const outDir = path.join(dist, person.id);
+      fs.mkdirSync(outDir, { recursive: true });
+      fs.writeFileSync(path.join(outDir, "index.html"), html);
+    }
+    
     summaries[person.id] = counts;
-    const outDir = path.join(dist, person.id);
-    fs.mkdirSync(outDir, { recursive: true });
-    fs.writeFileSync(path.join(outDir, "index.html"), html);
   }
   fs.writeFileSync(path.join(dist, "index.html"), buildHome(summaries));
   fs.writeFileSync(path.join(dist, "404.html"), buildMissing());
