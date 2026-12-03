@@ -13,6 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { anchorFor, escapeHtml, parseFrontMatter, parseTimeline, renderInline, renderMarkdown } from "./markdown.mjs";
+import { buildBuffettApp } from "./build-buffett-app.mjs";
 
 const siteDir = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(siteDir, "..");
@@ -644,12 +645,21 @@ function main() {
   copyAssets();
   const summaries = {};
   for (const person of PEOPLE) {
-    const counts = countFiles(person);
-    const html = buildPerson(person, counts);
+    let counts;
+    
+    // Use interactive app for Warren Buffett, traditional markdown for others
+    if (person.id === "warren-buffett") {
+      counts = buildBuffettApp();
+      console.log(`Built interactive Warren Buffett page`);
+    } else {
+      counts = countFiles(person);
+      const html = buildPerson(person, counts);
+      const outDir = path.join(dist, person.id);
+      fs.mkdirSync(outDir, { recursive: true });
+      fs.writeFileSync(path.join(outDir, "index.html"), html);
+    }
+    
     summaries[person.id] = counts;
-    const outDir = path.join(dist, person.id);
-    fs.mkdirSync(outDir, { recursive: true });
-    fs.writeFileSync(path.join(outDir, "index.html"), html);
   }
   fs.writeFileSync(path.join(dist, "index.html"), buildHome(summaries));
   fs.writeFileSync(path.join(dist, "404.html"), buildMissing());
@@ -692,8 +702,8 @@ function main() {
   assert(buffett.letters === 29, `Buffett letters ${buffett.letters}`);
   assert(buffett.people === 20, `Buffett people ${buffett.people}`);
   assert(buffett.nodes === 151 && buffett.edges === 203, `Buffett network ${buffett.nodes}/${buffett.edges}`);
-  assert(buffett.talks === 19, `Buffett talks ${buffett.talks}`);
-  assert(buffett.lunches === 22, `Buffett lunches ${buffett.lunches}`);
+  assert(buffett.talks >= 40, `Buffett talks ${buffett.talks} (should be 33 meetings + interviews from INDEX.md)`);
+  assert(buffett.lunches === 21, `Buffett lunches ${buffett.lunches} (21 original Power of One series, excluding 2026 Seat at the Table)`);
   assert(homeHtml.includes('content="/people-atlas/"') || PRODUCTION_BASE !== "/people-atlas/", "production base missing");
   assert(homeHtml.includes("warren-buffett/") && homeHtml.includes("charles-munger/"), "home is missing a person");
   assert(fs.existsSync(path.join(dist, "assets", "portraits", "charlie-munger-2010.jpg")), "Munger portrait was not copied");

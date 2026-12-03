@@ -1,0 +1,152 @@
+{
+  "national-indemnity": {
+    "name": "国家赔偿保险公司",
+    "status": "持有中",
+    "segments": [[1967, 2026, 0]]
+  },
+  "sees-candies": {
+    "name": "喜诗糖果",
+    "status": "持有中",
+    "segments": [[1972, 2026, 0]]
+  },
+  "washington-post": {
+    "name": "华盛顿邮报公司",
+    "status": "已退出",
+    "segments": [[1973, 2013, 0]]
+  },
+  "geico": {
+    "name": "政府雇员保险公司",
+    "status": "持有中",
+    "segments": [[1951, 1952.9, 1], [1976.5, 1996, 1], [1996, 2026, 0]]
+  },
+  "nebraska-furniture-mart": {
+    "name": "内布拉斯加家具商场",
+    "status": "持有中",
+    "segments": [[1983, 2026, 0]]
+  },
+  "coca-cola": {
+    "name": "可口可乐",
+    "status": "持有中",
+    "segments": [[1988.5, 1994.6, 1], [1994.6, 2026, 0]]
+  },
+  "american-express": {
+    "name": "美国运通",
+    "status": "持有中",
+    "segments": [[1995, 2026, 0]]
+  },
+  "moodys": {
+    "name": "穆迪",
+    "status": "持有中",
+    "segments": [[1999.75, 2026, 0]]
+  },
+  "wells-fargo": {
+    "name": "富国银行",
+    "status": "已退出",
+    "segments": [[1989, 2022.25, 0]]
+  },
+  "dexter-shoe": {
+    "name": "德克斯特鞋业",
+    "status": "已退出",
+    "segments": [[1993, 2001, 0]]
+  },
+  "goldman-sachs": {
+    "name": "高盛",
+    "status": "情况不明",
+    "segments": [[2008.8, 2011.3, 0], [2011.3, 2013.8, 1]]
+  },
+  "apple": {
+    "name": "苹果",
+    "status": "持有中",
+    "segments": [[2016, 2026, 0]]
+  },
+  "bank-of-america": {
+    "name": "美国银行",
+    "status": "持有中",
+    "segments": [[2011, 2026, 0]]
+  },
+  "burlington-northern-santa-fe": {
+    "name": "伯灵顿北圣太菲铁路",
+    "status": "持有中",
+    "segments": [[2007, 2010.1, 1], [2010.1, 2026, 0]]
+  },
+  "berkshire-hathaway-energy": {
+    "name": "伯克希尔哈撒韦能源",
+    "status": "持有中",
+    "segments": [[2000.2, 2024, 1], [2024, 2026, 0]]
+  },
+  "precision-castparts": {
+    "name": "精密铸件公司",
+    "status": "持有中",
+    "segments": [[2016, 2026, 0]]
+  },
+  "iscar": {
+    "name": "伊斯卡",
+    "status": "持有中",
+    "segments": [[2006, 2026, 0]]
+  },
+  "kraft-heinz": {
+    "name": "卡夫亨氏",
+    "status": "持有中",
+    "segments": [[2013, 2026, 0]]
+  },
+  "occidental-petroleum": {
+    "name": "西方石油",
+    "status": "持有中",
+    "segments": [[2019, 2026, 0]]
+  },
+  "japanese-trading-houses": {
+    "name": "日本五家商社",
+    "status": "持有中",
+    "segments": [[2020, 2026, 0]]
+  },
+  "capital-cities-abc": {
+    "name": "大都会/美国广播公司",
+    "status": "已退出",
+    "segments": [[1977, 1980, 0], [1986, 1996, 0]]
+  },
+  "gillette-procter-gamble": {
+    "name": "吉列 / 宝洁",
+    "status": "已退出",
+    "segments": [[1989.58, 2016, 0], [2016, 2023.75, 2]]
+  },
+  "international-business-machines": {
+    "name": "IBM（国际商业机器公司）",
+    "status": "已退出",
+    "segments": [[2011, 2018.25, 0]]
+  },
+  "us-airlines": {
+    "name": "美国航空股（USAir 优先股与 2016–2020 年四大航司）",
+    "status": "情况不明",
+    "segments": [[1989, 1998, 0], [2016, 2020.33, 0], [2026.25, 2026.75, 1]]
+  },
+  "byd-company": {
+    "name": "比亚迪",
+    "status": "情况不明",
+    "segments": [[2008, 2021, 0], [2021, 2026, 2]]
+  },
+  "lubrizol": {
+    "name": "路博润",
+    "status": "持有中",
+    "segments": [[2011.7, 2026, 0]]
+  },
+  "international-dairy-queen": {
+    "name": "冰雪皇后（乳品皇后）",
+    "status": "持有中",
+    "segments": [[1998, 2026, 0]]
+  },
+  "netjets": {
+    "name": "NetJets（利捷航空）",
+    "status": "持有中",
+    "segments": [[1998.6, 2026, 0]]
+  },
+  "clayton-homes": {
+    "name": "克莱顿房屋",
+    "status": "持有中",
+    "segments": [[2003.6, 2026, 0]]
+  },
+  "alleghany": {
+    "name": "Alleghany 公司",
+    "status": "持有中",
+    "segments": [[2022.8, 2026, 0]]
+  }
+}
