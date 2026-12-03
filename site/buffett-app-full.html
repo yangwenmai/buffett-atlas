@@ -1024,47 +1024,48 @@ function renderInvestments() {
     }
   });
   
-  // Find actual min year for axis (default 1960 if no earlier holdings)
-  const validStartYears = DATA.investments.investments.map(inv => inv.startYear).filter(y => y && isFinite(y) && y >= 1930 && y <= 2026);
-  const minYear = validStartYears.length > 0 ? Math.min(...validStartYears) : 1960;
-  const axisStart = Math.min(minYear, 1960);
-  const axisSpan = 2026 - axisStart;
+  // Axis: 1950-2026
+  const axisStart = 1950;
+  const axisEnd = 2026;
+  const axisSpan = axisEnd - axisStart;
   
   container.innerHTML = DATA.investments.investments.map((inv, i) => {
-    const start = inv.startYear;
-    const end = inv.endYear;
-    
-    // Skip rows with invalid years
-    if (!start || !end || !isFinite(start) || !isFinite(end)) {
-      return `
-        <div class="gantt-row" data-status="${inv.status}">
-          <div class="gantt-label"><span class="zh">${inv.name}</span><span class="en">${inv.nameEn}</span></div>
-          <div class="gantt-bar-container">
-            <div class="gantt-bar" style="left: 0%; width: 100%; opacity: 0.2; --bar-color: #ccc"></div>
-          </div>
-        </div>
-      `;
+    if (!inv.segments || inv.segments.length === 0) {
+      return '';
     }
     
-    const left = Math.max(0, ((start - axisStart) / axisSpan) * 100);
-    const rawWidth = ((end - start) / axisSpan) * 100;
-    // Clamp so left + width <= 100
-    const width = Math.max(1, Math.min(rawWidth, 100 - left));
-    
-    // Add visual distinction for status
-    let barClass = 'gantt-bar';
-    if (inv.status === '已退出') barClass += ' gantt-bar-exited';
-    if (inv.status === '情况不明') barClass += ' gantt-bar-unclear';
+    // Render multiple segments per row
+    const segmentBars = inv.segments.map(seg => {
+      const [start, end, flag] = seg;
+      const clampedEnd = Math.min(end, axisEnd);
+      
+      const left = Math.max(0, ((start - axisStart) / axisSpan) * 100);
+      const rawWidth = ((clampedEnd - start) / axisSpan) * 100;
+      const width = Math.max(0.5, Math.min(rawWidth, 100 - left));
+      
+      // flag: 0=solid, 1=lighter/partial, 2=dashed/unverified
+      let segClass = 'gantt-segment';
+      if (flag === 1) segClass += ' gantt-segment-partial';
+      if (flag === 2) segClass += ' gantt-segment-dashed';
+      
+      return `<div class="${segClass}" style="left: ${left}%; width: ${width}%; --bar-color: ${COLORS[i % COLORS.length]}"></div>`;
+    }).join('');
     
     return `
       <div class="gantt-row" data-status="${inv.status}">
         <div class="gantt-label"><span class="zh">${inv.name}</span><span class="en">${inv.nameEn}</span></div>
         <div class="gantt-bar-container">
-          <div class="${barClass}" style="left: ${left}%; width: ${width}%; --bar-color: ${COLORS[i % COLORS.length]}"></div>
+          ${segmentBars}
         </div>
       </div>
     `;
   }).join('');
+  
+  // Add legend after the chart
+  const legend = document.createElement('div');
+  legend.className = 'gantt-legend';
+  legend.innerHTML = '<span class="zh">虚线 = 尚未核实</span><span class="en">Dashed = Unverified</span>';
+  container.parentElement.appendChild(legend);
 }
 
 // Render letters with year picker

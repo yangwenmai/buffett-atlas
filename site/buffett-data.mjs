@@ -59,69 +59,35 @@ function buildTimelineData() {
 function buildInvestmentsData() {
   const files = listMd("warren-buffett/parts/investments/companies");
   const investments = files.map((file) => {
+    const slug = path.posix.basename(file, ".md");
+    
+    // Check spans.json for this company
+    if (!spansData[slug]) {
+      throw new Error(`Missing spans data for ${slug} - add to warren-buffett/parts/investments/spans.json`);
+    }
+    
+    const spanInfo = spansData[slug];
     const raw = read(file);
     const parsed = parseFrontMatter(raw);
-    const slug = path.posix.basename(file, ".md");
-    const h1 = (parsed.body.match(/^#\s+(.+)$/m) || [])[1] || slug;
     
-    // Extract holding duration section and "投了什么" section
-    const holdSection = raw.match(/#+\s*持有时长[\s\S]*?(?=\n##|$)/);
-    const holdText = holdSection ? holdSection[0] : "";
-    
-    const buySection = raw.match(/#+\s*投了什么[\s\S]*?(?=\n##|$)/);
-    const buyText = buySection ? buySection[0] : "";
-    
-    let startYear = null;
-    let endYear = null;
-    let status = parsed.data.status || "情况不明";
-    
-    // Try to find explicit year from "持有时长" first line with "年" unit
-    // e.g. "1999 年第三季度" or "1951 年"
-    const explicitYearMatch = holdText.match(/[-–—]\s*(19[3-9][0-9]|20[0-2][0-9])\s*年/);
-    
-    // Also extract all standalone years for endYear calculation
-    const years = [...holdText.matchAll(/(?<![\d.A-Za-z])(19[3-9][0-9]|20[0-2][0-9])(?![\d])/g)]
-      .map(m => parseInt(m[1]))
-      .filter(y => y >= 1930 && y <= 2026);
-    
-    if (explicitYearMatch) {
-      startYear = parseInt(explicitYearMatch[1]);
-    } else if (years.length > 0) {
-      startYear = Math.min(...years);
-    }
-    
-    if (startYear) {
-      if (holdText.includes("至今") || status === "持有中") {
-        endYear = 2026;
-        status = "持有中";
-      } else if (years.length > 1) {
-        endYear = Math.max(...years);
-        if (status !== "持有中") status = "已退出";
-      } else {
-        // Single year mentioned, infer from status
-        if (status === "持有中") {
-          endYear = 2026;
-        } else {
-          endYear = startYear + 10; // conservative guess for unclear cases
-        }
-      }
-    }
+    // Use structured spans data
+    const firstStart = Math.min(...spanInfo.segments.map(seg => seg[0]));
     
     return {
       id: slug,
-      name: parsed.data.name_zh || h1,
-      nameEn: parsed.data.name_en || h1,
-      status,
-      statusEn: status === "持有中" ? "Held" : status === "已退出" ? "Exited" : "Unclear",
-      startYear,
-      endYear,
+      name: spanInfo.name,
+      nameEn: parsed.data.name_en || parsed.data.company_en || spanInfo.name,
+      status: spanInfo.status,
+      statusEn: spanInfo.status === "持有中" ? "Held" : spanInfo.status === "已退出" ? "Exited" : "Unclear",
+      segments: spanInfo.segments,
+      firstStart,
       body: parsed.body
     };
   });
 
   return {
     count: investments.length,
-    investments: investments.filter(inv => inv.startYear && inv.endYear).sort((a, b) => a.startYear - b.startYear)
+    investments: investments.sort((a, b) => a.firstStart - b.firstStart)
   };
 }
 
