@@ -399,6 +399,14 @@ body {
   transform: scaleY(1.1);
   box-shadow: 0 3px 10px rgba(0,0,0,0.2);
 }
+.gantt-bar-exited {
+  opacity: 0.6;
+}
+.gantt-bar-unclear {
+  opacity: 0.4;
+  border: 2px dashed var(--bar-color);
+  background: transparent;
+}
 .year-picker {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
@@ -1011,15 +1019,21 @@ function renderInvestments() {
   });
   
   container.innerHTML = DATA.investments.investments.map((inv, i) => {
-    const start = inv.startYear || 1960;
-    const end = inv.endYear || 2026;
+    const start = inv.startYear;
+    const end = inv.endYear;
     const left = ((start - 1960) / 66) * 100;
-    const width = ((end - start) / 66) * 100;
+    const width = Math.max(((end - start) / 66) * 100, 1); // min 1% width
+    
+    // Add visual distinction for status
+    let barClass = 'gantt-bar';
+    if (inv.status === '已退出') barClass += ' gantt-bar-exited';
+    if (inv.status === '情况不明') barClass += ' gantt-bar-unclear';
+    
     return `
       <div class="gantt-row" data-status="${inv.status}">
         <div class="gantt-label"><span class="zh">${inv.name}</span><span class="en">${inv.nameEn}</span></div>
         <div class="gantt-bar-container">
-          <div class="gantt-bar" style="left: ${left}%; width: ${width}%; --bar-color: ${COLORS[i % COLORS.length]}"></div>
+          <div class="${barClass}" style="left: ${left}%; width: ${width}%; --bar-color: ${COLORS[i % COLORS.length]}"></div>
         </div>
       </div>
     `;
@@ -1071,23 +1085,48 @@ function selectYear(year) {
   `).join('');
 }
 
-// Render people
+// Render people with groups
 function renderPeople() {
   const container = document.getElementById('people-grid');
+  const groups = [
+    { id: 0, name: "老师与合伙人", en: "Teachers & Partners" },
+    { id: 1, name: "经营与投资团队", en: "Management & Investment Team" },
+    { id: 2, name: "合作过的企业家", en: "Business Partners" },
+    { id: 3, name: "朋友与家人", en: "Friends & Family" }
+  ];
   
-  container.innerHTML = DATA.people.people.map((p, i) => `
-    <div class="person-card" style="--card-color: ${COLORS[p.group % COLORS.length]}">
-      <h3><span class="zh">${p.name}</span><span class="en">${p.nameEn}</span></h3>
-      <p class="relation"><span class="zh">${p.relation}</span><span class="en">${p.relationEn || p.relation}</span></p>
-    </div>
-  `).join('');
+  container.innerHTML = groups.map(group => {
+    const peopleInGroup = DATA.people.people.filter(p => p.group === group.id);
+    if (peopleInGroup.length === 0) return '';
+    
+    return `
+      <div class="people-group">
+        <h3 class="group-title" style="color: ${COLORS[group.id % COLORS.length]}">
+          <span class="zh">${group.name}</span>
+          <span class="en">${group.en}</span>
+          <span class="count">(${peopleInGroup.length})</span>
+        </h3>
+        <div class="people-cards">
+          ${peopleInGroup.map(p => `
+            <div class="person-card" style="--card-color: ${COLORS[group.id % COLORS.length]}">
+              <h4><span class="zh">${p.name}</span><span class="en">${p.nameEn}</span></h4>
+              <p class="relation"><span class="zh">${p.relation}</span><span class="en">${p.relationEn || p.relation}</span></p>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
 }
 
 // Render network ring graph
 function renderNetwork() {
   const svg = document.getElementById('network-svg');
-  const width = svg.clientWidth || 1000;
+  const width = 1000;
   const height = 700;
+  svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+  svg.setAttribute('width', '100%');
+  svg.setAttribute('height', height);
   const centerX = width / 2;
   const centerY = height / 2;
   const radius = Math.min(width, height) * 0.35;
@@ -1159,13 +1198,13 @@ function renderNetwork() {
 // Render talks table
 function renderTalks() {
   const tbody = document.getElementById('talks-tbody');
-  const talks = DATA.talks.talks.sort((a, b) => a.date.localeCompare(b.date));
+  const talks = DATA.talks.talks;
   
   tbody.innerHTML = talks.map(t => `
     <tr>
       <td>${t.date}</td>
-      <td>${t.title}</td>
-      <td>${t.type}</td>
+      <td><span class="zh">${t.venue || t.title}</span><span class="en">${t.title}</span></td>
+      <td><span class="zh">${t.type}</span><span class="en">${t.typeEn}</span></td>
     </tr>
   `).join('');
   

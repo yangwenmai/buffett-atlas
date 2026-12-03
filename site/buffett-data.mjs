@@ -130,6 +130,7 @@ function extractQuotes(body) {
 
 /**
  * Build people data from parts/people/profiles/*.md
+ * Group people by role type (inferred from role field)
  */
 function buildPeopleData() {
   const files = listMd("warren-buffett/parts/people/profiles");
@@ -139,20 +140,28 @@ function buildPeopleData() {
     const slug = path.posix.basename(file, ".md");
     const h1 = (parsed.body.match(/^#\s+(.+)$/m) || [])[1] || slug;
     
+    const role = parsed.data.role || "";
+    // Infer group from role keywords
+    let group = 3; // default: friends/family
+    if (role.includes("老师") || role.includes("合伙")) group = 0;
+    else if (role.includes("副主席") || role.includes("经理") || role.includes("投资")) group = 1;
+    else if (role.includes("企业家") || role.includes("创始")) group = 2;
+    
     return {
       id: slug,
       name: parsed.data.name_zh || h1,
       nameEn: parsed.data.name_en || h1,
-      group: parsed.data.group || 0,
-      relation: parsed.data.relation || "",
-      relationEn: parsed.data.relation_en || "",
+      group,
+      groupName: ["老师与合伙人", "经营与投资团队", "合作过的企业家", "朋友与家人"][group],
+      relation: role,
+      relationEn: role,
       body: parsed.body
     };
   });
 
   return {
     count: people.length,
-    people
+    people: people.sort((a, b) => a.group - b.group || a.name.localeCompare(b.name))
   };
 }
 
@@ -174,6 +183,7 @@ function buildNetworkData() {
  * Build talks data from parts/talks/events/*.md
  * Note: Repository has 19 markdown files. The grok.bot version shows 46 entries.
  * This discrepancy is documented in the PR. Using repository as source of truth.
+ * Data is in markdown list format, not front matter.
  */
 function buildTalksData() {
   const files = listMd("warren-buffett/parts/talks/events");
@@ -183,49 +193,68 @@ function buildTalksData() {
     const slug = path.posix.basename(file, ".md");
     const h1 = (parsed.body.match(/^#\s+(.+)$/m) || [])[1] || slug;
     
+    // Parse structured data from markdown lists
+    const dateMatch = raw.match(/日期[^：]*：([^\n]+)/);
+    const date = dateMatch ? dateMatch[1].trim() : slug.slice(0, 10);
+    
+    const venueMatch = raw.match(/场合[^：]*：([^\n]+)/);
+    const venue = venueMatch ? venueMatch[1].trim() : "";
+    
+    const typeMatch = raw.match(/类型[^：]*：([^\n]+)/);
+    const type = typeMatch ? typeMatch[1].trim() : "其他";
+    
     return {
       id: slug,
-      date: parsed.data.date || "",
+      date,
       title: h1,
-      titleEn: parsed.data.title_en || h1,
-      type: parsed.data.type || "其他",
-      typeEn: parsed.data.type === "股东大会" ? "Annual Meeting" : parsed.data.type === "访谈" ? "Interview" : "Other",
-      videoUrl: parsed.data.video_url || "",
+      venue,
+      type,
+      typeEn: type === "股东大会" ? "Annual Meeting" : type === "访谈" ? "Interview" : "Other",
       body: parsed.body
     };
   });
 
   return {
     count: talks.length,
-    talks,
-    // Document the count difference vs grok.bot version (46 entries)
+    talks: talks.sort((a, b) => b.date.localeCompare(a.date)),
     note: "Repository contains 19 markdown files. Grok.bot version displays 46 entries. Using repository as source of truth."
   };
 }
 
 /**
  * Build lunches data from parts/lunches/auctions/*.md
+ * Data is in markdown list format, not front matter
  */
 function buildLunchesData() {
   const files = listMd("warren-buffett/parts/lunches/auctions");
   const lunches = files.map((file) => {
     const raw = read(file);
     const parsed = parseFrontMatter(raw);
-    const year = parseInt(path.posix.basename(file, ".md"), 10);
+    const filename = path.posix.basename(file, ".md");
+    
+    // Extract year from filename (handle both "2019" and "2026-seat-at-the-table")
+    const yearMatch = filename.match(/^(\d{4})/);
+    const year = yearMatch ? parseInt(yearMatch[1], 10) : 0;
+    
+    // Parse amount from markdown list (e.g., "- 得标价（美元）：4,567,888")
+    const amountMatch = raw.match(/得标价[^：]*：[^\d]*([\d,]+)/);
+    const amount = amountMatch ? parseInt(amountMatch[1].replace(/,/g, ""), 10) : 0;
+    
+    // Parse winner from markdown list
+    const winnerMatch = raw.match(/得主[^：]*：([^\n]+)/);
+    const winner = winnerMatch ? winnerMatch[1].trim() : "";
     
     return {
       year,
-      amount: parsed.data.amount ? parseInt(parsed.data.amount.replace(/[^0-9]/g, ""), 10) : 0,
-      winner: parsed.data.winner || "",
-      winnerEn: parsed.data.winner_en || "",
-      use: parsed.data.use || "",
+      amount,
+      winner,
       body: parsed.body
     };
   });
 
   return {
     count: lunches.length,
-    lunches,
+    lunches: lunches.filter(l => l.year > 0),
     total: lunches.reduce((sum, l) => sum + l.amount, 0)
   };
 }
