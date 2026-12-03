@@ -22,7 +22,7 @@
 | 2008 | 2009-02-25 | Chairman of the Board and President | 已通读开篇与署名页 | [2008.md](wesco/2008.md) |
 | 2009 | 2010-02-26 | Chairman of the Board and President | 已通读开篇与署名页 | [2009.md](wesco/2009.md) |
 
-1999 与 2000 年信对 1999 年经营利润的回顾数字不一致，已在两年条目中并列。更早的 Wesco 信（若存在）不在上述官方索引页，第一稿未收。
+1999 与 2000 年信对 1999 年经营利润的回顾数字不一致，已在两年条目中并列。更早的 Wesco 信（若存在）不在上述官方索引页，此处未收。
 
 ## 专信与文章
 
@@ -32,4 +32,4 @@
 | A Lesson on Elementary, Worldly Wisdom As It Relates to Investment Management and Business（1994，USC） | 讲话书面稿，后收入 *Poor Charlie's Almanack* 等；原书页码本轮未核 | 仅登记篇目 | [1994-worldly-wisdom.md](essays/1994-worldly-wisdom.md) |
 | The Psychology of Human Misjudgment | 书面文稿，后收入 *Poor Charlie's Almanack* 等；版本与页码本轮未核 | 仅登记篇目 | [psychology-of-human-misjudgment.md](essays/psychology-of-human-misjudgment.md) |
 
-日报公司是否另有芒格署名的年度书面股东信系列，第一稿尚未核到与 Wesco 信同等的公开目录，故未单列。不要把日报年会问答当成「股东信」。
+日报公司尚未核到与 Wesco 信同等的公开股东信目录，故未单列。日报年会问答不是股东信。

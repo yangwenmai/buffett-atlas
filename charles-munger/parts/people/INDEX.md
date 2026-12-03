@@ -10,4 +10,4 @@
 | [steven-myhill-jones.md](profiles/steven-myhill-jones.md) | 史蒂文·迈希尔-琼斯 | Steven Myhill-Jones | 2022-03-22 起接任日报董事长 |
 | [louis-r-vincenti.md](profiles/louis-r-vincenti.md) | 路易·文森蒂 | Louis R. Vincenti (Louie Vincenti) | 1978 年信中的 Wesco 管理人 |
 
-本批有意暂缺、留待有更接近一手的材料再写的人物：南希·巴里·芒格及其他家人（公开纪念文多转述讣告，第一稿不把未经逐条核对的家谱写入）；李录、彼得·考夫曼、吉姆·辛内加尔等——常见于二手叙述或年会问答，尚未在本轮写成有出处的专档。
+尚未单列：南希·巴里·芒格及其他家人（公开纪念文多转述讣告，家谱未经逐条核对）；李录、彼得·考夫曼、吉姆·辛内加尔等常见于二手叙述，尚无出处专档。

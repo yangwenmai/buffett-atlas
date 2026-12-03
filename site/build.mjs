@@ -17,7 +17,7 @@ import { anchorFor, escapeHtml, parseFrontMatter, parseTimeline, renderInline, r
 const siteDir = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(siteDir, "..");
 const dist = path.join(siteDir, "dist");
-const REPO = "yangwenmai/buffett-atlas";
+const REPO = "yangwenmai/people-atlas";
 const BRANCH = "main";
 const ORIGIN = "https://yangwenmai.github.io";
 
@@ -43,16 +43,24 @@ const PEOPLE = [
     nameEn: "Warren Buffett",
     kickerZh: "沃伦·巴菲特与伯克希尔",
     kickerEn: "Warren Buffett and Berkshire Hathaway",
+    blurbZh: "伯克希尔的履历、投资、股东信与公开讲话。",
+    blurbEn: "Berkshire timeline, investments, shareholder letters, and public talks.",
     accent: "#b8431f",
     portrait: "warren-buffett/assets/portraits/warren-buffett-2015-selectusa-cropped.jpg",
     portraitWidth: 818,
     portraitHeight: 1090,
     altZh: "沃伦·巴菲特在 2015 年 SelectUSA Investment Summit 上的头肩像",
     altEn: "Warren Buffett at the 2015 SelectUSA Investment Summit, head and shoulders",
-    captionZh:
-      "沃伦·巴菲特在 2015 年 SelectUSA Investment Summit。美国国际贸易局，2015-04-17。公有领域（美国联邦政府作品，17 U.S.C. § 105）。经 Wikimedia Commons。",
+    captionZh: "沃伦·巴菲特，2015-04-17，SelectUSA。美国国际贸易局。公有领域（美国联邦政府作品，17 U.S.C. § 105）。",
     captionEn:
-      "Warren Buffett at the 2015 SelectUSA Investment Summit. U.S. International Trade Administration, 17 April 2015. Public domain (U.S. government work, 17 U.S.C. § 105). Via Wikimedia Commons.",
+      "Warren Buffett, SelectUSA, 17 April 2015. U.S. International Trade Administration. Public domain (U.S. government work, 17 U.S.C. § 105).",
+    credits: [
+      { href: "https://www.law.cornell.edu/uscode/text/17/105", label: "17 U.S.C. § 105" },
+      {
+        href: "https://commons.wikimedia.org/wiki/File:Warren_Buffett_at_the_2015_SelectUSA_Investment_Summit_(cropped).jpg",
+        label: "Wikimedia Commons",
+      },
+    ],
     sections: [
       { id: "timeline", zh: "人生履历", en: "Timeline", kind: "timeline", dir: "parts/timeline" },
       { id: "investments", zh: "逐笔投资", en: "Investments", kind: "entries", dir: "parts/investments", folders: ["companies"] },
@@ -69,16 +77,21 @@ const PEOPLE = [
     nameEn: "Charles T. Munger",
     kickerZh: "查理·芒格与日报",
     kickerEn: "Charles Munger and the Daily Journal",
+    blurbZh: "日报与 Wesco 的履历、投资、本人文字与公开讲话。",
+    blurbEn: "Daily Journal and Wesco: timeline, investments, his writings, and talks.",
     accent: "#6e4426",
     portrait: "charles-munger/assets/portraits/charlie-munger-2010.jpg",
     portraitWidth: 1931,
     portraitHeight: 1856,
     altZh: "查理·芒格，2010 年",
     altEn: "Charlie Munger in 2010",
-    captionZh: "查理·芒格，2010 年。Nick Webb 拍摄。CC BY 2.0。来自 Wikimedia Commons，原始发布于 Flickr。",
-    captionEn:
-      "Charlie Munger in 2010. Photograph by Nick Webb. Licensed under CC BY 2.0. Via Wikimedia Commons; originally posted on Flickr.",
-    creditLine: "Nick Webb, 2010-05-05, CC BY 2.0, Wikimedia Commons File:Charlie Munger 2.jpg",
+    captionZh: "查理·芒格，2010-05-05。Nick Webb 拍摄，画面未改。CC BY 2.0。",
+    captionEn: "Charlie Munger, 2010-05-05. Photograph by Nick Webb, unaltered. CC BY 2.0.",
+    credits: [
+      { href: "https://creativecommons.org/licenses/by/2.0/", label: "CC BY 2.0" },
+      { href: "https://commons.wikimedia.org/wiki/File:Charlie_Munger_2.jpg", label: "Wikimedia Commons" },
+      { href: "https://www.flickr.com/photos/nickwebb/4588663010/", label: "Flickr" },
+    ],
     sections: [
       { id: "timeline", zh: "人生履历", en: "Timeline", kind: "timeline", dir: "parts/timeline" },
       { id: "investments", zh: "逐笔投资", en: "Investments", kind: "entries", dir: "parts/investments", folders: ["companies"] },
@@ -181,8 +194,6 @@ try {
 ${opts.main}
 </main>
 <footer class="wrap foot">
-  <p>${bi("生产环境基路径", "Production base path")} <code>${escapeHtml(PRODUCTION_BASE)}</code>. ${bi("页内链接是相对路径，因此本地预览和改名之前的仓库地址也能打开同一批文件。", "Links inside the pages are relative, so the same files also open in a local preview and on the pre-rename repository URL.")}</p>
-  <p>${bi("数据在仓库的 Markdown 里。这个站点只渲染那些文件，不另建一份档案。", "The markdown in the repository is the archive. This site renders those files and is not a second archive.")} <a href="${blob("CONTRIBUTING.md")}">CONTRIBUTING.md</a></p>
   <p><a href="${blob("LICENSE")}">CC BY 4.0</a> · <a href="https://github.com/${REPO}">${REPO}</a></p>
 </footer>
 <script src="${prefix}assets/site.js"></script>
@@ -196,15 +207,6 @@ function sectionNav(person) {
     .map((section) => `<a href="#${section.id}">${bi(section.zh, section.en)}</a>`)
     .join("");
   return `<div class="wrap section-nav">${links}</div>`;
-}
-
-function fileLinks(rels) {
-  const links = rels
-    .filter((rel) => exists(rel))
-    .map((rel) => `<a href="${blob(rel)}">${escapeHtml(path.posix.basename(rel))}</a>`)
-    .join("");
-  if (!links) return "";
-  return `<p class="file-links">${bi("仓库文件", "Repository files")} ${links}</p>`;
 }
 
 const rendered = new Set();
@@ -290,7 +292,6 @@ function renderEntry(person, file) {
 <div class="entry-body">
 ${jump ? `<p class="atlas-jump"><a href="${jump.href}">${bi(jump.zh, jump.en)}</a></p>` : ""}
 ${body}
-<p class="file-links"><a href="${blob(file)}">${bi("仓库中的原文", "Source file in the repository")}</a></p>
 </div>
 </details>`;
 }
@@ -320,7 +321,9 @@ function renderTimeline(person, section) {
       const noteZh = fields.zhNote ? `<div class="zh">${renderInline(fields.zhNote, linker(rel))}</div>` : "";
       const noteEn = fields.enNote
         ? `<div class="en">${renderInline(fields.enNote, linker(rel))}</div>`
-        : `<div class="en"><p class="fallback">${bi("", "This entry’s prose is written in Chinese in the archive. English quotations inside it are unchanged.")}</p>${fields.zhNote ? renderInline(fields.zhNote, linker(rel)) : ""}</div>`;
+        : fields.zhNote
+          ? `<div class="en">${renderInline(fields.zhNote, linker(rel))}</div>`
+          : "";
       const extra = fields.extra.map((item) => `<p>${renderInline(item, linker(rel))}</p>`).join("");
       const source = fields.source ? `<p class="file-links">${bi("来源", "Source")} ${renderInline(fields.source, linker(rel))}</p>` : "";
       const decade = event.year ? Math.floor(event.year / 10) * 10 : "unknown";
@@ -341,8 +344,6 @@ ${source}
     intro: renderMarkdown(parsed.intro, { link: linker(rel) }),
     html: `<section class="page-section" id="timeline" data-decade="all">
 <h2>${bi(section.zh, section.en)}</h2>
-<p class="note">${bi(`共 ${parsed.events.length} 条，来自 timeline.md。日期沿用档案里的写法。有英文 Event / Note 的条目会随语言切换；没有的，英文界面仍显示中文正文。`, `${parsed.events.length} entries from timeline.md. Dates stay as written in the archive. Entries with an English Event / Note follow the language switch; the others keep their Chinese prose in English mode.`)}</p>
-${fileLinks([rel, `${person.id}/${section.dir}/README.md`, `${person.id}/${section.dir}/SOURCES.md`])}
 <div class="toolbar"><div class="filters">${buttons}</div></div>
 ${events}
 ${sourcesBlock(person, section)}
@@ -355,8 +356,8 @@ function sourcesBlock(person, section) {
   if (!exists(rel)) return "";
   const body = renderMarkdown(stripTitle(parseFrontMatter(read(rel)).body), { link: linker(rel) });
   return `<details class="sources" id="${anchorFor(rel)}">
-<summary><span class="who">${bi("来源与口径", "Sources and how the figures are counted")}</span></summary>
-<div class="entry-body">${body}<p class="file-links"><a href="${blob(rel)}">SOURCES.md</a></p></div>
+<summary><span class="who">${bi("来源", "Sources")}</span></summary>
+<div class="entry-body">${body}</div>
 </details>`;
 }
 
@@ -381,7 +382,6 @@ function renderEntries(person, section) {
   const cards = files.map((file) => renderEntry(person, file)).join("\n");
   return `<section class="page-section" id="${section.id}">
 <h2>${bi(section.zh, section.en)}</h2>
-${fileLinks([`${sectionDir}/README.md`, indexRel, `${sectionDir}/SOURCES.md`])}
 <div class="toolbar">
 <label class="search">${bi("筛选正文", "Filter text")}<input type="search" data-filter-input="${section.id}"></label>
 ${statusButtons}
@@ -429,7 +429,7 @@ function renderNetwork(person, section) {
     .map((node) => {
       const label = escapeHtml(node.name || node.id);
       return `<tr data-node-id="${escapeHtml(node.id)}" data-node-type="${escapeHtml(node.type || "")}">
-<th scope="row"><button type="button" class="linkish" data-pick-node="${escapeHtml(node.id)}">${label}</button><div class="file-links"><code>${escapeHtml(node.id)}</code></div></th>
+<th scope="row"><button type="button" class="linkish" data-pick-node="${escapeHtml(node.id)}">${label}</button></th>
 <td class="fit">${escapeHtml(node.type || "")}</td>
 <td>${escapeHtml(node.description || "")}</td>
 <td>${escapeHtml(node.sources || "")}</td>
@@ -441,8 +441,8 @@ function renderNetwork(person, section) {
       const from = names.get(edge.from) || edge.from;
       const to = names.get(edge.to) || edge.to;
       return `<tr data-from="${escapeHtml(edge.from || "")}" data-to="${escapeHtml(edge.to || "")}" data-relation="${escapeHtml(edge.relation || "")}">
-<td>${escapeHtml(from)}<div class="file-links"><code>${escapeHtml(edge.from || "")}</code></div></td>
-<td>${escapeHtml(to)}<div class="file-links"><code>${escapeHtml(edge.to || "")}</code></div></td>
+<td>${escapeHtml(from)}</td>
+<td>${escapeHtml(to)}</td>
 <td class="fit">${escapeHtml(edge.relation || "")}</td>
 <td>${escapeHtml(edge.description || "")}</td>
 <td>${escapeHtml(edge.sources || "")}</td>
@@ -450,26 +450,25 @@ function renderNetwork(person, section) {
     })
     .join("");
   const notes = data.meta && data.meta.notes ? `<p>${escapeHtml(data.meta.notes)}</p>` : "";
-  const asOf = data.meta
-    ? `<p class="note">${escapeHtml(
-        [data.meta.as_of_primary && `as of ${data.meta.as_of_primary}`, data.meta.as_of_subsequent_events && `later events ${data.meta.as_of_subsequent_events}`]
-          .filter(Boolean)
-          .join(" · "),
-      )}</p>`
-    : "";
+  const asOfBits = [];
+  if (data.meta?.as_of_primary) {
+    asOfBits.push(bi(`主要时点 ${data.meta.as_of_primary}`, `Primary date ${data.meta.as_of_primary}`));
+  }
+  if (data.meta?.as_of_subsequent_events) {
+    asOfBits.push(
+      bi(`其后事项至 ${data.meta.as_of_subsequent_events}`, `Later events through ${data.meta.as_of_subsequent_events}`),
+    );
+  }
+  const asOf = asOfBits.length ? `<p class="note">${asOfBits.join(" · ")}</p>` : "";
   return {
     nodes: nodes.length,
     edges: edges.length,
     meta: data.meta || {},
     html: `<section class="page-section" id="network">
 <h2>${bi(section.zh, section.en)}</h2>
-<p class="note">${bi(
-      `节点 ${nodes.length}，关系 ${edges.length}。下表来自 network.json。点一个人名或公司名，只留下与它相连的边。`,
-      `${nodes.length} nodes, ${edges.length} ties. The tables are network.json. Choose a name to keep only the ties that touch it.`,
-    )}</p>
+<p class="note">${bi("点一个人名或公司名，只看与它相连的关系。", "Choose a name to see only the ties that touch it.")}</p>
 ${notes}
 ${asOf}
-${fileLinks([rel, `${person.id}/${section.dir}/network.md`, `${person.id}/${section.dir}/README.md`, `${person.id}/${section.dir}/SOURCES.md`])}
 <div class="bars" role="img" aria-label="${person.id} nodes by type">${bars}</div>
 <div class="toolbar">
 <div class="filters">${typeButtons}</div>
@@ -484,6 +483,7 @@ ${fileLinks([rel, `${person.id}/${section.dir}/network.md`, `${person.id}/${sect
 <thead><tr><th>${bi("从", "From")}</th><th>${bi("到", "To")}</th><th class="fit">${bi("关系", "Relation")}</th><th>${bi("说明", "Note")}</th><th>${bi("来源", "Source")}</th></tr></thead>
 <tbody>${edgeRows}</tbody>
 </table></div>
+${sourcesBlock(person, section)}
 </section>`,
   };
 }
@@ -494,13 +494,17 @@ function stat(n, zhUnit, enUnit, zhLabel, enLabel) {
 
 function portraitFigure(person, prefix) {
   const file = `${prefix}assets/portraits/${path.posix.basename(person.portrait)}`;
-  const credit = person.creditLine ? `<p class="credit-line">${escapeHtml(person.creditLine)}</p>` : "";
+  const credits = (person.credits || [])
+    .map(
+      (item) =>
+        `<a href="${escapeHtml(item.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.label)}</a>`,
+    )
+    .join(" · ");
   return `<figure class="portrait">
 <img src="${file}" alt="${escapeHtml(person.altZh)}" data-alt-zh="${escapeHtml(person.altZh)}" data-alt-en="${escapeHtml(person.altEn)}" width="${person.portraitWidth}" height="${person.portraitHeight}">
 <figcaption>
 <p class="caption">${bi(person.captionZh, person.captionEn)}</p>
-${credit}
-<p class="file-links"><a href="${blob(`${person.id}/assets/portraits/ATTRIBUTION.md`)}">ATTRIBUTION.md</a></p>
+${credits ? `<p class="caption">${credits}</p>` : ""}
 </figcaption>
 </figure>`;
 }
@@ -519,16 +523,16 @@ function buildPerson(person, counts) {
   });
   const stats = [
     stat(counts.timeline, "条", "entries", "人生履历", "Life timeline"),
-    stat(counts.investments, "份", "files", "逐笔投资", "Investment files"),
+    stat(counts.investments, "笔", "", "逐笔投资", "Investments"),
     person.id === "charles-munger"
-      ? stat(counts.letters, "篇", "pieces", `文稿 · Wesco ${counts.wesco}，文章 ${counts.essays}`, `Writings · Wesco ${counts.wesco}, essays ${counts.essays}`)
-      : stat(counts.letters, "封", "letters", "已整理股东信", "Letter notes"),
+      ? stat(counts.letters, "篇", "", `文稿 · Wesco ${counts.wesco}，文章 ${counts.essays}`, `Writings · Wesco ${counts.wesco}, essays ${counts.essays}`)
+      : stat(counts.letters, "封", "", "已整理股东信", "Letters"),
     stat(counts.people, "位", "people", "人物档案", "People profiles"),
     stat(counts.nodes, "个", "nodes", `节点 · ${counts.edges} 条关系`, `Nodes · ${counts.edges} ties`),
     stat(counts.talks, "场", "talks", "访谈与大会", "Talks and meetings"),
   ];
   if (person.id === "warren-buffett") {
-    stats.push(stat(counts.lunches, "份", "files", "慈善午餐档案", "Charity-lunch files"));
+    stats.push(stat(counts.lunches, "场", "", "慈善午餐", "Charity lunches"));
   }
   const main = `<article class="hero">
 ${portraitFigure(person, "../")}
@@ -570,44 +574,47 @@ function countFiles(person) {
   return counts;
 }
 
+function countChip(n, zh, en) {
+  return `<li><strong>${n}</strong> ${bi(zh, en)}</li>`;
+}
+
 function buildHome(summaries) {
   const cards = PEOPLE.map((person) => {
     const summary = summaries[person.id];
-    const bits = [
-      `${bi("履历", "Timeline")} ${summary.timeline}`,
-      `${bi("投资", "Investments")} ${summary.investments}`,
+    const chips = [
+      countChip(summary.timeline, "条履历", "timeline"),
+      countChip(summary.investments, "笔投资", "investments"),
       person.id === "charles-munger"
-        ? `${bi("文稿", "Writings")} ${summary.wesco}+${summary.essays}`
-        : `${bi("股东信", "Letters")} ${summary.letters}`,
-      `${bi("人物", "People")} ${summary.people}`,
-      `${bi("关系", "Network")} ${summary.nodes}/${summary.edges}`,
-      `${bi("讲话", "Talks")} ${summary.talks}`,
+        ? `${countChip(summary.wesco, "封 Wesco 信", "Wesco letters")}${countChip(summary.essays, "篇文章", "essays")}`
+        : countChip(summary.letters, "封股东信", "letters"),
+      countChip(summary.people, "位人物", "people"),
+      countChip(summary.talks, "场讲话", "talks"),
     ];
-    if (person.id === "warren-buffett") bits.push(`${bi("午餐", "Lunches")} ${summary.lunches}`);
+    if (person.id === "warren-buffett") chips.push(countChip(summary.lunches, "场午餐", "lunches"));
+    chips.push(countChip(`${summary.nodes}/${summary.edges}`, "关系", "network"));
     return `<a class="card" href="${person.id}/" style="--accent:${person.accent}">
 <img src="assets/portraits/${path.posix.basename(person.portrait)}" alt="${escapeHtml(person.altZh)}" data-alt-zh="${escapeHtml(person.altZh)}" data-alt-en="${escapeHtml(person.altEn)}">
 <div>
 <p class="kicker">${bi(person.kickerZh, person.kickerEn)}</p>
 <h2>${bi(person.nameZh, person.nameEn)}</h2>
-<p>${bits.join(" · ")}</p>
-<p class="go">${bi("进入图集", "Open the atlas")}</p>
+<p class="card-blurb">${bi(person.blurbZh, person.blurbEn)}</p>
+<ul class="counts">${chips.join("")}</ul>
+<p class="go">${bi("阅读", "Read")}</p>
 </div>
 </a>`;
   }).join("");
-  const main = `<p class="kicker">People Atlas</p>
-<h1>${bi("人物图集", "People Atlas")}</h1>
+  const main = `<div class="home">
+<p class="kicker">People Atlas</p>
+<h1>${bi("人物目录", "People")}</h1>
 <p class="home-lead">${bi(
-    "一个仓库同时保存和发布这些人的档案。条目以各人目录里的 Markdown 为准。下面两位现在在库里。",
-    "One repository stores and publishes these archives. The markdown in each person’s directory is the record. Two people are in the library now.",
+    "沃伦·巴菲特与查理·芒格的公开履历、投资和文字，逐条注明出处。",
+    "Public timelines, investments, and writings of Warren Buffett and Charles Munger, each note tied to a source.",
   )}</p>
 <div class="cards">${cards}</div>
-<p class="note">${bi(
-    "改名并打开 GitHub Pages 之后，公开地址是 https://yangwenmai.github.io/people-atlas/ 。每位人物的路径是 /warren-buffett 与 /charles-munger。",
-    "After the rename and after GitHub Pages is enabled, the public site is https://yangwenmai.github.io/people-atlas/ . Each person lives at /warren-buffett and /charles-munger.",
-  )}</p>`;
+</div>`;
   return shell({
     depth: 0,
-    title: "人物图集 · People Atlas",
+    title: "人物目录 · People Atlas",
     canonical: canonical("/"),
     crumb: bi("人物目录", "People"),
     main,
@@ -685,7 +692,16 @@ function main() {
   assert(attribution.includes("2010-05-05"), "Munger attribution lost 2010-05-05");
   assert(attribution.includes("CC BY 2.0"), "Munger attribution lost CC BY 2.0");
   assert(attribution.includes("Charlie Munger 2.jpg"), "Munger attribution lost the Wikimedia file name");
-  assert(mungerHtml.includes("Nick Webb, 2010-05-05, CC BY 2.0, Wikimedia Commons File:Charlie Munger 2.jpg"), "rendered Munger credit drifted");
+  assert(mungerHtml.includes("Nick Webb"), "rendered Munger credit lost the photographer");
+  assert(mungerHtml.includes("2010-05-05"), "rendered Munger credit lost the date");
+  assert(mungerHtml.includes("CC BY 2.0"), "rendered Munger credit lost the license name");
+  assert(mungerHtml.includes("https://creativecommons.org/licenses/by/2.0/"), "rendered Munger credit lost the license link");
+  assert(mungerHtml.includes("File:Charlie_Munger_2.jpg"), "rendered Munger credit lost the Wikimedia file");
+  assert(homeHtml.includes("yangwenmai/people-atlas"), "footer still names the old repository");
+  assert(!homeHtml.includes("buffett-atlas"), "public home still names buffett-atlas");
+  assert(!homeHtml.includes("CONTRIBUTING.md"), "home still dumps CONTRIBUTING");
+  assert(!mungerHtml.includes("生产环境基路径") && !homeHtml.includes("生产环境基路径"), "production-base note still public");
+  assert(!mungerHtml.includes("Repository files") && !homeHtml.includes("Repository files"), "repository-file chrome still public");
   assert(!mungerHtml.includes('id="lunches"'), "Munger page must not invent a lunches section");
   assert(buffett.timeline === 53, `Buffett timeline ${buffett.timeline}, expected 53`);
   assert(buffett.investments === 30, `Buffett investments ${buffett.investments}`);
