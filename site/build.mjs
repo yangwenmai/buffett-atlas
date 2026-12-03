@@ -1,0 +1,706 @@
+/**
+ * Build the People Atlas static site from the markdown in this repository.
+ *
+ * Production canonical base is /people-atlas/ (the path after the GitHub
+ * repository is renamed). Override with ATLAS_PRODUCTION_BASE only for a
+ * local experiment. In-page navigation is relative, so the same files also
+ * open at / and at /buffett-atlas/ .
+ *
+ *   node site/build.mjs
+ *   node site/preview.mjs
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { anchorFor, escapeHtml, parseFrontMatter, parseTimeline, renderInline, renderMarkdown } from "./markdown.mjs";
+
+const siteDir = path.dirname(fileURLToPath(import.meta.url));
+const repoRoot = path.resolve(siteDir, "..");
+const dist = path.join(siteDir, "dist");
+const REPO = "yangwenmai/buffett-atlas";
+const BRANCH = "main";
+const ORIGIN = "https://yangwenmai.github.io";
+
+function normalizeBase(value) {
+  let base = String(value || "/people-atlas/").trim();
+  if (!base.startsWith("/")) base = `/${base}`;
+  if (!base.endsWith("/")) base = `${base}/`;
+  return base;
+}
+
+const PRODUCTION_BASE = normalizeBase(process.env.ATLAS_PRODUCTION_BASE || "/people-atlas/");
+
+const STATUS_LABELS = [
+  ["持有中", "Held"],
+  ["已退出", "Exited"],
+  ["情况不明", "Unclear"],
+];
+
+const PEOPLE = [
+  {
+    id: "warren-buffett",
+    nameZh: "沃伦·巴菲特",
+    nameEn: "Warren Buffett",
+    kickerZh: "沃伦·巴菲特与伯克希尔",
+    kickerEn: "Warren Buffett and Berkshire Hathaway",
+    accent: "#b8431f",
+    portrait: "warren-buffett/assets/portraits/warren-buffett-2015-selectusa-cropped.jpg",
+    portraitWidth: 818,
+    portraitHeight: 1090,
+    altZh: "沃伦·巴菲特在 2015 年 SelectUSA Investment Summit 上的头肩像",
+    altEn: "Warren Buffett at the 2015 SelectUSA Investment Summit, head and shoulders",
+    captionZh:
+      "沃伦·巴菲特在 2015 年 SelectUSA Investment Summit。美国国际贸易局，2015-04-17。公有领域（美国联邦政府作品，17 U.S.C. § 105）。经 Wikimedia Commons。",
+    captionEn:
+      "Warren Buffett at the 2015 SelectUSA Investment Summit. U.S. International Trade Administration, 17 April 2015. Public domain (U.S. government work, 17 U.S.C. § 105). Via Wikimedia Commons.",
+    sections: [
+      { id: "timeline", zh: "人生履历", en: "Timeline", kind: "timeline", dir: "parts/timeline" },
+      { id: "investments", zh: "逐笔投资", en: "Investments", kind: "entries", dir: "parts/investments", folders: ["companies"] },
+      { id: "letters", zh: "股东信", en: "Letters", kind: "entries", dir: "parts/letters", folders: ["years"] },
+      { id: "people", zh: "人物", en: "People", kind: "entries", dir: "parts/people", folders: ["profiles"] },
+      { id: "network", zh: "关系网", en: "Network", kind: "network", dir: "parts/network" },
+      { id: "talks", zh: "访谈与大会", en: "Talks", kind: "entries", dir: "parts/talks", folders: ["events"] },
+      { id: "lunches", zh: "慈善午餐", en: "Lunches", kind: "entries", dir: "parts/lunches", folders: ["auctions"] },
+    ],
+  },
+  {
+    id: "charles-munger",
+    nameZh: "查理·芒格",
+    nameEn: "Charles T. Munger",
+    kickerZh: "查理·芒格与日报",
+    kickerEn: "Charles Munger and the Daily Journal",
+    accent: "#6e4426",
+    portrait: "charles-munger/assets/portraits/charlie-munger-2010.jpg",
+    portraitWidth: 1931,
+    portraitHeight: 1856,
+    altZh: "查理·芒格，2010 年",
+    altEn: "Charlie Munger in 2010",
+    captionZh: "查理·芒格，2010 年。Nick Webb 拍摄。CC BY 2.0。来自 Wikimedia Commons，原始发布于 Flickr。",
+    captionEn:
+      "Charlie Munger in 2010. Photograph by Nick Webb. Licensed under CC BY 2.0. Via Wikimedia Commons; originally posted on Flickr.",
+    creditLine: "Nick Webb, 2010-05-05, CC BY 2.0, Wikimedia Commons File:Charlie Munger 2.jpg",
+    sections: [
+      { id: "timeline", zh: "人生履历", en: "Timeline", kind: "timeline", dir: "parts/timeline" },
+      { id: "investments", zh: "逐笔投资", en: "Investments", kind: "entries", dir: "parts/investments", folders: ["companies"] },
+      { id: "letters", zh: "本人文稿", en: "Writings", kind: "entries", dir: "parts/letters", folders: ["wesco", "essays"] },
+      { id: "people", zh: "人物", en: "People", kind: "entries", dir: "parts/people", folders: ["profiles"] },
+      { id: "network", zh: "关系网", en: "Network", kind: "network", dir: "parts/network" },
+      { id: "talks", zh: "访谈与大会", en: "Talks", kind: "entries", dir: "parts/talks", folders: ["events"] },
+    ],
+  },
+];
+
+function assert(condition, message) {
+  if (!condition) throw new Error(message);
+}
+
+function read(rel) {
+  return fs.readFileSync(path.join(repoRoot, rel), "utf8");
+}
+
+function exists(rel) {
+  return fs.existsSync(path.join(repoRoot, rel));
+}
+
+function blob(rel) {
+  return `https://github.com/${REPO}/blob/${BRANCH}/${rel}`;
+}
+
+function bi(zh, en) {
+  return `<span class="zh">${escapeHtml(zh)}</span><span class="en">${escapeHtml(en)}</span>`;
+}
+
+function listMd(relDir) {
+  const abs = path.join(repoRoot, relDir);
+  if (!fs.existsSync(abs)) return [];
+  return fs
+    .readdirSync(abs)
+    .filter((name) => name.endsWith(".md") && !name.startsWith("_"))
+    .sort()
+    .map((name) => path.posix.join(relDir, name));
+}
+
+function canonical(pathname) {
+  const base = PRODUCTION_BASE.replace(/\/$/, "");
+  if (pathname === "/") return `${ORIGIN}${base}/`;
+  return `${ORIGIN}${base}${pathname.endsWith("/") ? pathname : `${pathname}/`}`;
+}
+
+function shell(opts) {
+  const depth = opts.depth;
+  const prefix = depth === 0 ? "" : "../".repeat(depth);
+  const personAttr = opts.personId ? ` data-person="${opts.personId}"` : "";
+  const style = opts.accent ? ` style="--accent:${opts.accent}"` : "";
+  return `<!DOCTYPE html>
+<html lang="zh-Hans" data-lang="zh"${personAttr}${style}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="atlas-production-base" content="${escapeHtml(PRODUCTION_BASE)}">
+${opts.fixAssets ? `<script>
+(function () {
+  var path = location.pathname;
+  var base = "/";
+  if (path === "/people-atlas" || path.indexOf("/people-atlas/") === 0) base = "/people-atlas/";
+  else if (path === "/buffett-atlas" || path.indexOf("/buffett-atlas/") === 0) base = "/buffett-atlas/";
+  else if (location.hostname.endsWith(".github.io")) base = "/people-atlas/";
+  document.write('<base href="' + location.origin + base + '">');
+})();
+</script>` : ""}
+<title>${escapeHtml(opts.title)}</title>
+<link rel="canonical" href="${escapeHtml(opts.canonical)}">
+<link rel="icon" href="${prefix}assets/favicon.svg">
+<script>
+try {
+  var stored = localStorage.getItem("atlas-lang");
+  if (stored === "en" || stored === "zh") {
+    document.documentElement.dataset.lang = stored;
+    document.documentElement.lang = stored === "en" ? "en" : "zh-Hans";
+  }
+} catch (err) {}
+</script>
+<link rel="stylesheet" href="${prefix}assets/site.css">
+</head>
+<body>
+<a class="skip" href="#content">${bi("跳到正文", "Skip to content")}</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="${depth === 0 ? "./" : "../"}">People Atlas</a>
+    <p class="crumb">${opts.crumb}</p>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-set-lang="zh" aria-pressed="true">中文</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="github" href="https://github.com/${REPO}">GitHub</a>
+    </div>
+  </div>
+  ${opts.nav || ""}
+</header>
+<main id="content" class="wrap">
+${opts.main}
+</main>
+<footer class="wrap foot">
+  <p>${bi("生产环境基路径", "Production base path")} <code>${escapeHtml(PRODUCTION_BASE)}</code>. ${bi("页内链接是相对路径，因此本地预览和改名之前的仓库地址也能打开同一批文件。", "Links inside the pages are relative, so the same files also open in a local preview and on the pre-rename repository URL.")}</p>
+  <p>${bi("数据在仓库的 Markdown 里。这个站点只渲染那些文件，不另建一份档案。", "The markdown in the repository is the archive. This site renders those files and is not a second archive.")} <a href="${blob("CONTRIBUTING.md")}">CONTRIBUTING.md</a></p>
+  <p><a href="${blob("LICENSE")}">CC BY 4.0</a> · <a href="https://github.com/${REPO}">${REPO}</a></p>
+</footer>
+<script src="${prefix}assets/site.js"></script>
+</body>
+</html>
+`;
+}
+
+function sectionNav(person) {
+  const links = person.sections
+    .map((section) => `<a href="#${section.id}">${bi(section.zh, section.en)}</a>`)
+    .join("");
+  return `<div class="wrap section-nav">${links}</div>`;
+}
+
+function fileLinks(rels) {
+  const links = rels
+    .filter((rel) => exists(rel))
+    .map((rel) => `<a href="${blob(rel)}">${escapeHtml(path.posix.basename(rel))}</a>`)
+    .join("");
+  if (!links) return "";
+  return `<p class="file-links">${bi("仓库文件", "Repository files")} ${links}</p>`;
+}
+
+const rendered = new Set();
+
+function linker(fromRel) {
+  return (href) => {
+    if (!href || href.startsWith("#") || /^(https?:)?\/\//.test(href) || href.startsWith("mailto:")) return href;
+    const pathPart = href.split("#")[0];
+    if (!pathPart.endsWith(".md")) return href;
+    const abs = path.posix.normalize(path.posix.join(path.posix.dirname(fromRel), pathPart));
+    if (rendered.has(abs)) return `#${anchorFor(abs)}`;
+    return blob(abs);
+  };
+}
+
+function stripTitle(body) {
+  return body.replace(/^#[ \t]+[^\n]*\n+/, "");
+}
+
+function orderFromIndex(indexBody) {
+  if (!indexBody) return [];
+  const order = [];
+  for (const match of indexBody.matchAll(/\(((?:\.\/)?[^)\s]+\.md)\)/gi)) {
+    order.push(match[1].replace(/^\.\//, ""));
+  }
+  return order;
+}
+
+function entryFiles(person, section) {
+  const sectionDir = `${person.id}/${section.dir}`;
+  const files = [];
+  for (const folder of section.folders || []) {
+    files.push(...listMd(`${sectionDir}/${folder}`));
+  }
+  const indexRel = `${sectionDir}/INDEX.md`;
+  const order = exists(indexRel) ? orderFromIndex(read(indexRel)) : [];
+  return files.sort((a, b) => {
+    const ra = order.indexOf(path.posix.relative(sectionDir, a));
+    const rb = order.indexOf(path.posix.relative(sectionDir, b));
+    const ia = ra === -1 ? order.length : ra;
+    const ib = rb === -1 ? order.length : rb;
+    return ia - ib || a.localeCompare(b);
+  });
+}
+
+function register(person) {
+  for (const section of person.sections) {
+    const sectionDir = `${person.id}/${section.dir}`;
+    for (const name of ["INDEX.md", "SOURCES.md"]) {
+      const rel = `${sectionDir}/${name}`;
+      if (exists(rel)) rendered.add(rel);
+    }
+    if (section.kind === "entries") {
+      for (const file of entryFiles(person, section)) rendered.add(file);
+    }
+  }
+}
+
+function otherAtlas(personId, slug) {
+  if ((slug === "charles-munger" || slug === "charlie-munger") && personId !== "charles-munger") {
+    return { href: "../charles-munger/", zh: "本库中的查理·芒格图集", en: "Charles Munger atlas in this library" };
+  }
+  if (slug === "warren-buffett" && personId !== "warren-buffett") {
+    return { href: "../warren-buffett/", zh: "本库中的沃伦·巴菲特图集", en: "Warren Buffett atlas in this library" };
+  }
+  return null;
+}
+
+function renderEntry(person, file) {
+  const raw = read(file);
+  const parsed = parseFrontMatter(raw);
+  const slug = path.posix.basename(file, ".md");
+  const h1 = (parsed.body.match(/^#\s+(.+)$/m) || [])[1] || slug;
+  const nameZh = parsed.data.name_zh || h1;
+  const nameEn = parsed.data.name_en || h1;
+  const status = parsed.data.status || "";
+  const statusLabel = STATUS_LABELS.find((pair) => pair[0] === status);
+  const badge = statusLabel ? bi(statusLabel[0], statusLabel[1]) : status ? escapeHtml(status) : "";
+  const jump = otherAtlas(person.id, slug);
+  const body = renderMarkdown(stripTitle(parsed.body), { link: linker(file) });
+  return `<details class="entry" id="${anchorFor(file)}" data-status="${escapeHtml(status)}">
+<summary><span class="who">${bi(nameZh, nameEn)}</span>${badge ? `<span class="badge">${badge}</span>` : ""}</summary>
+<div class="entry-body">
+${jump ? `<p class="atlas-jump"><a href="${jump.href}">${bi(jump.zh, jump.en)}</a></p>` : ""}
+${body}
+<p class="file-links"><a href="${blob(file)}">${bi("仓库中的原文", "Source file in the repository")}</a></p>
+</div>
+</details>`;
+}
+
+function renderTimeline(person, section) {
+  const rel = `${person.id}/${section.dir}/timeline.md`;
+  const parsed = parseTimeline(stripTitle(parseFrontMatter(read(rel)).body));
+  const decades = [];
+  for (const event of parsed.events) {
+    if (!event.year) continue;
+    const decade = Math.floor(event.year / 10) * 10;
+    if (!decades.includes(decade)) decades.push(decade);
+  }
+  decades.sort((a, b) => a - b);
+  const buttons = [
+    `<button type="button" data-decade="all" aria-pressed="true">${bi("全部", "All")} ${parsed.events.length}</button>`,
+    ...decades.map(
+      (decade) =>
+        `<button type="button" data-decade="${decade}" aria-pressed="false">${decade}${bi(" 年代", "s")}</button>`,
+    ),
+  ].join("");
+  const events = parsed.events
+    .map((event, index) => {
+      const fields = event.fields;
+      const titleZh = fields.zhTitle || event.date;
+      const titleEn = fields.enTitle || fields.zhTitle || event.date;
+      const noteZh = fields.zhNote ? `<div class="zh">${renderInline(fields.zhNote, linker(rel))}</div>` : "";
+      const noteEn = fields.enNote
+        ? `<div class="en">${renderInline(fields.enNote, linker(rel))}</div>`
+        : `<div class="en"><p class="fallback">${bi("", "This entry’s prose is written in Chinese in the archive. English quotations inside it are unchanged.")}</p>${fields.zhNote ? renderInline(fields.zhNote, linker(rel)) : ""}</div>`;
+      const extra = fields.extra.map((item) => `<p>${renderInline(item, linker(rel))}</p>`).join("");
+      const source = fields.source ? `<p class="file-links">${bi("来源", "Source")} ${renderInline(fields.source, linker(rel))}</p>` : "";
+      const decade = event.year ? Math.floor(event.year / 10) * 10 : "unknown";
+      return `<article class="event" id="event-${person.id}-${index + 1}" data-decade="${decade}">
+<div class="event-date">${escapeHtml(event.date)}</div>
+<div>
+<h3>${bi(titleZh, titleEn)}</h3>
+${noteZh}
+${noteEn}
+${extra}
+${source}
+</div>
+</article>`;
+    })
+    .join("\n");
+  return {
+    count: parsed.events.length,
+    intro: renderMarkdown(parsed.intro, { link: linker(rel) }),
+    html: `<section class="page-section" id="timeline" data-decade="all">
+<h2>${bi(section.zh, section.en)}</h2>
+<p class="note">${bi(`共 ${parsed.events.length} 条，来自 timeline.md。日期沿用档案里的写法。有英文 Event / Note 的条目会随语言切换；没有的，英文界面仍显示中文正文。`, `${parsed.events.length} entries from timeline.md. Dates stay as written in the archive. Entries with an English Event / Note follow the language switch; the others keep their Chinese prose in English mode.`)}</p>
+${fileLinks([rel, `${person.id}/${section.dir}/README.md`, `${person.id}/${section.dir}/SOURCES.md`])}
+<div class="toolbar"><div class="filters">${buttons}</div></div>
+${events}
+${sourcesBlock(person, section)}
+</section>`,
+  };
+}
+
+function sourcesBlock(person, section) {
+  const rel = `${person.id}/${section.dir}/SOURCES.md`;
+  if (!exists(rel)) return "";
+  const body = renderMarkdown(stripTitle(parseFrontMatter(read(rel)).body), { link: linker(rel) });
+  return `<details class="sources" id="${anchorFor(rel)}">
+<summary><span class="who">${bi("来源与口径", "Sources and how the figures are counted")}</span></summary>
+<div class="entry-body">${body}<p class="file-links"><a href="${blob(rel)}">SOURCES.md</a></p></div>
+</details>`;
+}
+
+function renderEntries(person, section) {
+  const sectionDir = `${person.id}/${section.dir}`;
+  const indexRel = `${sectionDir}/INDEX.md`;
+  const files = entryFiles(person, section);
+  const catalog = exists(indexRel)
+    ? `<div class="catalog" id="${anchorFor(indexRel)}">${renderMarkdown(read(indexRel), { link: linker(indexRel) })}</div>`
+    : "";
+  const statusButtons =
+    section.id === "investments"
+      ? `<div class="filters">${[
+          `<button type="button" data-status="all" aria-pressed="true">${bi("全部状态", "All statuses")}</button>`,
+          ...STATUS_LABELS.map(([zh, en]) => {
+            const count = files.filter((file) => parseFrontMatter(read(file)).data.status === zh).length;
+            if (!count) return "";
+            return `<button type="button" data-status="${escapeHtml(zh)}" aria-pressed="false">${bi(zh, en)} ${count}</button>`;
+          }),
+        ].join("")}</div>`
+      : "";
+  const cards = files.map((file) => renderEntry(person, file)).join("\n");
+  return `<section class="page-section" id="${section.id}">
+<h2>${bi(section.zh, section.en)}</h2>
+${fileLinks([`${sectionDir}/README.md`, indexRel, `${sectionDir}/SOURCES.md`])}
+<div class="toolbar">
+<label class="search">${bi("筛选正文", "Filter text")}<input type="search" data-filter-input="${section.id}"></label>
+${statusButtons}
+</div>
+${catalog}
+${cards}
+${sourcesBlock(person, section)}
+</section>`;
+}
+
+function renderNetwork(person, section) {
+  const rel = `${person.id}/${section.dir}/network.json`;
+  const data = JSON.parse(read(rel));
+  const nodes = data.nodes || [];
+  const edges = data.edges || [];
+  const names = new Map(nodes.map((node) => [node.id, node.name || node.id]));
+  const types = [];
+  for (const node of nodes) {
+    if (node.type && !types.includes(node.type)) types.push(node.type);
+  }
+  const relations = [];
+  for (const edge of edges) {
+    if (edge.relation && !relations.includes(edge.relation)) relations.push(edge.relation);
+  }
+  const max = Math.max(...types.map((type) => nodes.filter((node) => node.type === type).length), 1);
+  const bars = types
+    .map((type) => {
+      const count = nodes.filter((node) => node.type === type).length;
+      const width = Math.max(4, Math.round((count / max) * 100));
+      return `<div class="bar"><span>${escapeHtml(type)}</span><span class="bar-track"><span style="width:${width}%"></span></span><span>${count}</span></div>`;
+    })
+    .join("");
+  const typeButtons = [
+    `<button type="button" data-node-type-btn="all" aria-pressed="true">${bi("全部类型", "All types")} ${nodes.length}</button>`,
+    ...types.map(
+      (type) =>
+        `<button type="button" data-node-type-btn="${escapeHtml(type)}" aria-pressed="false">${escapeHtml(type)} ${nodes.filter((node) => node.type === type).length}</button>`,
+    ),
+  ].join("");
+  const relationOptions = [
+    `<option value="all">All / 全部</option>`,
+    ...relations.map((relation) => `<option value="${escapeHtml(relation)}">${escapeHtml(relation)}</option>`),
+  ].join("");
+  const nodeRows = nodes
+    .map((node) => {
+      const label = escapeHtml(node.name || node.id);
+      return `<tr data-node-id="${escapeHtml(node.id)}" data-node-type="${escapeHtml(node.type || "")}">
+<th scope="row"><button type="button" class="linkish" data-pick-node="${escapeHtml(node.id)}">${label}</button><div class="file-links"><code>${escapeHtml(node.id)}</code></div></th>
+<td class="fit">${escapeHtml(node.type || "")}</td>
+<td>${escapeHtml(node.description || "")}</td>
+<td>${escapeHtml(node.sources || "")}</td>
+</tr>`;
+    })
+    .join("");
+  const edgeRows = edges
+    .map((edge) => {
+      const from = names.get(edge.from) || edge.from;
+      const to = names.get(edge.to) || edge.to;
+      return `<tr data-from="${escapeHtml(edge.from || "")}" data-to="${escapeHtml(edge.to || "")}" data-relation="${escapeHtml(edge.relation || "")}">
+<td>${escapeHtml(from)}<div class="file-links"><code>${escapeHtml(edge.from || "")}</code></div></td>
+<td>${escapeHtml(to)}<div class="file-links"><code>${escapeHtml(edge.to || "")}</code></div></td>
+<td class="fit">${escapeHtml(edge.relation || "")}</td>
+<td>${escapeHtml(edge.description || "")}</td>
+<td>${escapeHtml(edge.sources || "")}</td>
+</tr>`;
+    })
+    .join("");
+  const notes = data.meta && data.meta.notes ? `<p>${escapeHtml(data.meta.notes)}</p>` : "";
+  const asOf = data.meta
+    ? `<p class="note">${escapeHtml(
+        [data.meta.as_of_primary && `as of ${data.meta.as_of_primary}`, data.meta.as_of_subsequent_events && `later events ${data.meta.as_of_subsequent_events}`]
+          .filter(Boolean)
+          .join(" · "),
+      )}</p>`
+    : "";
+  return {
+    nodes: nodes.length,
+    edges: edges.length,
+    meta: data.meta || {},
+    html: `<section class="page-section" id="network">
+<h2>${bi(section.zh, section.en)}</h2>
+<p class="note">${bi(
+      `节点 ${nodes.length}，关系 ${edges.length}。下表来自 network.json。点一个人名或公司名，只留下与它相连的边。`,
+      `${nodes.length} nodes, ${edges.length} ties. The tables are network.json. Choose a name to keep only the ties that touch it.`,
+    )}</p>
+${notes}
+${asOf}
+${fileLinks([rel, `${person.id}/${section.dir}/network.md`, `${person.id}/${section.dir}/README.md`, `${person.id}/${section.dir}/SOURCES.md`])}
+<div class="bars" role="img" aria-label="${person.id} nodes by type">${bars}</div>
+<div class="toolbar">
+<div class="filters">${typeButtons}</div>
+<label class="search">${bi("关系类型", "Relation")}<select data-relation-filter>${relationOptions}</select></label>
+<button type="button" class="ghost" data-pick-node="">${bi("清除选择", "Clear selection")}</button>
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th>${bi("节点", "Node")}</th><th class="fit">${bi("类型", "Type")}</th><th>${bi("说明", "Note")}</th><th>${bi("来源", "Source")}</th></tr></thead>
+<tbody>${nodeRows}</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead><tr><th>${bi("从", "From")}</th><th>${bi("到", "To")}</th><th class="fit">${bi("关系", "Relation")}</th><th>${bi("说明", "Note")}</th><th>${bi("来源", "Source")}</th></tr></thead>
+<tbody>${edgeRows}</tbody>
+</table></div>
+</section>`,
+  };
+}
+
+function stat(n, zhUnit, enUnit, zhLabel, enLabel) {
+  return `<div class="stat"><div class="stat-n">${n}<span class="zh">${escapeHtml(zhUnit)}</span><span class="en">${escapeHtml(enUnit)}</span></div><div class="stat-l">${bi(zhLabel, enLabel)}</div></div>`;
+}
+
+function portraitFigure(person, prefix) {
+  const file = `${prefix}assets/portraits/${path.posix.basename(person.portrait)}`;
+  const credit = person.creditLine ? `<p class="credit-line">${escapeHtml(person.creditLine)}</p>` : "";
+  return `<figure class="portrait">
+<img src="${file}" alt="${escapeHtml(person.altZh)}" data-alt-zh="${escapeHtml(person.altZh)}" data-alt-en="${escapeHtml(person.altEn)}" width="${person.portraitWidth}" height="${person.portraitHeight}">
+<figcaption>
+<p class="caption">${bi(person.captionZh, person.captionEn)}</p>
+${credit}
+<p class="file-links"><a href="${blob(`${person.id}/assets/portraits/ATTRIBUTION.md`)}">ATTRIBUTION.md</a></p>
+</figcaption>
+</figure>`;
+}
+
+function buildPerson(person, counts) {
+  const timeline = renderTimeline(person, person.sections.find((section) => section.kind === "timeline"));
+  const network = renderNetwork(person, person.sections.find((section) => section.kind === "network"));
+  counts.timeline = timeline.count;
+  counts.nodes = network.nodes;
+  counts.edges = network.edges;
+  counts.meta = network.meta;
+  const parts = person.sections.map((section) => {
+    if (section.kind === "timeline") return timeline.html;
+    if (section.kind === "network") return network.html;
+    return renderEntries(person, section);
+  });
+  const stats = [
+    stat(counts.timeline, "条", "entries", "人生履历", "Life timeline"),
+    stat(counts.investments, "份", "files", "逐笔投资", "Investment files"),
+    person.id === "charles-munger"
+      ? stat(counts.letters, "篇", "pieces", `文稿 · Wesco ${counts.wesco}，文章 ${counts.essays}`, `Writings · Wesco ${counts.wesco}, essays ${counts.essays}`)
+      : stat(counts.letters, "封", "letters", "已整理股东信", "Letter notes"),
+    stat(counts.people, "位", "people", "人物档案", "People profiles"),
+    stat(counts.nodes, "个", "nodes", `节点 · ${counts.edges} 条关系`, `Nodes · ${counts.edges} ties`),
+    stat(counts.talks, "场", "talks", "访谈与大会", "Talks and meetings"),
+  ];
+  if (person.id === "warren-buffett") {
+    stats.push(stat(counts.lunches, "份", "files", "慈善午餐档案", "Charity-lunch files"));
+  }
+  const main = `<article class="hero">
+${portraitFigure(person, "../")}
+<div>
+<p class="kicker">${bi(person.kickerZh, person.kickerEn)}</p>
+<h1>${bi(person.nameZh, person.nameEn)}</h1>
+<div class="stats">${stats.join("")}</div>
+<div class="lede">${timeline.intro}</div>
+</div>
+</article>
+${parts.join("\n")}`;
+  return shell({
+    depth: 1,
+    personId: person.id,
+    accent: person.accent,
+    title: `${person.nameZh} · ${person.nameEn} · People Atlas`,
+    canonical: canonical(`/${person.id}/`),
+    crumb: `${bi(person.nameZh, person.nameEn)}`,
+    nav: sectionNav(person),
+    main,
+  });
+}
+
+function countFiles(person) {
+  const counts = { investments: 0, letters: 0, people: 0, talks: 0, lunches: 0, wesco: 0, essays: 0 };
+  for (const section of person.sections) {
+    if (section.kind !== "entries") continue;
+    const files = entryFiles(person, section);
+    if (section.id === "letters" && person.id === "charles-munger") {
+      counts.wesco = files.filter((file) => file.includes("/wesco/")).length;
+      counts.essays = files.filter((file) => file.includes("/essays/")).length;
+      counts.letters = files.length;
+    } else if (section.id === "letters") counts.letters = files.length;
+    else if (section.id === "investments") counts.investments = files.length;
+    else if (section.id === "people") counts.people = files.length;
+    else if (section.id === "talks") counts.talks = files.length;
+    else if (section.id === "lunches") counts.lunches = files.length;
+  }
+  return counts;
+}
+
+function buildHome(summaries) {
+  const cards = PEOPLE.map((person) => {
+    const summary = summaries[person.id];
+    const bits = [
+      `${bi("履历", "Timeline")} ${summary.timeline}`,
+      `${bi("投资", "Investments")} ${summary.investments}`,
+      person.id === "charles-munger"
+        ? `${bi("文稿", "Writings")} ${summary.wesco}+${summary.essays}`
+        : `${bi("股东信", "Letters")} ${summary.letters}`,
+      `${bi("人物", "People")} ${summary.people}`,
+      `${bi("关系", "Network")} ${summary.nodes}/${summary.edges}`,
+      `${bi("讲话", "Talks")} ${summary.talks}`,
+    ];
+    if (person.id === "warren-buffett") bits.push(`${bi("午餐", "Lunches")} ${summary.lunches}`);
+    return `<a class="card" href="${person.id}/" style="--accent:${person.accent}">
+<img src="assets/portraits/${path.posix.basename(person.portrait)}" alt="${escapeHtml(person.altZh)}" data-alt-zh="${escapeHtml(person.altZh)}" data-alt-en="${escapeHtml(person.altEn)}">
+<div>
+<p class="kicker">${bi(person.kickerZh, person.kickerEn)}</p>
+<h2>${bi(person.nameZh, person.nameEn)}</h2>
+<p>${bits.join(" · ")}</p>
+<p class="go">${bi("进入图集", "Open the atlas")}</p>
+</div>
+</a>`;
+  }).join("");
+  const main = `<p class="kicker">People Atlas</p>
+<h1>${bi("人物图集", "People Atlas")}</h1>
+<p class="home-lead">${bi(
+    "一个仓库同时保存和发布这些人的档案。条目以各人目录里的 Markdown 为准。下面两位现在在库里。",
+    "One repository stores and publishes these archives. The markdown in each person’s directory is the record. Two people are in the library now.",
+  )}</p>
+<div class="cards">${cards}</div>
+<p class="note">${bi(
+    "改名并打开 GitHub Pages 之后，公开地址是 https://yangwenmai.github.io/people-atlas/ 。每位人物的路径是 /warren-buffett 与 /charles-munger。",
+    "After the rename and after GitHub Pages is enabled, the public site is https://yangwenmai.github.io/people-atlas/ . Each person lives at /warren-buffett and /charles-munger.",
+  )}</p>`;
+  return shell({
+    depth: 0,
+    title: "人物图集 · People Atlas",
+    canonical: canonical("/"),
+    crumb: bi("人物目录", "People"),
+    main,
+  });
+}
+
+function buildMissing() {
+  return shell({
+    depth: 0,
+    fixAssets: true,
+    title: "未找到 · People Atlas",
+    canonical: canonical("/"),
+    crumb: bi("未找到", "Not found"),
+    main: `<h1>${bi("这个地址没有页面", "Nothing at this address")}</h1>
+<p><a id="home-404" href="/people-atlas/">${bi("回到人物目录", "Back to the people index")}</a></p>`,
+  });
+}
+
+function copyAssets() {
+  fs.cpSync(path.join(siteDir, "static"), path.join(dist, "assets"), { recursive: true });
+  const portraitDir = path.join(dist, "assets", "portraits");
+  fs.mkdirSync(portraitDir, { recursive: true });
+  for (const person of PEOPLE) {
+    fs.copyFileSync(path.join(repoRoot, person.portrait), path.join(portraitDir, path.posix.basename(person.portrait)));
+  }
+  const wide = "warren-buffett/assets/portraits/warren-buffett-2015-selectusa.jpg";
+  if (exists(wide)) fs.copyFileSync(path.join(repoRoot, wide), path.join(portraitDir, path.posix.basename(wide)));
+}
+
+function main() {
+  for (const person of PEOPLE) register(person);
+  fs.rmSync(dist, { recursive: true, force: true });
+  fs.mkdirSync(dist, { recursive: true });
+  copyAssets();
+  const summaries = {};
+  for (const person of PEOPLE) {
+    const counts = countFiles(person);
+    const html = buildPerson(person, counts);
+    summaries[person.id] = counts;
+    const outDir = path.join(dist, person.id);
+    fs.mkdirSync(outDir, { recursive: true });
+    fs.writeFileSync(path.join(outDir, "index.html"), html);
+  }
+  fs.writeFileSync(path.join(dist, "index.html"), buildHome(summaries));
+  fs.writeFileSync(path.join(dist, "404.html"), buildMissing());
+  fs.writeFileSync(path.join(dist, ".nojekyll"), "");
+  fs.writeFileSync(
+    path.join(dist, "atlas.json"),
+    `${JSON.stringify(
+      {
+        productionBase: PRODUCTION_BASE,
+        productionOrigin: ORIGIN,
+        repository: REPO,
+        people: PEOPLE.map((person) => person.id),
+      },
+      null,
+      2,
+    )}\n`,
+  );
+
+  const munger = summaries["charles-munger"];
+  const buffett = summaries["warren-buffett"];
+  const mungerHtml = fs.readFileSync(path.join(dist, "charles-munger", "index.html"), "utf8");
+  const homeHtml = fs.readFileSync(path.join(dist, "index.html"), "utf8");
+  const attribution = read("charles-munger/assets/portraits/ATTRIBUTION.md");
+  assert(munger.timeline === 27, `Munger timeline ${munger.timeline}, expected 27`);
+  assert(munger.investments === 8, `Munger investments ${munger.investments}, expected 8`);
+  assert(munger.wesco === 13, `Munger Wesco letters ${munger.wesco}, expected 13`);
+  assert(munger.essays === 3, `Munger essays ${munger.essays}, expected 3`);
+  assert(munger.people === 7, `Munger people ${munger.people}, expected 7`);
+  assert(munger.nodes === 27 && munger.edges === 35, `Munger network ${munger.nodes}/${munger.edges}, expected 27/35`);
+  assert(munger.meta.node_count === 27 && munger.meta.edge_count === 35, "Munger network.json meta counts drifted");
+  assert(munger.talks === 3, `Munger talks ${munger.talks}, expected 3`);
+  assert(attribution.includes("Nick Webb"), "Munger attribution lost Nick Webb");
+  assert(attribution.includes("2010-05-05"), "Munger attribution lost 2010-05-05");
+  assert(attribution.includes("CC BY 2.0"), "Munger attribution lost CC BY 2.0");
+  assert(attribution.includes("Charlie Munger 2.jpg"), "Munger attribution lost the Wikimedia file name");
+  assert(mungerHtml.includes("Nick Webb, 2010-05-05, CC BY 2.0, Wikimedia Commons File:Charlie Munger 2.jpg"), "rendered Munger credit drifted");
+  assert(!mungerHtml.includes('id="lunches"'), "Munger page must not invent a lunches section");
+  assert(buffett.timeline === 53, `Buffett timeline ${buffett.timeline}, expected 53`);
+  assert(buffett.investments === 30, `Buffett investments ${buffett.investments}`);
+  assert(buffett.letters === 29, `Buffett letters ${buffett.letters}`);
+  assert(buffett.people === 20, `Buffett people ${buffett.people}`);
+  assert(buffett.nodes === 151 && buffett.edges === 203, `Buffett network ${buffett.nodes}/${buffett.edges}`);
+  assert(buffett.talks === 19, `Buffett talks ${buffett.talks}`);
+  assert(buffett.lunches === 22, `Buffett lunches ${buffett.lunches}`);
+  assert(homeHtml.includes('content="/people-atlas/"') || PRODUCTION_BASE !== "/people-atlas/", "production base missing");
+  assert(homeHtml.includes("warren-buffett/") && homeHtml.includes("charles-munger/"), "home is missing a person");
+  assert(fs.existsSync(path.join(dist, "assets", "portraits", "charlie-munger-2010.jpg")), "Munger portrait was not copied");
+  console.log(`Built ${dist}`);
+  console.log(`production base ${PRODUCTION_BASE}`);
+  console.log(`warren-buffett timeline ${buffett.timeline}, investments ${buffett.investments}, letters ${buffett.letters}, people ${buffett.people}, network ${buffett.nodes}/${buffett.edges}, talks ${buffett.talks}, lunches ${buffett.lunches}`);
+  console.log(`charles-munger timeline ${munger.timeline}, investments ${munger.investments}, wesco ${munger.wesco}, essays ${munger.essays}, people ${munger.people}, network ${munger.nodes}/${munger.edges}, talks ${munger.talks}`);
+}
+
+main();

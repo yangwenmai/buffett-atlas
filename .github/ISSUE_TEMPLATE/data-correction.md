@@ -5,9 +5,14 @@ title: "[勘误] "
 labels: []
 ---
 
+## 人物
+
+- [ ] 沃伦·巴菲特（`warren-buffett/`）
+- [ ] 查理·芒格（`charles-munger/`）
+
 ## 文件路径
 
-（例如 `parts/timeline/timeline.md` 中的哪一条）
+（例如 `warren-buffett/parts/timeline/timeline.md` 中的哪一条，或 `charles-munger/parts/letters/wesco/YYYY.md`）
 
 ## 现有写法的问题
 

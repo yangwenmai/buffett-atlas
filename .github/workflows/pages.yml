@@ -1,0 +1,58 @@
+# Publish the in-repo site to GitHub Pages.
+#
+# Production base path is /people-atlas/, the project URL after this repository
+# is renamed from buffett-atlas to people-atlas. The HTML uses relative links,
+# so the same build also opens locally and, before the rename, at /buffett-atlas/.
+#
+# This workflow does not enable Pages by itself. After merge, the owner sets
+# Settings → Pages → Build and deployment → Source to "GitHub Actions".
+
+name: GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  ATLAS_PRODUCTION_BASE: /people-atlas/
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build site
+        run: node site/build.mjs
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

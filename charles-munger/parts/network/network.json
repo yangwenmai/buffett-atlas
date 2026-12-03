@@ -1,0 +1,451 @@
+{
+  "meta": {
+    "title": "Charlie Munger institutional network (first pass)",
+    "title_zh": "芒格相关机构关系网（初稿）",
+    "as_of_primary": "mixed; each edge carries its own source date",
+    "as_of_subsequent_events": "Munger died 2023-11-28; DJCO chair relinquished 2022-03-22; Wesco merger closed 2011-06-24",
+    "currency": "USD when amounts appear in sources",
+    "node_count": 27,
+    "edge_count": 35,
+    "notes": "Not a complete legal org chart. Centered on Munger's roles and vehicles, not the full Berkshire subsidiary list.",
+    "source_labels": "See SOURCES.md and the source field on each node and edge."
+  },
+  "nodes": [
+    {
+      "id": "charlie-munger",
+      "name": "查理·芒格（Charles T. Munger）",
+      "type": "人物",
+      "description": "1924-01-01 生于奥马哈（律师事务所纪念文）；1978 年起任伯克希尔董事兼副主席；2023-11-28 在加州一家医院去世（官方新闻稿）。",
+      "sources": "MTO 纪念文；2021 年委托书；nov2823.pdf"
+    },
+    {
+      "id": "warren-buffett",
+      "name": "沃伦·巴菲特（Warren E. Buffett）",
+      "type": "人物",
+      "description": "伯克希尔董事长；与芒格 1959 年首次见面；2023 年信称芒格为建筑师。",
+      "sources": "2023 年股东信"
+    },
+    {
+      "id": "ronald-l-olson",
+      "name": "罗纳德·奥尔森（Ronald L. Olson）",
+      "type": "人物",
+      "description": "Munger, Tolles & Olson 冠名合伙人；1997 年起任伯克希尔董事。",
+      "sources": "MTO 纪念文；2021 年委托书"
+    },
+    {
+      "id": "ajit-jain",
+      "name": "阿吉特·贾殷（Ajit Jain）",
+      "type": "人物",
+      "description": "2014 年芒格专信中被点名的再保险业务担当者。",
+      "sources": "2014 年专信"
+    },
+    {
+      "id": "greg-abel",
+      "name": "格雷格·阿贝尔（Gregory E. Abel）",
+      "type": "人物",
+      "description": "2014 年芒格专信中被点名的经营担当者。",
+      "sources": "2014 年专信"
+    },
+    {
+      "id": "gerald-l-salzman",
+      "name": "杰拉尔德·萨尔兹曼（Gerald L. Salzman）",
+      "type": "人物",
+      "description": "日报 CEO、总裁、CFO 兼司库，2022-03-22 在服务 44 年以上后退休。",
+      "sources": "DJCO 8-K"
+    },
+    {
+      "id": "steven-myhill-jones",
+      "name": "史蒂文·迈希尔-琼斯（Steven Myhill-Jones）",
+      "type": "人物",
+      "description": "2022-03-22 起任日报董事长兼临时首席执行官。",
+      "sources": "DJCO 8-K"
+    },
+    {
+      "id": "louis-r-vincenti",
+      "name": "路易·文森蒂（Louie Vincenti）",
+      "type": "人物",
+      "description": "1978 年信中，73 岁，在 Wesco 任职。",
+      "sources": "1978 年股东信"
+    },
+    {
+      "id": "berkshire-hathaway",
+      "name": "Berkshire Hathaway Inc.（伯克希尔·哈撒韦）",
+      "type": "公司",
+      "description": "芒格自 1978 年起任董事兼副主席的控股公司。",
+      "sources": "2021 年委托书"
+    },
+    {
+      "id": "daily-journal",
+      "name": "Daily Journal Corporation（日报公司）",
+      "type": "公司",
+      "description": "芒格长期担任董事长，2022-03-22 辞去该职并计划留任董事。",
+      "sources": "DJCO 8-K；Caltech 2020 公告"
+    },
+    {
+      "id": "costco-wholesale",
+      "name": "Costco Wholesale Corporation",
+      "type": "公司",
+      "description": "2020–2021 年官方履历中，芒格为董事。任职起点本轮未核到已取回的 Costco 文件。",
+      "sources": "Caltech 2020 公告；2021 年委托书"
+    },
+    {
+      "id": "wesco-financial",
+      "name": "Wesco Financial Corporation",
+      "type": "公司",
+      "description": "1984–2011 年芒格任董事长兼 CEO；约 80% 由伯克希尔持有；2011-06-24 被合并。",
+      "sources": "2021 年委托书；jun2411.pdf"
+    },
+    {
+      "id": "blue-chip-stamps",
+      "name": "Blue Chip Stamps（蓝筹邮票）",
+      "type": "公司",
+      "description": "1972 年喜诗的买方；1978-12-30 后伯克希尔持股约 58%；1983 年并入伯克希尔。",
+      "sources": "1991、1978、2020 年股东信"
+    },
+    {
+      "id": "sees-candies",
+      "name": "See's Candies（喜诗糖果）",
+      "type": "公司",
+      "description": "1972-01-03 由蓝筹买入控制权，1983 年随蓝筹进入伯克希尔。",
+      "sources": "1991、1983、2020 年股东信"
+    },
+    {
+      "id": "byd-company",
+      "name": "BYD Company Limited（比亚迪）",
+      "type": "公司",
+      "description": "2008 年股东信称伯克希尔体系当时持有 10% 权益。",
+      "sources": "2008 年股东信"
+    },
+    {
+      "id": "wheeler-munger",
+      "name": "1962 年投资合伙（常称 Wheeler, Munger）",
+      "type": "公司",
+      "description": "巴菲特 2020、2023 年信：芒格于 1962 年成立合伙并开始管钱。正式登记名称尚未由一手来源核实。",
+      "sources": "2020、2023 年股东信"
+    },
+    {
+      "id": "munger-tolles-olson",
+      "name": "Munger, Tolles & Olson LLP",
+      "type": "公司",
+      "description": "1962 年芒格与另外六名律师奠定基础的律师事务所。",
+      "sources": "MTO 纪念文"
+    },
+    {
+      "id": "diversified-retailing",
+      "name": "Diversified Retailing Company, Inc.",
+      "type": "公司",
+      "description": "1978-12-30 与伯克希尔合并，合并后伯克希尔对蓝筹持股约 58%。",
+      "sources": "1978 年股东信"
+    },
+    {
+      "id": "wes-fic",
+      "name": "Wesco-Financial Insurance Company（Wes-FIC）",
+      "type": "子公司",
+      "description": "Wesco 主要子公司，总部奥马哈，主要从事再保险。",
+      "sources": "Wesco 诸年致股东信"
+    },
+    {
+      "id": "kansas-bankers-surety",
+      "name": "The Kansas Bankers Surety Company",
+      "type": "子公司",
+      "description": "Wes-FIC 持有，为中西部银行提供保险；1997 年信写于 1996 年 7 月买入。",
+      "sources": "1997 年 Wesco 信"
+    },
+    {
+      "id": "precision-steel",
+      "name": "Precision Steel Warehouse, Inc.",
+      "type": "子公司",
+      "description": "Wesco 主要子公司，总部芝加哥，钢材仓储与特种金属。",
+      "sources": "Wesco 诸年致股东信"
+    },
+    {
+      "id": "cort-business-services",
+      "name": "CORT Business Services Corporation",
+      "type": "子公司",
+      "description": "家具租赁，总部 Fairfax, Virginia；2000 年信写于 2000 年 2 月买入。",
+      "sources": "2000 年 Wesco 信"
+    },
+    {
+      "id": "caltech",
+      "name": "California Institute of Technology（加州理工学院）",
+      "type": "其他机构",
+      "description": "芒格为 CERT '44（CAVU）；2020 年杰出校友奖。",
+      "sources": "Caltech 2020-03-03 公告"
+    },
+    {
+      "id": "harvard-law",
+      "name": "Harvard Law School（哈佛法学院）",
+      "type": "其他机构",
+      "description": "芒格为 1948 届毕业生（'48）。",
+      "sources": "HLS In Memoriam, Spring 2024"
+    },
+    {
+      "id": "university-of-michigan",
+      "name": "University of Michigan（密歇根大学）",
+      "type": "其他机构",
+      "description": "1940 年代本科数学学生；2013 年捐赠建设 Munger Graduate Residences。",
+      "sources": "校长 2023-11-28 声明"
+    },
+    {
+      "id": "michigan-law",
+      "name": "University of Michigan Law School（密歇根大学法学院）",
+      "type": "其他机构",
+      "description": "2010 年授予 HLLD；2007、2011 年接受其捐赠。",
+      "sources": "Law Quadrangle 纪念文"
+    },
+    {
+      "id": "usc",
+      "name": "University of Southern California（南加州大学）",
+      "type": "其他机构",
+      "description": "1994 年芒格在此发表后来被广泛引用的 worldly wisdom 讲话。",
+      "sources": "讲话传统出处，见 letters/essays"
+    }
+  ],
+  "edges": [
+    {
+      "from": "charlie-munger",
+      "to": "warren-buffett",
+      "relation": "合伙人",
+      "description": "1959 年首次见面，此后数十年共同经营伯克希尔。",
+      "sources": "2023 年股东信"
+    },
+    {
+      "from": "charlie-munger",
+      "to": "berkshire-hathaway",
+      "relation": "任职",
+      "description": "1978 年起任董事兼董事会副主席。",
+      "sources": "2021 年委托书"
+    },
+    {
+      "from": "warren-buffett",
+      "to": "berkshire-hathaway",
+      "relation": "任职",
+      "description": "董事长；2023 年信的作者。",
+      "sources": "2023 年股东信"
+    },
+    {
+      "from": "charlie-munger",
+      "to": "wesco-financial",
+      "relation": "任职",
+      "description": "1984–2011 年任董事长兼 CEO；2005–2011 年兼任总裁。",
+      "sources": "2021 年委托书"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "wesco-financial",
+      "relation": "控股",
+      "description": "1984–2011 年期间约持有 80%；2011-06-24 完成合并。",
+      "sources": "2021 年委托书；jun2411.pdf"
+    },
+    {
+      "from": "charlie-munger",
+      "to": "daily-journal",
+      "relation": "任职",
+      "description": "董事长，直至 2022-03-22 决定辞去该职，并计划留任董事、继续关注证券投资组合。",
+      "sources": "DJCO 8-K"
+    },
+    {
+      "from": "steven-myhill-jones",
+      "to": "daily-journal",
+      "relation": "任职",
+      "description": "2022-03-22 起任董事长兼临时首席执行官。",
+      "sources": "DJCO 8-K"
+    },
+    {
+      "from": "gerald-l-salzman",
+      "to": "daily-journal",
+      "relation": "任职",
+      "description": "CEO、总裁、CFO 兼司库，2022-03-22 在服务 44 年以上后退休。",
+      "sources": "DJCO 8-K"
+    },
+    {
+      "from": "charlie-munger",
+      "to": "costco-wholesale",
+      "relation": "任职",
+      "description": "2020–2021 年官方履历中的董事。",
+      "sources": "Caltech 2020 公告；2021 年委托书"
+    },
+    {
+      "from": "charlie-munger",
+      "to": "munger-tolles-olson",
+      "relation": "任职",
+      "description": "1962 年参与奠定事务所基础，被事务所称为创始人之一。",
+      "sources": "MTO 纪念文"
+    },
+    {
+      "from": "ronald-l-olson",
+      "to": "munger-tolles-olson",
+      "relation": "任职",
+      "description": "冠名合伙人。",
+      "sources": "MTO 纪念文；2021 年委托书"
+    },
+    {
+      "from": "ronald-l-olson",
+      "to": "berkshire-hathaway",
+      "relation": "任职",
+      "description": "1997 年起任董事。",
+      "sources": "2021 年委托书"
+    },
+    {
+      "from": "munger-tolles-olson",
+      "to": "berkshire-hathaway",
+      "relation": "法律服务",
+      "description": "2020 年向伯克希尔及其子公司提供法律服务，收费 840 万美元。",
+      "sources": "2021 年委托书"
+    },
+    {
+      "from": "blue-chip-stamps",
+      "to": "sees-candies",
+      "relation": "控股",
+      "description": "1972-01-03 买入控制权。",
+      "sources": "1991 年股东信"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "blue-chip-stamps",
+      "relation": "控股",
+      "description": "1978-12-30 与 Diversified 合并后持股约 58%；1983 年两家公司合并。",
+      "sources": "1978、2020 年股东信"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "diversified-retailing",
+      "relation": "合并",
+      "description": "1978-12-30 合并。",
+      "sources": "1978 年股东信"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "sees-candies",
+      "relation": "控股",
+      "description": "1983 年随蓝筹进入伯克希尔。",
+      "sources": "2020 年股东信"
+    },
+    {
+      "from": "berkshire-hathaway",
+      "to": "byd-company",
+      "relation": "持仓",
+      "description": "2008 年信：当时持有 10% 权益。",
+      "sources": "2008 年股东信"
+    },
+    {
+      "from": "charlie-munger",
+      "to": "wheeler-munger",
+      "relation": "任职",
+      "description": "1962 年成立合伙并开始管钱。",
+      "sources": "2020、2023 年股东信"
+    },
+    {
+      "from": "wesco-financial",
+      "to": "wes-fic",
+      "relation": "控股",
+      "description": "信中列为主要子公司。",
+      "sources": "Wesco 诸年信"
+    },
+    {
+      "from": "wesco-financial",
+      "to": "precision-steel",
+      "relation": "控股",
+      "description": "信中列为主要子公司。",
+      "sources": "Wesco 诸年信"
+    },
+    {
+      "from": "wes-fic",
+      "to": "kansas-bankers-surety",
+      "relation": "控股",
+      "description": "1997 年信：由 Wes-FIC 持有，1996 年 7 月买入。",
+      "sources": "1997 年 Wesco 信"
+    },
+    {
+      "from": "wesco-financial",
+      "to": "cort-business-services",
+      "relation": "控股",
+      "description": "2000 年 2 月买入。",
+      "sources": "2000 年 Wesco 信"
+    },
+    {
+      "from": "louis-r-vincenti",
+      "to": "wesco-financial",
+      "relation": "任职",
+      "description": "1978 年信所覆盖的时点。",
+      "sources": "1978 年股东信"
+    },
+    {
+      "from": "ajit-jain",
+      "to": "berkshire-hathaway",
+      "relation": "任职",
+      "description": "2014 年专信讨论其再保险业务与去留。",
+      "sources": "2014 年专信"
+    },
+    {
+      "from": "greg-abel",
+      "to": "berkshire-hathaway",
+      "relation": "任职",
+      "description": "2014 年专信讨论其经营能力与去留。",
+      "sources": "2014 年专信"
+    },
+    {
+      "from": "charlie-munger",
+      "to": "caltech",
+      "relation": "求学",
+      "description": "CERT '44，CAVU。",
+      "sources": "Caltech 2020 公告"
+    },
+    {
+      "from": "charlie-munger",
+      "to": "harvard-law",
+      "relation": "求学",
+      "description": "1948 届。",
+      "sources": "HLS In Memoriam"
+    },
+    {
+      "from": "charlie-munger",
+      "to": "university-of-michigan",
+      "relation": "求学",
+      "description": "1940 年代本科数学。",
+      "sources": "校长声明"
+    },
+    {
+      "from": "university-of-michigan",
+      "to": "michigan-law",
+      "relation": "隶属",
+      "description": "密歇根大学法学院。",
+      "sources": "Law Quadrangle 纪念文"
+    },
+    {
+      "from": "charlie-munger",
+      "to": "michigan-law",
+      "relation": "捐赠",
+      "description": "2007、2011 年捐赠；2010 年获 HLLD。",
+      "sources": "Law Quadrangle 纪念文"
+    },
+    {
+      "from": "charlie-munger",
+      "to": "university-of-michigan",
+      "relation": "捐赠",
+      "description": "2013 年承诺 1.10 亿美元建设研究生宿舍。",
+      "sources": "校长声明；Law Quadrangle 纪念文"
+    },
+    {
+      "from": "charlie-munger",
+      "to": "usc",
+      "relation": "讲话",
+      "description": "1994 年 worldly wisdom 讲话。",
+      "sources": "letters/essays/1994-worldly-wisdom.md"
+    },
+    {
+      "from": "warren-buffett",
+      "to": "sees-candies",
+      "relation": "决策",
+      "description": "1991 年信：Charlie and I 共同买入喜诗。",
+      "sources": "1991 年股东信"
+    },
+    {
+      "from": "charlie-munger",
+      "to": "sees-candies",
+      "relation": "决策",
+      "description": "同上。",
+      "sources": "1991 年股东信"
+    }
+  ]
+}

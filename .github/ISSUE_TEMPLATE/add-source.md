@@ -5,7 +5,14 @@ title: "[来源] "
 labels: []
 ---
 
+## 人物
+
+- [ ] 沃伦·巴菲特（`warren-buffett/`）
+- [ ] 查理·芒格（`charles-munger/`）
+
 ## 文件路径
+
+（例如 `warren-buffett/parts/timeline/timeline.md`，或 `charles-munger/parts/investments/companies/<slug>.md`）
 
 ## 要补充来源的原句或字段
 
