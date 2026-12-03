@@ -405,7 +405,10 @@ body {
   top: 0;
   transform: translateX(-50%);
   color: #111;
+  white-space: nowrap;
 }
+.gantt-tick-start { transform: translateX(0); }
+.gantt-tick-end { transform: translateX(-100%); }
 .gantt-bar-container {
   position: relative;
   height: 28px;
@@ -413,7 +416,7 @@ body {
     repeating-linear-gradient(90deg, transparent, transparent calc(10% - 1px), rgba(255,45,120,0.18) calc(10% - 1px), rgba(255,45,120,0.18) 10%),
     #fff7f2;
   border-radius: 8px;
-  overflow: hidden;
+  overflow: visible;
 }
 .gantt-bar {
   position: absolute;
@@ -440,11 +443,13 @@ body {
   position: absolute;
   top: 4px;
   bottom: 4px;
+  min-width: 8px;
   background: var(--bar-color, #FF6A13);
   border-radius: 999px;
   box-shadow: 0 2px 0 rgba(0,0,0,0.12);
   cursor: pointer;
 }
+.gantt-tip div + div { margin-top: 2px; }
 .gantt-tip {
   position: fixed;
   z-index: 40;
@@ -465,13 +470,16 @@ body {
 .person-card { display: grid; grid-template-columns: 72px 1fr; gap: 12px; align-items: center; }
 .avatar, .avatar-fallback { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; }
 .avatar-fallback { display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 26px; }
-.avatar-credit { grid-column: 1 / -1; font-size: 11px; color: #333; }
+.avatar-source { display: inline-block; margin-top: 4px; font-size: 12px; font-weight: 700; color: #1E7BFF; }
 .lunch-list { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
 .lunch-card { border: 2px solid #FF6A13; border-radius: 12px; background: #fff; overflow: hidden; }
 .lunch-card summary { cursor: pointer; padding: 10px 14px; font-weight: 700; display: flex; justify-content: space-between; gap: 12px; }
 .lunch-body { padding: 0 14px 12px; font-size: 14px; }
 .lunch-photo { max-width: 220px; border-radius: 10px; display: block; }
-.talk-play { margin-left: 8px; border: 0; background: #1E7BFF; color: #fff; border-radius: 999px; padding: 2px 8px; cursor: pointer; font-weight: 700; }
+.talk-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.talk-play, .talk-open { border: 0; background: #1E7BFF; color: #fff; border-radius: 999px; padding: 4px 10px; cursor: pointer; font-weight: 700; text-decoration: none; }
+.talk-open { background: #FF6A13; }
+.cell-k { display: none; }
 .talk-player td { background: #fff5fb; }
 .talk-frame { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 12px; background: #111; }
 .gantt-segment-partial {
@@ -653,6 +661,7 @@ body {
   gap: 16px;
   align-items: center;
   padding: 10px 0;
+  cursor: pointer;
 }
 .bar-label {
   font-size: 13px;
@@ -774,10 +783,29 @@ html[data-lang="en"] .en { display: inline; }
     font-size: 12px;
     padding: 6px 12px;
   }
-  .gantt-row {
+  .gantt-row, .gantt-axis {
     grid-template-columns: 1fr;
     gap: 10px;
   }
+  .gantt-axis-spacer { display: none; }
+  .gantt-tick-minor { display: none; }
+  .talks-table { overflow: visible; padding: 12px; }
+  .talks-table table,
+  .talks-table tbody,
+  .talks-table tr,
+  .talks-table td {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    white-space: normal;
+  }
+  .talks-table thead { display: none; }
+  .talks-table tr { padding: 10px 0; border-bottom: 2px solid #FF6A13; }
+  .talks-table td { border: 0; padding: 4px 0; }
+  .cell-k.zh { display: block; font-size: 11px; font-weight: 700; color: #6D28D9; }
+  html[data-lang="en"] .cell-k.zh { display: none; }
+  html[data-lang="en"] .cell-k.en { display: block; font-size: 11px; font-weight: 700; color: #6D28D9; }
+  .talk-frame { min-height: 180px; }
   .people-grid {
     grid-template-columns: 1fr;
   }
@@ -1085,7 +1113,7 @@ function renderTimeline() {
     <button data-era="all" aria-pressed="true"><span class="zh">全部</span><span class="en">All</span> ${DATA.timeline.count}</button>
     ${ERAS.map((e, i) => {
       const count = DATA.timeline.events.filter(ev => getEra(ev.year) === i).length;
-      return `<button data-era="${i}" aria-pressed="false">${e.span.split('–')[0]}<span class="zh">年代</span><span class="en">s</span> ${count}</button>`;
+      return `<button data-era="${i}" aria-pressed="false"><span class="zh">${e.span}</span><span class="en">${e.span}</span> ${count}</button>`;
     }).join('')}
   `;
   
@@ -1180,8 +1208,8 @@ function renderInvestments() {
       if (flag === 2) segClass += ' gantt-segment-dashed';
       
       const flagText = flag === 2 ? '尚未核实' : flag === 1 ? '部分持股' : '已核实';
-      const tip = `${inv.name}｜${inv.status}｜${start}–${end}｜${flagText}`;
-      return `<div class="${segClass}" data-tip="${tip.replace(/"/g, '&quot;')}" style="left: ${left.toFixed(2)}%; width: ${width.toFixed(2)}%; --bar-color: ${COLORS[i % COLORS.length]}"></div>`;
+      const attr = (value) => String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+      return `<div class="${segClass}" data-name="${attr(inv.name)}" data-status="${attr(inv.status)}" data-range="${attr(start + '–' + end)}" data-flag="${attr(flagText)}" style="left: ${left.toFixed(2)}%; width: ${width.toFixed(2)}%; --bar-color: ${COLORS[i % COLORS.length]}"></div>`;
     }).join('');
     
     return `
@@ -1197,11 +1225,14 @@ function renderInvestments() {
   const ticks = [];
   for (let year = 1950; year <= 2020; year += 10) ticks.push(year);
   ticks.push(2027);
+  const major = new Set([1950, 1970, 1990, 2010, 2027]);
   const axis = document.createElement('div');
   axis.className = 'gantt-axis';
-  axis.innerHTML = `<div></div><div class="gantt-axis-track">${ticks.map(year => {
+  axis.innerHTML = `<div class="gantt-axis-spacer"></div><div class="gantt-axis-track">${ticks.map((year, index) => {
     const left = ((year - axisStart) / axisSpan) * 100;
-    return `<span class="gantt-tick" style="left:${left}%">${year}</span>`;
+    const edge = index === 0 ? ' gantt-tick-start' : index === ticks.length - 1 ? ' gantt-tick-end' : '';
+    const weight = major.has(year) ? ' gantt-tick-major' : ' gantt-tick-minor';
+    return `<span class="gantt-tick${weight}${edge}" style="left:${left}%">${year}</span>`;
   }).join('')}</div>`;
   container.prepend(axis);
 
@@ -1212,16 +1243,27 @@ function renderInvestments() {
     tip.className = 'gantt-tip';
     document.body.appendChild(tip);
   }
+  function placeTip(e) {
+    const pad = 8;
+    const rect = tip.getBoundingClientRect();
+    let x = e.clientX + 12;
+    let y = e.clientY + 12;
+    if (x + rect.width > window.innerWidth - pad) x = e.clientX - rect.width - 12;
+    if (y + rect.height > window.innerHeight - pad) y = e.clientY - rect.height - 12;
+    tip.style.left = `${Math.max(pad, x)}px`;
+    tip.style.top = `${Math.max(pad, y)}px`;
+  }
   container.onmouseover = (e) => {
     const seg = e.target.closest('.gantt-segment');
     if (!seg) return;
+    tip.innerHTML = [seg.dataset.name, seg.dataset.status, seg.dataset.range, seg.dataset.flag]
+      .map(line => `<div>${line}</div>`).join('');
     tip.style.display = 'block';
-    tip.textContent = seg.dataset.tip;
+    placeTip(e);
   };
   container.onmousemove = (e) => {
     if (tip.style.display !== 'block') return;
-    tip.style.left = `${e.clientX + 12}px`;
-    tip.style.top = `${e.clientY + 12}px`;
+    placeTip(e);
   };
   container.onmouseout = (e) => {
     if (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest('#investments-gantt')) tip.style.display = 'none';
@@ -1308,15 +1350,17 @@ function renderPeople() {
             const face = p.portrait
               ? `<img class="avatar" src="${p.portrait.src}" alt="${p.name}">`
               : `<div class="avatar-fallback" style="background:${COLORS[group.id % COLORS.length]}">${initial}</div>`;
-            const credit = p.portrait ? `<p class="avatar-credit">${p.portrait.credit} · <a href="${p.portrait.source}" target="_blank" rel="noopener">${p.portrait.license}</a></p>` : '';
+            const source = p.portrait
+              ? `<a class="avatar-source" href="${p.portrait.source}" target="_blank" rel="noopener" title="${String(p.portrait.credit).replace(/"/g, '&quot;')}">来源</a>`
+              : '';
             return `
             <div class="person-card" style="--card-color: ${COLORS[group.id % COLORS.length]}">
               ${face}
               <div>
                 <h4><span class="zh">${p.name}</span><span class="en">${p.nameEn}</span></h4>
                 <p class="relation"><span class="zh">${p.relation}</span><span class="en">${p.relationEn || p.relation}</span></p>
+                ${source}
               </div>
-              ${credit}
             </div>`;
           }).join('')}
         </div>
@@ -1325,7 +1369,7 @@ function renderPeople() {
   }).join('');
 }
 
-// Interactive institution graph
+// Interactive institution graph. Subsidiaries stay collapsed until asked.
 function renderNetwork() {
   const canvas = document.getElementById('network-canvas');
   const ctx = canvas.getContext('2d');
@@ -1334,125 +1378,270 @@ function renderNetwork() {
   const edges = DATA.network.edges;
   const byId = new Map(nodes.map(n => [n.id, n]));
   const TYPE_COLOR = { '人物': '#FF2D78', '公司': '#FF6A13', '其他机构': '#7B4DFF', '子公司': '#1E7BFF' };
-  const order = ['人物', '公司', '其他机构', '子公司'];
-  const degree = {};
-  edges.forEach(edge => {
-    degree[edge.from] = (degree[edge.from] || 0) + 1;
-    degree[edge.to] = (degree[edge.to] || 0) + 1;
+  const people = nodes.filter(n => n.type === '人物');
+  const companies = nodes.filter(n => n.type === '公司' && n.id !== 'berkshire-hathaway');
+  const orgs = nodes.filter(n => n.type === '其他机构');
+  const subs = nodes.filter(n => n.type === '子公司');
+  const hub = {
+    id: 'subs-hub',
+    name: `子公司 ${subs.length}`,
+    type: '子公司',
+    description: `这 ${subs.length} 家子公司收成一个节点。点这个圆，或筛选「子公司」，再看每一家。`,
+    sources: 'warren-buffett/parts/network/network.json'
+  };
+  const portraitById = new Map();
+  (DATA.people.people || []).forEach(person => {
+    if (!person.portrait) return;
+    const img = new Image();
+    img.onload = () => draw();
+    img.src = person.portrait.src;
+    portraitById.set(person.id, img);
   });
-  const positions = new Map();
-  const cx = 550, cy = 340;
-  positions.set('berkshire-hathaway', { x: cx, y: cy, r: 26 });
-  order.forEach((type, ring) => {
-    const group = nodes.filter(n => n.type === type && n.id !== 'berkshire-hathaway');
-    const radius = 100 + ring * 105;
-    group.forEach((node, i) => {
-      const angle = -Math.PI / 2 + (i / group.length) * Math.PI * 2;
-      positions.set(node.id, {
-        x: cx + Math.cos(angle) * radius,
-        y: cy + Math.sin(angle) * radius,
-        r: type === '子公司' ? 5 : 8
-      });
-    });
-  });
+
   let filter = 'all';
   let hover = 'berkshire-hathaway';
   const cam = { x: 0, y: 0, k: 1 };
+  let home = { x: 0, y: 0, k: 1 };
   let drag = null;
+  let placed = [];
+  let captions = [];
+  const cx = 0;
+  const cy = 0;
 
-  function visible(node) {
-    return filter === 'all' || node.type === filter || node.id === 'berkshire-hathaway';
-  }
   function shortName(node) {
+    if (!node) return '';
     if (node.id === 'berkshire-hathaway') return '伯克希尔';
+    if (node.id === 'subs-hub') return node.name;
     const aliases = [...node.name.matchAll(/（([^）]+)）/g)].map(m => m[1]);
     const head = node.name.split('（')[0].trim();
-    const alias = aliases.find(name => name.length <= 14);
-    if (alias && (head.length > 16 || /^Berkshire Hathaway/.test(head))) return alias;
-    return head.slice(0, 14);
+    const alias = aliases.find(name => name.length <= 12);
+    if (alias && (head.length > 14 || /^Berkshire Hathaway/.test(head))) return alias;
+    return (alias || head).slice(0, 12);
   }
-  function draw() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  function initial(node) {
+    const zh = node.name.match(/（([^）]+)/);
+    return ((zh ? zh[1] : node.name) || '?').trim().slice(0, 1);
+  }
+  function place(node, x, y, r) {
+    placed.push({ node, x, y, r });
+  }
+  function layout() {
+    placed = [];
+    captions = [];
+    place(byId.get('berkshire-hathaway'), 0, 0, 28);
+    if (filter === '子公司') {
+      subs.forEach((node, i) => {
+        const angle = -Math.PI / 2 + (i / subs.length) * Math.PI * 2;
+        place(node, Math.cos(angle) * 230, Math.sin(angle) * 230, 6);
+      });
+      return;
+    }
+    const showPeople = filter === 'all' || filter === '人物';
+    const showCompanies = filter === 'all' || filter === '公司';
+    const showOrgs = filter === 'all' || filter === '其他机构';
+    const showHub = filter === 'all';
+    if (showPeople) {
+      const cols = people.length > 12 ? 2 : 1;
+      people.forEach((node, i) => {
+        const col = i % cols;
+        const row = Math.floor(i / cols);
+        const rows = Math.ceil(people.length / cols);
+        place(node, -250 - col * 48, (row - (rows - 1) / 2) * 36, 15);
+      });
+      captions.push({ text: '人物', x: -300, y: -people.length * 10, color: TYPE_COLOR['人物'] });
+    }
+    if (showCompanies) {
+      const cols = 4;
+      companies.forEach((node, i) => {
+        const col = i % cols;
+        const row = Math.floor(i / cols);
+        const rows = Math.ceil(companies.length / cols);
+        place(node, 170 + col * 42, (row - (rows - 1) / 2) * 36, 8);
+      });
+      captions.push({ text: '公司', x: 250, y: -170, color: TYPE_COLOR['公司'] });
+    }
+    if (showOrgs) {
+      orgs.forEach((node, i) => {
+        place(node, -80 + (i - (orgs.length - 1) / 2) * 46, 210, 10);
+      });
+      captions.push({ text: '其他机构', x: 0, y: 176, color: TYPE_COLOR['其他机构'] });
+    }
+    if (showHub) place(hub, 0, 280, 24);
+  }
+  function fit() {
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    placed.forEach(p => {
+      minX = Math.min(minX, p.x - p.r);
+      maxX = Math.max(maxX, p.x + p.r);
+      minY = Math.min(minY, p.y - p.r);
+      maxY = Math.max(maxY, p.y + p.r);
+    });
     const w = canvas.clientWidth || 900;
-    const h = Math.max(460, Math.round(w * 0.62));
-    canvas.style.height = h + 'px';
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = '#fff';
-    ctx.fillRect(0, 0, w, h);
-    ctx.save();
-    ctx.translate(w / 2, h / 2);
-    ctx.scale(cam.k, cam.k);
-    ctx.translate(-cx + cam.x, -cy + cam.y);
-    order.forEach((type, ring) => {
-      ctx.fillStyle = TYPE_COLOR[type];
-      ctx.font = '700 13px sans-serif';
-      ctx.fillText(type, cx + 12, cy - (100 + ring * 105) + 16);
-    });
-    edges.forEach(edge => {
-      const a = byId.get(edge.from);
-      const b = byId.get(edge.to);
-      const pa = positions.get(edge.from);
-      const pb = positions.get(edge.to);
-      if (!a || !b || !pa || !pb || !visible(a) || !visible(b)) return;
-      const hot = hover && (edge.from === hover || edge.to === hover);
-      const other = a.id === 'berkshire-hathaway' ? b : a;
-      const tone = TYPE_COLOR[other.type] || '#1E7BFF';
-      ctx.globalAlpha = hot ? 0.95 : 0.22;
-      ctx.strokeStyle = hot ? '#FF2D78' : tone;
-      ctx.lineWidth = hot ? 2.6 : 1;
-      ctx.beginPath();
-      ctx.moveTo(pa.x, pa.y);
-      ctx.lineTo(pb.x, pb.y);
-      ctx.stroke();
-      ctx.globalAlpha = 1;
-    });
-    nodes.forEach(node => {
-      if (!visible(node)) return;
-      const p = positions.get(node.id);
-      if (!p) return;
-      const hot = hover === node.id;
-      ctx.beginPath();
-      ctx.fillStyle = node.id === 'berkshire-hathaway' ? '#FFB400' : (TYPE_COLOR[node.type] || '#FF6A13');
-      ctx.arc(p.x, p.y, hot ? p.r + 4 : p.r, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = '#fff';
-      ctx.stroke();
-      if (hot || node.id === 'berkshire-hathaway' || (node.type !== '子公司' && (degree[node.id] || 0) >= 4)) {
-        ctx.fillStyle = '#111';
-        ctx.font = '700 12px sans-serif';
-        ctx.fillText(shortName(node), p.x + p.r + 4, p.y + 4);
-      }
-    });
-    ctx.restore();
+    const h = Math.max(420, Math.round((canvas.clientWidth || 900) * (w < 520 ? 1.05 : 0.62)));
+    const k = Math.min((w - 36) / Math.max(40, maxX - minX), (h - 36) / Math.max(40, maxY - minY));
+    cam.k = Math.max(0.35, Math.min(k, 1.6));
+    cam.x = cx - (minX + maxX) / 2;
+    cam.y = cy - (minY + maxY) / 2;
+    home = { x: cam.x, y: cam.y, k: cam.k };
   }
   function worldFromEvent(ev) {
     const rect = canvas.getBoundingClientRect();
-    const sx = ev.clientX - rect.left;
-    const sy = ev.clientY - rect.top;
     return {
-      wx: (sx - rect.width / 2) / cam.k + cx - cam.x,
-      wy: (sy - rect.height / 2) / cam.k + cy - cam.y
+      wx: (ev.clientX - rect.left - rect.width / 2) / cam.k + cx - cam.x,
+      wy: (ev.clientY - rect.top - rect.height / 2) / cam.k + cy - cam.y
     };
   }
   function hit(ev) {
     const { wx, wy } = worldFromEvent(ev);
     let best = null;
-    let bestD = 16 / cam.k;
-    nodes.forEach(node => {
-      if (!visible(node)) return;
-      const p = positions.get(node.id);
+    let bestD = 18 / cam.k;
+    placed.forEach(p => {
       const d = Math.hypot(p.x - wx, p.y - wy);
-      if (d < Math.max(bestD, p.r + 4)) { best = node; bestD = d; }
+      if (d < Math.max(bestD, p.r + 3)) { best = p; bestD = d; }
     });
     return best;
+  }
+  function screenOf(x, y, w, h) {
+    return {
+      sx: (x - cx + cam.x) * cam.k + w / 2,
+      sy: (y - cy + cam.y) * cam.k + h / 2
+    };
+  }
+  function drawLabel(text, x, y, w, h) {
+    ctx.font = '700 12px sans-serif';
+    const tw = ctx.measureText(text).width;
+    let lx = x + 8;
+    let ly = y - 8;
+    if (lx + tw > w - 8) lx = x - tw - 8;
+    lx = Math.max(8, Math.min(lx, w - tw - 8));
+    ly = Math.max(14, Math.min(ly, h - 8));
+    ctx.fillStyle = '#111';
+    ctx.fillText(text, lx, ly);
+  }
+  function drawNode(item) {
+    const node = item.node;
+    const img = portraitById.get(node.id);
+    ctx.beginPath();
+    ctx.arc(item.x, item.y, item.r, 0, Math.PI * 2);
+    if (img && img.complete && img.naturalWidth) {
+      ctx.save();
+      ctx.clip();
+      ctx.drawImage(img, item.x - item.r, item.y - item.r, item.r * 2, item.r * 2);
+      ctx.restore();
+    } else if (node.type === '人物') {
+      ctx.fillStyle = TYPE_COLOR['人物'];
+      ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.font = '700 12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(initial(node), item.x, item.y + 1);
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'alphabetic';
+    } else {
+      ctx.fillStyle = node.id === 'berkshire-hathaway' ? '#FFB400' : (TYPE_COLOR[node.type] || '#FF6A13');
+      ctx.fill();
+    }
+    ctx.lineWidth = node.id === hover ? 3 : 2;
+    ctx.strokeStyle = '#fff';
+    ctx.stroke();
+  }
+  function neighborIds(id) {
+    const out = [];
+    edges.forEach(edge => {
+      if (edge.from === id) out.push(edge.to);
+      else if (edge.to === id) out.push(edge.from);
+    });
+    return out;
+  }
+  function draw() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = canvas.clientWidth || 900;
+    const h = Math.max(420, Math.round(w * (w < 520 ? 1.05 : 0.62)));
+    canvas.style.height = h + 'px';
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = '#fffdf8';
+    ctx.fillRect(0, 0, w, h);
+    ctx.save();
+    ctx.translate(w / 2, h / 2);
+    ctx.scale(cam.k, cam.k);
+    ctx.translate(-cx + cam.x, -cy + cam.y);
+    const at = new Map(placed.map(p => [p.node.id, p]));
+    const berk = at.get('berkshire-hathaway');
+    if (hover && hover !== 'berkshire-hathaway' && at.get(hover)) {
+      const from = at.get(hover);
+      neighborIds(hover).forEach(id => {
+        const to = at.get(id);
+        if (!to) return;
+        ctx.strokeStyle = '#FF2D78';
+        ctx.globalAlpha = 0.9;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(from.x, from.y);
+        ctx.lineTo(to.x, to.y);
+        ctx.stroke();
+      });
+      ctx.globalAlpha = 1;
+    } else if (berk) {
+      const groups = [
+        { type: '人物', color: TYPE_COLOR['人物'] },
+        { type: '公司', color: TYPE_COLOR['公司'] },
+        { type: '其他机构', color: TYPE_COLOR['其他机构'] }
+      ];
+      groups.forEach(group => {
+        const members = placed.filter(p => p.node.type === group.type && p.node.id !== 'berkshire-hathaway');
+        if (!members.length) return;
+        const mx = members.reduce((sum, p) => sum + p.x, 0) / members.length;
+        const my = members.reduce((sum, p) => sum + p.y, 0) / members.length;
+        ctx.strokeStyle = group.color;
+        ctx.globalAlpha = 0.85;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(berk.x, berk.y);
+        ctx.lineTo(mx, my);
+        ctx.stroke();
+      });
+      const hubPoint = at.get('subs-hub');
+      if (hubPoint) {
+        ctx.strokeStyle = TYPE_COLOR['子公司'];
+        ctx.globalAlpha = 0.9;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(berk.x, berk.y);
+        ctx.lineTo(hubPoint.x, hubPoint.y);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    }
+    placed.forEach(drawNode);
+    ctx.restore();
+    const narrow = w < 520;
+    if (!narrow) {
+      captions.forEach(cap => {
+        if (!placed.some(p => p.node.type === cap.text || (cap.text === '其他机构' && p.node.type === '其他机构'))) return;
+        const pos = screenOf(cap.x, cap.y, w, h);
+        ctx.fillStyle = cap.color;
+        ctx.font = '700 13px sans-serif';
+        drawLabel(cap.text, pos.sx, pos.sy, w, h);
+      });
+    }
+    placed.forEach(item => {
+      const named = item.node.id === 'berkshire-hathaway' || item.node.id === 'subs-hub' || item.node.id === hover;
+      if (!named) return;
+      const pos = screenOf(item.x, item.y, w, h);
+      drawLabel(shortName(item.node), pos.sx, pos.sy, w, h);
+    });
   }
   function show(node) {
     if (!node) {
       detail.innerHTML = '<span class="zh">把指针移到节点上，查看关系和出处。</span>';
+      return;
+    }
+    if (node.id === 'subs-hub') {
+      detail.innerHTML = `<strong>${node.name}</strong><p>点这个节点，或点上面的「子公司」，展开 ${subs.length} 家。</p><p>${node.description}</p>`;
       return;
     }
     const links = edges.filter(e => e.from === node.id || e.to === node.id).slice(0, 8);
@@ -1460,7 +1649,14 @@ function renderNetwork() {
       const other = byId.get(e.from === node.id ? e.to : e.from);
       return `<li>${e.relation} · ${other ? shortName(other) : ''}</li>`;
     }).join('');
-    detail.innerHTML = `<strong>${node.name}</strong><p>${node.type}</p><p>${(node.description || '').slice(0, 320)}</p><p>出处：${node.sources || '见关系网来源'}</p><ul>${items}</ul>`;
+    const face = portraitById.get(node.id);
+    const thumb = face && face.complete ? `<img src="${face.src}" alt="" style="width:48px;height:48px;border-radius:50%;object-fit:cover">` : '';
+    detail.innerHTML = `${thumb}<strong>${node.name}</strong><p>${node.type}</p><p>${(node.description || '').slice(0, 320)}</p><p>出处：${node.sources || '见关系网来源'}</p><ul>${items}</ul>`;
+  }
+  function paint() {
+    layout();
+    fit();
+    draw();
   }
   canvas.addEventListener('mousemove', (ev) => {
     if (drag) {
@@ -1470,11 +1666,11 @@ function renderNetwork() {
       draw();
       return;
     }
-    const node = hit(ev);
-    const id = node ? node.id : null;
+    const item = hit(ev);
+    const id = item ? item.node.id : null;
     if (id !== hover) {
       hover = id;
-      if (node) show(node);
+      if (item) show(item.node);
       draw();
     }
   });
@@ -1482,53 +1678,58 @@ function renderNetwork() {
   window.addEventListener('mouseup', () => { drag = null; canvas.style.cursor = 'grab'; });
   canvas.addEventListener('wheel', (ev) => {
     ev.preventDefault();
-    cam.k = Math.min(3.2, Math.max(0.4, cam.k * (ev.deltaY < 0 ? 1.08 : 0.92)));
+    cam.k = Math.min(3.2, Math.max(0.35, cam.k * (ev.deltaY < 0 ? 1.08 : 0.92)));
     draw();
   }, { passive: false });
   canvas.addEventListener('click', (ev) => {
-    const node = hit(ev);
-    if (!node) return;
-    hover = node.id;
-    show(node);
+    const item = hit(ev);
+    if (!item) return;
+    if (item.node.id === 'subs-hub') {
+      setFilter('子公司');
+      return;
+    }
+    hover = item.node.id;
+    show(item.node);
     draw();
   });
   const filters = document.getElementById('network-filters');
+  const order = ['人物', '公司', '其他机构', '子公司'];
   filters.innerHTML = `
+    <button type="button" id="network-reset">复位</button>
     <button data-type="all" aria-pressed="true"><span class="zh">全部</span> ${nodes.length}</button>
     ${order.map(t => `<button data-type="${t}" aria-pressed="false">${t} ${nodes.filter(n => n.type === t).length}</button>`).join('')}
   `;
+  function setFilter(next) {
+    filter = next;
+    hover = 'berkshire-hathaway';
+    filters.querySelectorAll('button[data-type]').forEach(b => b.setAttribute('aria-pressed', b.dataset.type === filter ? 'true' : 'false'));
+    show(byId.get('berkshire-hathaway'));
+    paint();
+  }
   filters.addEventListener('click', (e) => {
     const btn = e.target.closest('button[data-type]');
     if (!btn) return;
-    filter = btn.dataset.type;
-    filters.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.type === filter ? 'true' : 'false'));
-    draw();
+    setFilter(btn.dataset.type);
   });
+  document.getElementById('network-reset').addEventListener('click', () => setFilter('all'));
   show(byId.get('berkshire-hathaway'));
-  draw();
-  window.addEventListener('resize', draw);
+  paint();
+  window.addEventListener('resize', () => { fit(); draw(); });
 }
-
-function embedFor(url) {
-  const yt = String(url).match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([\w-]{6,})/);
-  if (yt) return `https://www.youtube.com/embed/${yt[1]}`;
-  return '';
-}
-
 function renderTalks() {
   const tbody = document.getElementById('talks-tbody');
   const talks = DATA.talks.talks;
+  const esc = (value) => String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
   
   tbody.innerHTML = talks.map(t => {
-    const venue = t.videoUrl
-      ? `<a class="talks-video-link" href="${t.videoUrl}" target="_blank" rel="noopener">${t.venue}</a>`
-      : t.venue;
-    const play = t.videoUrl ? `<button type="button" class="talk-play">页内播放</button>` : '';
+    const play = t.embedUrl ? `<button type="button" class="talk-play">页内播放</button>` : '';
+    const original = t.videoUrl ? `<a class="talk-open" href="${esc(t.videoUrl)}" target="_blank" rel="noopener">打开原页面</a>` : '';
     return `
-    <tr data-talk-type="${t.type}" data-video="${t.videoUrl || ''}">
-      <td style="white-space: nowrap">${t.date}</td>
-      <td class="talks-venue-cell">${venue}</td>
-      <td style="white-space: nowrap"><span class="zh">${t.type}</span><span class="en">${t.typeEn}</span>${play}</td>
+    <tr data-talk-type="${t.type}" data-video="${esc(t.videoUrl || '')}" data-embed="${esc(t.embedUrl || '')}">
+      <td><span class="cell-k zh">日期</span><span class="cell-k en">Date</span>${t.date}</td>
+      <td class="talks-venue-cell"><span class="cell-k zh">场合</span><span class="cell-k en">Venue</span>${t.venue}</td>
+      <td><span class="cell-k zh">类型</span><span class="cell-k en">Type</span><span class="zh">${t.type}</span><span class="en">${t.typeEn}</span></td>
+      <td><span class="cell-k zh">操作</span><span class="cell-k en">Action</span><span class="talk-actions">${play}${original}</span></td>
     </tr>`;
   }).join('');
 
@@ -1544,14 +1745,14 @@ function renderTalks() {
     }
     tbody.querySelectorAll('.talk-player').forEach(el => el.remove());
     tbody.querySelectorAll('.talk-play').forEach(el => { el.textContent = '页内播放'; });
-    const url = row.dataset.video;
-    const embed = embedFor(url);
+    const embed = row.dataset.embed;
+    if (!embed) return;
     const player = document.createElement('tr');
     player.className = 'talk-player';
-    const frame = embed
-      ? `<iframe class="talk-frame" src="${embed}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="页内视频"></iframe><p>播放器若是空白，说明对方站点不允许嵌入。</p>`
-      : `<p>这个链接是年会总页，或站点不允许嵌入，页内没有单独的播放器。</p>`;
-    player.innerHTML = `<td colspan="3">${frame}<p><a href="${url}" target="_blank" rel="noopener">打开原页面</a></p></td>`;
+    const original = row.dataset.video
+      ? `<p><a href="${row.dataset.video}" target="_blank" rel="noopener">打开原页面</a></p>`
+      : '';
+    player.innerHTML = `<td colspan="4"><iframe class="talk-frame" src="${embed}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="页内视频"></iframe>${original}</td>`;
     row.after(player);
     btn.textContent = '收起';
   });
@@ -1581,6 +1782,7 @@ function renderTalks() {
 // Render lunches
 let lunchScale = 'linear';
 let lunchButtonsBound = false;
+let openLunchYear = 2007;
 
 function renderLunches() {
   const container = document.getElementById('lunches-bars');
@@ -1602,7 +1804,7 @@ function renderLunches() {
       : `$${(l.amount / 1000000).toFixed(1)}M`;
     
     return `
-      <div class="bar-item">
+      <div class="bar-item" data-year="${l.year}">
         <div class="bar-label">${l.year}</div>
         <div class="bar-track">
           <div class="bar-fill" style="width: ${width}%; --bar-color: ${COLORS[i % COLORS.length]}"></div>
@@ -1629,6 +1831,16 @@ function renderLunches() {
       logBtn.setAttribute('aria-pressed', 'true');
       renderLunches();
     });
+
+    container.addEventListener('click', (e) => {
+      const item = e.target.closest('.bar-item');
+      if (!item) return;
+      openLunchYear = Number(item.dataset.year);
+      const card = document.querySelector(`#lunch-list details[data-year="${openLunchYear}"]`);
+      if (!card) return;
+      document.querySelectorAll('#lunch-list details').forEach(el => { el.open = el === card; });
+      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
     
     lunchButtonsBound = true;
   }
@@ -1648,7 +1860,7 @@ function renderLunches() {
       ? `<a href="${l.photo.source}" target="_blank" rel="noopener"><img class="lunch-photo" src="${l.photo.src}" alt="${l.year} 得主公开照片"></a><p>${l.photo.caption}<br>${l.photo.credit} · ${l.photo.license}</p>`
       : `<p>这一年没有找到可以公开使用的照片，所以不配图。</p>`;
     return `
-      <details class="lunch-card" ${l.year === 2007 ? 'open' : ''}>
+      <details class="lunch-card" data-year="${l.year}" ${l.year === openLunchYear ? 'open' : ''}>
         <summary><span>${l.year} · ${formatted}</span><span>得主与用餐地</span></summary>
         <div class="lunch-body">
           <p><strong>得主：</strong>${l.winner}</p>
@@ -1665,21 +1877,21 @@ function renderLunches() {
 function renderCareerDots() {
   const dots = document.getElementById('career-dots');
   const milestones = [
-    { year: 1930, pct: 0, color: '#FF6A13' },
-    { year: 1956, pct: 27, color: '#FF2D78' },
-    { year: 1965, pct: 36, color: '#7B4DFF' },
-    { year: 1967, pct: 39, color: '#7B4DFF' },
-    { year: 1970, pct: 42, color: '#7B4DFF' },
-    { year: 1990, pct: 62, color: '#1E7BFF' },
-    { year: 2006, pct: 79, color: '#00B8A9' },
-    { year: 2008, pct: 81, color: '#00B8A9' },
-    { year: 2023, pct: 97, color: '#FFB400' },
-    { year: 2025, pct: 99, color: '#FFB400' },
-    { year: 2026, pct: 100, color: '#FFB400' }
+    { label: '1930-08-30', ageDate: '1930-08-30', pct: 0, color: '#FF6A13' },
+    { label: '1956', ageDate: '1956-01-01', pct: 27, color: '#FF2D78' },
+    { label: '1965', ageDate: '1965-01-01', pct: 36, color: '#7B4DFF' },
+    { label: '1967', ageDate: '1967-01-01', pct: 39, color: '#7B4DFF' },
+    { label: '1970', ageDate: '1970-01-01', pct: 42, color: '#7B4DFF' },
+    { label: '1990', ageDate: '1990-01-01', pct: 62, color: '#1E7BFF' },
+    { label: '2006', ageDate: '2006-06-26', pct: 79, color: '#00B8A9' },
+    { label: '2008', ageDate: '2008-01-01', pct: 81, color: '#00B8A9' },
+    { label: '2023', ageDate: '2023-01-01', pct: 97, color: '#FFB400' },
+    { label: '2025', ageDate: '2025-05-03', pct: 99, color: '#FFB400' },
+    { label: '2026-12-01', ageDate: '2026-12-01', pct: 100, color: '#FFB400' }
   ];
   
   dots.innerHTML = milestones.map(m => 
-    `<div class="career-dot" style="left: ${m.pct}%; color: ${m.color}" title="${m.year} · ${ageOn(m.year === 1930 ? '1930-08-30' : m.year + '-01-01')}岁"></div>`
+    `<div class="career-dot" style="left: ${m.pct}%; color: ${m.color}" title="${m.label} · ${ageOn(m.ageDate)}岁"></div>`
   ).join('');
 }
 
