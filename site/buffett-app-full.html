@@ -472,7 +472,7 @@ body {
 .avatar-fallback { display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 26px; }
 .avatar-source { display: inline-block; margin-top: 4px; font-size: 12px; font-weight: 700; color: #1E7BFF; }
 .lunch-list { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
-.lunch-card { border: 2px solid #FF6A13; border-radius: 12px; background: #fff; overflow: hidden; }
+.lunch-card { border: 2px solid #FF6A13; border-radius: 12px; background: #fff; overflow: hidden; scroll-margin-top: 120px; }
 .lunch-card summary { cursor: pointer; padding: 10px 14px; font-weight: 700; display: flex; justify-content: space-between; gap: 12px; }
 .lunch-body { padding: 0 14px 12px; font-size: 14px; }
 .lunch-photo { max-width: 220px; border-radius: 10px; display: block; }
@@ -725,6 +725,7 @@ body {
 .en { display: none; }
 html[data-lang="en"] .zh { display: none; }
 html[data-lang="en"] .en { display: inline; }
+.talks-table .cell-k { display: none; }
 @media (max-width: 900px) {
   .header-row {
     padding: 12px 16px;
@@ -747,6 +748,7 @@ html[data-lang="en"] .en { display: inline; }
   }
   .app-container > * { min-width: 0; max-width: 100%; }
   .section { scroll-margin-top: 148px; }
+  .lunch-card { scroll-margin-top: 180px; }
   .chapter-nav {
     position: sticky;
     top: 58px;
@@ -802,9 +804,9 @@ html[data-lang="en"] .en { display: inline; }
   .talks-table thead { display: none; }
   .talks-table tr { padding: 10px 0; border-bottom: 2px solid #FF6A13; }
   .talks-table td { border: 0; padding: 4px 0; }
-  .cell-k.zh { display: block; font-size: 11px; font-weight: 700; color: #6D28D9; }
-  html[data-lang="en"] .cell-k.zh { display: none; }
-  html[data-lang="en"] .cell-k.en { display: block; font-size: 11px; font-weight: 700; color: #6D28D9; }
+  .talks-table .cell-k.zh { display: block; font-size: 11px; font-weight: 700; color: #6D28D9; }
+  html[data-lang="en"] .talks-table .cell-k.zh { display: none; }
+  html[data-lang="en"] .talks-table .cell-k.en { display: block; font-size: 11px; font-weight: 700; color: #6D28D9; }
   .talk-frame { min-height: 180px; }
   .people-grid {
     grid-template-columns: 1fr;
@@ -897,7 +899,7 @@ html[data-lang="en"] .en { display: inline; }
             <span>1990</span>
             <span>2008</span>
             <span>2023</span>
-            <span>2026</span>
+            <span>2026 · 96岁</span>
           </div>
         </div>
       </div>
@@ -1418,10 +1420,6 @@ function renderNetwork() {
     if (alias && (head.length > 14 || /^Berkshire Hathaway/.test(head))) return alias;
     return (alias || head).slice(0, 12);
   }
-  function initial(node) {
-    const zh = node.name.match(/（([^）]+)/);
-    return ((zh ? zh[1] : node.name) || '?').trim().slice(0, 1);
-  }
   function place(node, x, y, r) {
     placed.push({ node, x, y, r });
   }
@@ -1432,8 +1430,9 @@ function renderNetwork() {
     if (filter === '子公司') {
       subs.forEach((node, i) => {
         const angle = -Math.PI / 2 + (i / subs.length) * Math.PI * 2;
-        place(node, Math.cos(angle) * 230, Math.sin(angle) * 230, 6);
+        place(node, Math.cos(angle) * 210, Math.sin(angle) * 210, 6);
       });
+      place(hub, 0, 300, 22);
       return;
     }
     const showPeople = filter === 'all' || filter === '人物';
@@ -1446,7 +1445,7 @@ function renderNetwork() {
         const col = i % cols;
         const row = Math.floor(i / cols);
         const rows = Math.ceil(people.length / cols);
-        place(node, -250 - col * 48, (row - (rows - 1) / 2) * 36, 15);
+        place(node, -270 - col * 52, (row - (rows - 1) / 2) * 42, 13);
       });
       captions.push({ text: '人物', x: -300, y: -people.length * 10, color: TYPE_COLOR['人物'] });
     }
@@ -1531,13 +1530,6 @@ function renderNetwork() {
     } else if (node.type === '人物') {
       ctx.fillStyle = TYPE_COLOR['人物'];
       ctx.fill();
-      ctx.fillStyle = '#fff';
-      ctx.font = '700 12px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(initial(node), item.x, item.y + 1);
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'alphabetic';
     } else {
       ctx.fillStyle = node.id === 'berkshire-hathaway' ? '#FFB400' : (TYPE_COLOR[node.type] || '#FF6A13');
       ctx.fill();
@@ -1632,7 +1624,8 @@ function renderNetwork() {
       const named = item.node.id === 'berkshire-hathaway' || item.node.id === 'subs-hub' || item.node.id === hover;
       if (!named) return;
       const pos = screenOf(item.x, item.y, w, h);
-      drawLabel(shortName(item.node), pos.sx, pos.sy, w, h);
+      const label = item.node.id === 'subs-hub' && filter === '子公司' ? '收起' : shortName(item.node);
+      drawLabel(label, pos.sx, pos.sy, w, h);
     });
   }
   function show(node) {
@@ -1641,7 +1634,10 @@ function renderNetwork() {
       return;
     }
     if (node.id === 'subs-hub') {
-      detail.innerHTML = `<strong>${node.name}</strong><p>点这个节点，或点上面的「子公司」，展开 ${subs.length} 家。</p><p>${node.description}</p>`;
+      const hint = filter === '子公司'
+        ? '再点一次这个节点，或点「复位」，收回这 84 家。'
+        : `点这个节点，展开 ${subs.length} 家。再点一次就收回。`;
+      detail.innerHTML = `<strong>${filter === '子公司' ? '收起' : node.name}</strong><p>${hint}</p><p>${node.description}</p>`;
       return;
     }
     const links = edges.filter(e => e.from === node.id || e.to === node.id).slice(0, 8);
@@ -1658,7 +1654,16 @@ function renderNetwork() {
     fit();
     draw();
   }
+  let pointer = null;
   canvas.addEventListener('mousemove', (ev) => {
+    if (pointer && !pointer.moved) {
+      const dist = Math.hypot(ev.clientX - pointer.x, ev.clientY - pointer.y);
+      if (dist > 6) {
+        pointer.moved = true;
+        drag = { x: ev.clientX, y: ev.clientY };
+        canvas.style.cursor = 'grabbing';
+      }
+    }
     if (drag) {
       cam.x += (ev.clientX - drag.x) / cam.k;
       cam.y += (ev.clientY - drag.y) / cam.k;
@@ -1674,7 +1679,7 @@ function renderNetwork() {
       draw();
     }
   });
-  canvas.addEventListener('mousedown', (ev) => { drag = { x: ev.clientX, y: ev.clientY }; canvas.style.cursor = 'grabbing'; });
+  canvas.addEventListener('mousedown', (ev) => { pointer = { x: ev.clientX, y: ev.clientY, moved: false }; });
   window.addEventListener('mouseup', () => { drag = null; canvas.style.cursor = 'grab'; });
   canvas.addEventListener('wheel', (ev) => {
     ev.preventDefault();
@@ -1682,10 +1687,12 @@ function renderNetwork() {
     draw();
   }, { passive: false });
   canvas.addEventListener('click', (ev) => {
+    if (pointer && pointer.moved) { pointer = null; return; }
+    pointer = null;
     const item = hit(ev);
     if (!item) return;
     if (item.node.id === 'subs-hub') {
-      setFilter('子公司');
+      setFilter(filter === '子公司' ? 'all' : '子公司');
       return;
     }
     hover = item.node.id;
@@ -1839,7 +1846,11 @@ function renderLunches() {
       const card = document.querySelector(`#lunch-list details[data-year="${openLunchYear}"]`);
       if (!card) return;
       document.querySelectorAll('#lunch-list details').forEach(el => { el.open = el === card; });
-      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const headerH = document.querySelector('.app-header').getBoundingClientRect().height;
+      const nav = document.querySelector('.chapter-nav');
+      const navH = window.innerWidth <= 900 ? nav.getBoundingClientRect().height : 0;
+      const top = card.getBoundingClientRect().top + window.scrollY - headerH - navH - 16;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
     });
     
     lunchButtonsBound = true;
