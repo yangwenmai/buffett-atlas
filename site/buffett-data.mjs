@@ -72,8 +72,11 @@ function buildInvestmentsData() {
     let endYear = null;
     let status = parsed.data.status || "情况不明";
     
-    // Find all 4-digit years in the holding section
-    const years = [...holdText.matchAll(/(\d{4})/g)].map(m => parseInt(m[1], 10));
+    // Match standalone 4-digit years 1930-2026, not part of longer numbers/identifiers
+    // This avoids matching CUSIP numbers like 26483B106 or CIK codes like 1067983
+    const years = [...holdText.matchAll(/(?<![\d.A-Za-z])(19[3-9][0-9]|20[0-2][0-9])(?![\d])/g)]
+      .map(m => parseInt(m[1]))
+      .filter(y => y >= 1930 && y <= 2026);
     
     if (years.length > 0) {
       startYear = Math.min(...years);
@@ -274,12 +277,19 @@ function buildTalksData() {
       if (cells.length < 3) continue;
       
       // Cells: 日期, 场合, 类型, 官方视频, 文字稿, 已有整理
-      const date = cells[0] ? cleanMarkdown(cells[0]) : "";
-      const venue = cells[1] ? cleanMarkdown(cells[1]) : "";
+      const dateRaw = cells[0] || "";
+      const venueRaw = cells[1] || "";
+      
+      // Skip rows where date cell doesn't start with valid YYYY-MM-DD
+      // (filters out catch-all notes like "2023-04-12 之外，档案...")
+      if (!dateRaw.match(/^\s*\d{4}-\d{2}-\d{2}(\s*[（(]|$)/)) continue;
+      
+      const date = cleanMarkdown(dateRaw);
+      const venue = extractTextWithLinks(venueRaw); // Keep links
       const hasNote = cells[5] ? cells[5].includes('✓') : false;
       
       // Create slug from date
-      const slug = date.replace(/[^0-9-]/g, '') || `talk-${talks.length}`;
+      const slug = date.replace(/[^0-9-]/g, '').slice(0, 10) || `talk-${talks.length}`;
       
       talks.push({
         id: slug,
@@ -304,6 +314,11 @@ function buildTalksData() {
 function cleanMarkdown(text) {
   // Remove markdown links: [text](url) → text
   return text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').trim();
+}
+
+function extractTextWithLinks(text) {
+  // Convert [text](url) to <a href="url" target="_blank">text</a>
+  return text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>').trim();
 }
 
 /**

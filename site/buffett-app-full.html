@@ -925,7 +925,7 @@ function renderStats() {
     { n: stats.letters, u: '封', ue: '', l: `股东信·${stats.letters}封整理`, le: `Letters·${stats.letters} noted` },
     { n: stats.people, u: '位', ue: '', l: '人物档案', le: 'People' },
     { n: `${stats.nodes}`, u: '个', ue: '', l: `节点·${stats.edges}边`, le: `Nodes·${stats.edges}` },
-    { n: stats.talks, u: '场', ue: '', l: `访谈与大会·${DATA.talks.meetings}场年会`, le: `Talks·${DATA.talks.meetings} meetings` },
+    { n: stats.talks, u: '场', ue: '', l: `年会 ${DATA.talks.meetings} · 访谈 ${DATA.talks.interviews}`, le: `${DATA.talks.meetings} Meetings · ${DATA.talks.interviews} Interviews` },
     { n: stats.lunches, u: '场', ue: '', l: '慈善午餐', le: 'Lunches' }
   ];
   container.innerHTML = items.map((s, i) => `
@@ -1024,8 +1024,9 @@ function renderInvestments() {
     }
   });
   
-  // Find actual min year for axis
-  const minYear = Math.min(...DATA.investments.investments.map(inv => inv.startYear).filter(y => y && isFinite(y)));
+  // Find actual min year for axis (default 1960 if no earlier holdings)
+  const validStartYears = DATA.investments.investments.map(inv => inv.startYear).filter(y => y && isFinite(y) && y >= 1930 && y <= 2026);
+  const minYear = validStartYears.length > 0 ? Math.min(...validStartYears) : 1960;
   const axisStart = Math.min(minYear, 1960);
   const axisSpan = 2026 - axisStart;
   
