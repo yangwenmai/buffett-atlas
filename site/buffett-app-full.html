@@ -1047,7 +1047,9 @@ function renderInvestments() {
     }
     
     const left = Math.max(0, ((start - axisStart) / axisSpan) * 100);
-    const width = Math.min(100 - left, Math.max(((end - start) / axisSpan) * 100, 1));
+    const rawWidth = ((end - start) / axisSpan) * 100;
+    // Clamp so left + width <= 100
+    const width = Math.max(1, Math.min(rawWidth, 100 - left));
     
     // Add visual distinction for status
     let barClass = 'gantt-bar';
@@ -1228,7 +1230,7 @@ function renderTalks() {
   tbody.innerHTML = talks.map(t => `
     <tr>
       <td style="white-space: nowrap">${t.date}</td>
-      <td>${t.venue}</td>
+      <td class="talks-venue-cell">${t.venue}</td>
       <td style="white-space: nowrap"><span class="zh">${t.type}</span><span class="en">${t.typeEn}</span></td>
     </tr>
   `).join('');

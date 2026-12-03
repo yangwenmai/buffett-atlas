@@ -64,23 +64,33 @@ function buildInvestmentsData() {
     const slug = path.posix.basename(file, ".md");
     const h1 = (parsed.body.match(/^#\s+(.+)$/m) || [])[1] || slug;
     
-    // Extract holding duration section after "## 持有时长" heading
+    // Extract holding duration section and "投了什么" section
     const holdSection = raw.match(/#+\s*持有时长[\s\S]*?(?=\n##|$)/);
     const holdText = holdSection ? holdSection[0] : "";
+    
+    const buySection = raw.match(/#+\s*投了什么[\s\S]*?(?=\n##|$)/);
+    const buyText = buySection ? buySection[0] : "";
     
     let startYear = null;
     let endYear = null;
     let status = parsed.data.status || "情况不明";
     
-    // Match standalone 4-digit years 1930-2026, not part of longer numbers/identifiers
-    // This avoids matching CUSIP numbers like 26483B106 or CIK codes like 1067983
+    // Try to find explicit year from "持有时长" first line with "年" unit
+    // e.g. "1999 年第三季度" or "1951 年"
+    const explicitYearMatch = holdText.match(/[-–—]\s*(19[3-9][0-9]|20[0-2][0-9])\s*年/);
+    
+    // Also extract all standalone years for endYear calculation
     const years = [...holdText.matchAll(/(?<![\d.A-Za-z])(19[3-9][0-9]|20[0-2][0-9])(?![\d])/g)]
       .map(m => parseInt(m[1]))
       .filter(y => y >= 1930 && y <= 2026);
     
-    if (years.length > 0) {
+    if (explicitYearMatch) {
+      startYear = parseInt(explicitYearMatch[1]);
+    } else if (years.length > 0) {
       startYear = Math.min(...years);
-      
+    }
+    
+    if (startYear) {
       if (holdText.includes("至今") || status === "持有中") {
         endYear = 2026;
         status = "持有中";
