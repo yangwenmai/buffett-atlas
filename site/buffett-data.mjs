@@ -54,19 +54,30 @@ function buildTimelineData() {
 
 /**
  * Build investments data from parts/investments/companies/*.md
- * Parse dates from "## 持有时长" section in body
+ * Holding spans come from spans.json (not scraped from prose).
  */
 function buildInvestmentsData() {
+  const spansPath = path.join(repoRoot, "warren-buffett/parts/investments/spans.json");
+  const spansData = JSON.parse(fs.readFileSync(spansPath, "utf8"));
+
   const files = listMd("warren-buffett/parts/investments/companies");
+  const slugs = files.map((file) => path.posix.basename(file, ".md"));
+  const spanKeys = Object.keys(spansData);
+  const missing = slugs.filter((slug) => !spansData[slug]);
+  const extra = spanKeys.filter((slug) => !slugs.includes(slug));
+  if (missing.length || extra.length) {
+    throw new Error(
+      `spans.json mismatch. missing=[${missing.join(", ")}] extra=[${extra.join(", ")}]`
+    );
+  }
+
   const investments = files.map((file) => {
     const slug = path.posix.basename(file, ".md");
-    
-    // Check spans.json for this company
-    if (!spansData[slug]) {
+    const spanInfo = spansData[slug];
+    if (!spanInfo || !Array.isArray(spanInfo.segments) || spanInfo.segments.length === 0) {
       throw new Error(`Missing spans data for ${slug} - add to warren-buffett/parts/investments/spans.json`);
     }
-    
-    const spanInfo = spansData[slug];
+
     const raw = read(file);
     const parsed = parseFrontMatter(raw);
     
@@ -261,7 +272,11 @@ function buildTalksData() {
       if (!dateRaw.match(/^\s*\d{4}-\d{2}-\d{2}(\s*[（(]|$)/)) continue;
       
       const date = cleanMarkdown(dateRaw);
-      const venue = extractTextWithLinks(venueRaw); // Keep links
+      const venueText = cleanMarkdown(venueRaw);
+      const video = firstMarkdownLink(cells[3] || "");
+      const venue = video
+        ? `<a class="talks-video-link" href="${escapeAttr(video.url)}" target="_blank" rel="noopener">${escapeHtml(venueText)}</a>`
+        : escapeHtml(venueText);
       const hasNote = cells[5] ? cells[5].includes('✓') : false;
       
       // Create slug from date
@@ -292,9 +307,20 @@ function cleanMarkdown(text) {
   return text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').trim();
 }
 
-function extractTextWithLinks(text) {
-  // Convert [text](url) to <a href="url" target="_blank">text</a>
-  return text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>').trim();
+function firstMarkdownLink(text) {
+  const match = String(text).match(/\[([^\]]+)\]\((https?:[^)\s]+)\)/);
+  return match ? { text: match[1], url: match[2] } : null;
+}
+
+function escapeHtml(text) {
+  return String(text)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function escapeAttr(text) {
+  return escapeHtml(text).replace(/"/g, "&quot;");
 }
 
 /**

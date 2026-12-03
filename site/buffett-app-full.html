@@ -408,6 +408,40 @@ body {
   border: 2px dashed var(--bar-color);
   background: transparent;
 }
+.gantt-segment {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  background: var(--bar-color, #FF6A13);
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+}
+.gantt-segment-partial {
+  opacity: 0.4;
+}
+.gantt-segment-dashed {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--bar-color, #FF6A13) 0 5px,
+    transparent 5px 9px
+  );
+  box-shadow: none;
+}
+.gantt-legend {
+  margin: 4px 0 0;
+  text-align: right;
+  font-size: 13px;
+  color: #666;
+}
+.talks-table td a.talks-video-link {
+  color: #1d4ed8;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.talks-table td a.talks-video-link:hover {
+  color: #1e3a8a;
+}
 .year-picker {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
@@ -1004,10 +1038,15 @@ function renderInvestments() {
   DATA.investments.investments.forEach(inv => {
     statusCounts[inv.status] = (statusCounts[inv.status] || 0) + 1;
   });
+  const statusOrder = ["持有中", "已退出", "情况不明"];
+  const orderedStatuses = [
+    ...statusOrder.filter(s => statusCounts[s]),
+    ...statuses.filter(s => !statusOrder.includes(s))
+  ];
   
   filters.innerHTML = `
     <button data-status="all" aria-pressed="true"><span class="zh">全部</span><span class="en">All</span> ${DATA.investments.investments.length}</button>
-    ${statuses.map(s => `<button data-status="${s}" aria-pressed="false">${s} ${statusCounts[s] || 0}</button>`).join('')}
+    ${orderedStatuses.map(s => `<button data-status="${s}" aria-pressed="false">${s} ${statusCounts[s] || 0}</button>`).join('')}
   `;
   
   filters.addEventListener('click', (e) => {
@@ -1024,9 +1063,9 @@ function renderInvestments() {
     }
   });
   
-  // Axis: 1950-2026
+  // Axis 1950–2027 so the 2026.25–2026.75 airlines segment stays on the track.
   const axisStart = 1950;
-  const axisEnd = 2026;
+  const axisEnd = 2027;
   const axisSpan = axisEnd - axisStart;
   
   container.innerHTML = DATA.investments.investments.map((inv, i) => {
@@ -1036,19 +1075,20 @@ function renderInvestments() {
     
     // Render multiple segments per row
     const segmentBars = inv.segments.map(seg => {
-      const [start, end, flag] = seg;
-      const clampedEnd = Math.min(end, axisEnd);
+      let [start, end, flag] = seg;
+      start = Math.max(axisStart, Math.min(start, axisEnd));
+      end = Math.max(start, Math.min(end, axisEnd));
+      if (end <= start) return '';
       
-      const left = Math.max(0, ((start - axisStart) / axisSpan) * 100);
-      const rawWidth = ((clampedEnd - start) / axisSpan) * 100;
-      const width = Math.max(0.5, Math.min(rawWidth, 100 - left));
+      const left = ((start - axisStart) / axisSpan) * 100;
+      const width = Math.min(((end - start) / axisSpan) * 100, 100 - left);
       
       // flag: 0=solid, 1=lighter/partial, 2=dashed/unverified
       let segClass = 'gantt-segment';
       if (flag === 1) segClass += ' gantt-segment-partial';
       if (flag === 2) segClass += ' gantt-segment-dashed';
       
-      return `<div class="${segClass}" style="left: ${left}%; width: ${width}%; --bar-color: ${COLORS[i % COLORS.length]}"></div>`;
+      return `<div class="${segClass}" style="left: ${left.toFixed(2)}%; width: ${width.toFixed(2)}%; --bar-color: ${COLORS[i % COLORS.length]}"></div>`;
     }).join('');
     
     return `
@@ -1061,11 +1101,14 @@ function renderInvestments() {
     `;
   }).join('');
   
-  // Add legend after the chart
-  const legend = document.createElement('div');
-  legend.className = 'gantt-legend';
+  let legend = document.getElementById('gantt-legend');
+  if (!legend) {
+    legend = document.createElement('div');
+    legend.id = 'gantt-legend';
+    legend.className = 'gantt-legend';
+    container.insertAdjacentElement('afterend', legend);
+  }
   legend.innerHTML = '<span class="zh">虚线 = 尚未核实</span><span class="en">Dashed = Unverified</span>';
-  container.parentElement.appendChild(legend);
 }
 
 // Render letters with year picker
