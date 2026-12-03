@@ -112,13 +112,21 @@ function buildLettersData() {
     const parsed = parseFrontMatter(raw);
     const year = parseInt(path.posix.basename(file, ".md"), 10);
     
+    const pdfMatch = raw.match(/https:\/\/www\.berkshirehathaway\.com\/letters\/[^\s)]+/);
+    const signedMatch = raw.match(/日期\s+([A-Za-z]+ \d{1,2}, \d{4})/) || raw.match(/署名日期[：:\s]*(\d{4}-\d{2}-\d{2})/);
     return {
       year,
       hasNote: parsed.body.trim().length > 100,
-      pdfUrl: parsed.data.pdf_url || "",
+      pdfUrl: parsed.data.pdf_url || (pdfMatch ? pdfMatch[0] : ""),
+      signed: signedMatch ? signedMatch[1] : "",
       quotes: extractQuotes(parsed.body)
     };
   });
+
+  const letter2025 = letters.find((letter) => letter.year === 2025);
+  if (!letter2025 || !String(letter2025.signed).includes("2026")) {
+    throw new Error("Missing the fiscal-2025 shareholder letter signed in 2026");
+  }
 
   return {
     count: letters.length,
@@ -154,6 +162,16 @@ function extractQuotes(body) {
  * Group people by role type (inferred from role field with explicit mappings)
  */
 function buildPeopleData() {
+  const portraitPath = path.join(repoRoot, "warren-buffett/assets/portraits/people/PORTRAITS.json");
+  const portraits = JSON.parse(fs.readFileSync(portraitPath, "utf8"));
+  for (const [slug, info] of Object.entries(portraits)) {
+    if (!info || !info.file || !info.source || !info.license || !info.credit) {
+      throw new Error(`Portrait ${slug} is missing file, source, license, or credit`);
+    }
+    const rel = `warren-buffett/assets/portraits/people/${info.file}`;
+    if (!exists(rel)) throw new Error(`Portrait file missing: ${rel}`);
+  }
+
   const files = listMd("warren-buffett/parts/people/profiles");
   
   // Explicit group mappings by slug
@@ -200,6 +218,7 @@ function buildPeopleData() {
       else if (role.includes("企业家") || role.includes("创始") || role.includes("CEO") && slug !== "greg-abel") group = 2;
     }
     
+    const portrait = portraits[slug] || null;
     return {
       id: slug,
       name: parsed.data.name_zh || h1,
@@ -208,6 +227,14 @@ function buildPeopleData() {
       groupName: ["老师与合伙人", "经营与投资团队", "合作过的企业家", "朋友与家人"][group],
       relation: role,
       relationEn: role,
+      portrait: portrait
+        ? {
+            src: `assets/portraits/people/${portrait.file}`,
+            source: portrait.source,
+            license: portrait.license,
+            credit: portrait.credit
+          }
+        : null,
       body: parsed.body
     };
   });
@@ -274,9 +301,7 @@ function buildTalksData() {
       const date = cleanMarkdown(dateRaw);
       const venueText = cleanMarkdown(venueRaw);
       const video = firstMarkdownLink(cells[3] || "");
-      const venue = video
-        ? `<a class="talks-video-link" href="${escapeAttr(video.url)}" target="_blank" rel="noopener">${escapeHtml(venueText)}</a>`
-        : escapeHtml(venueText);
+      const venue = escapeHtml(venueText);
       const hasNote = cells[5] ? cells[5].includes('✓') : false;
       
       // Create slug from date
@@ -286,6 +311,8 @@ function buildTalksData() {
         id: slug,
         date,
         venue,
+        videoUrl: video ? video.url : "",
+        videoLabel: video ? video.text : "",
         type: section.type,
         typeEn: section.type === "股东大会" ? "Annual Meeting" : "Interview",
         hasNote,
@@ -345,17 +372,42 @@ function buildLunchesData() {
       const amountMatch = raw.match(/得标价[^：]*：[^\d]*([\d,]+)/);
       const amount = amountMatch ? parseInt(amountMatch[1].replace(/,/g, ""), 10) : 0;
       
-      // Parse winner from markdown list
-      const winnerMatch = raw.match(/得主[^：]*：([^\n]+)/);
-      const winner = winnerMatch ? winnerMatch[1].trim() : "";
-      
+      const winnerMatch = raw.match(/^- 得主：([^\n]+)/m);
+      const winner = winnerMatch ? cleanMarkdown(winnerMatch[1]) : "";
+      const venueMatch = raw.match(/^- 约定或实际用餐地点：([^\n]+)/m);
+      const venue = venueMatch ? cleanMarkdown(venueMatch[1]) : "";
+      if (!winner) throw new Error(`Lunch ${filename} is missing 得主`);
+      if (!venue) throw new Error(`Lunch ${filename} is missing 用餐地点`);
+      if (!amount) throw new Error(`Lunch ${filename} is missing 得标价`);
+
+      const photo = LUNCH_PHOTOS[year] || null;
+      if (photo && !photo.source) throw new Error(`Lunch ${year} photo is missing a source`);
+      if (photo && !exists(photo.repoPath)) throw new Error(`Lunch ${year} photo file missing: ${photo.repoPath}`);
+
       return {
         year,
         amount,
         winner,
+        venue,
+        beneficiary: "GLIDE Foundation（旧金山）",
+        beneficiaryNote: "成交款归旧金山 GLIDE Foundation，用于 Tenderloin 一带的餐饮、住房、医疗和脱贫项目。",
+        beneficiarySource: "本库 warren-buffett/parts/lunches/INDEX.md（依据 GLIDE 与 eBay 的说明，以及 https://www.glide.org/a-conversation-with-warren-buffett/ ）",
+        photo: photo
+          ? {
+              src: photo.src,
+              source: photo.source,
+              license: photo.license,
+              credit: photo.credit,
+              caption: photo.caption
+            }
+          : null,
         body: parsed.body
       };
     });
+
+  if (lunches.length !== 21) {
+    throw new Error(`Expected 21 Buffett lunches, got ${lunches.length}`);
+  }
 
   return {
     count: lunches.length,
@@ -363,6 +415,17 @@ function buildLunchesData() {
     total: lunches.reduce((sum, l) => sum + l.amount, 0)
   };
 }
+
+const LUNCH_PHOTOS = {
+  2007: {
+    repoPath: "warren-buffett/assets/lunches/2007-pabrai-spier.jpg",
+    src: "assets/lunches/2007-pabrai-spier.jpg",
+    source: "https://commons.wikimedia.org/wiki/File:Guy_Spier_with_Mohnish_Pabrai.jpg",
+    license: "CC0",
+    credit: "AbrahamAumann，Wikimedia Commons，CC0",
+    caption: "得主 Mohnish Pabrai 与 Guy Spier 的公开合影，不是 2007 年午餐现场。"
+  }
+};
 
 /**
  * Main build function
