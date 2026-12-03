@@ -1,6 +1,6 @@
 # 巴菲特肖像：来源与许可
 
-本目录只收可以合法放入本仓库、并在 Grok Bot Page 上展示的照片。仓库正文建议使用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)（见根目录 `LICENSE`，待仓库所有者确认）。这里的照片本身按各自原许可提供，不改写成 CC BY 4.0。
+本目录只收可以合法放入本仓库、并在本仓库 GitHub Pages 站点上展示的照片。仓库正文建议使用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)（见根目录 `LICENSE`，待仓库所有者确认）。这里的照片本身按各自原许可提供，不改写成 CC BY 4.0。
 
 下载日期：2026-12-02（Asia/Shanghai）。文件从 Wikimedia Commons 的原图地址取得，未再裁剪或修图。
 
