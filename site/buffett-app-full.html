@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warren Buffett & Berkshire · 沃伦·巴菲特与伯克希尔</title>
+<link rel="icon" href="../assets/favicon.svg">
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: #fff;
+  color: #111;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #e5e5e5;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.header-row {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.brand {
+  font-size: 17px;
+  font-weight: 700;
+  color: #111;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+.crumb {
+  flex: 1;
+  font-size: 14px;
+  color: #666;
+  margin: 0;
+  font-weight: 500;
+}
+.lang-toggle {
+  display: flex;
+  gap: 3px;
+  border: 1px solid #d4d4d4;
+  border-radius: 7px;
+  padding: 2px;
+  background: #f8f8f8;
+}
+.lang-toggle button {
+  border: none;
+  background: transparent;
+  padding: 5px 13px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: #666;
+  transition: all 180ms cubic-bezier(0.4,0,0.2,1);
+}
+.lang-toggle button[aria-pressed="true"] {
+  background: #111;
+  color: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+}
+.github-link {
+  font-size: 13px;
+  color: #111;
+  text-decoration: none;
+  font-weight: 600;
+  opacity: 0.7;
+  transition: opacity 150ms;
+}
+.github-link:hover { opacity: 1; }
+.app-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 48px 24px;
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+.chapter-nav {
+  position: sticky;
+  top: 90px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.chapter-nav button {
+  border: none;
+  background: transparent;
+  padding: 7px 12px;
+  text-align: left;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 13px;
+  color: #666;
+  font-weight: 500;
+  transition: all 150ms;
+  white-space: nowrap;
+}
+.chapter-nav button:hover {
+  background: #f5f5f5;
+  color: #111;
+  font-weight: 600;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 40px;
+  align-items: start;
+  margin-bottom: 72px;
+}
+.portrait {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+.hero-content h1 {
+  font-size: 42px;
+  font-weight: 800;
+  margin: 0 0 10px;
+  color: #111;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.hero-content .kicker {
+  font-size: 14px;
+  color: #888;
+  margin: 0 0 20px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 18px;
+  margin: 28px 0;
+}
+.stat {
+  background: linear-gradient(145deg, var(--stat-color, #FF6A13), color-mix(in srgb, var(--stat-color, #FF6A13) 75%, #000));
+  color: #fff;
+  padding: 24px 20px;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.15);
+  transition: transform 200ms cubic-bezier(0.4,0,0.2,1);
+  cursor: default;
+}
+.stat:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.2);
+}
+.stat-n {
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 10px;
+  letter-spacing: -0.02em;
+}
+.stat-n span {
+  font-size: 20px;
+  font-weight: 700;
+  margin-left: 5px;
+  opacity: 0.9;
+}
+.stat-l {
+  font-size: 13px;
+  opacity: 0.95;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.lede {
+  font-size: 16px;
+  line-height: 1.65;
+  color: #444;
+}
+.section {
+  margin-bottom: 96px;
+  scroll-margin-top: 90px;
+}
+.section h2 {
+  font-size: 32px;
+  font-weight: 800;
+  margin: 0 0 24px;
+  color: #111;
+  letter-spacing: -0.015em;
+}
+.section-note {
+  font-size: 14px;
+  color: #888;
+  margin: 0 0 24px;
+  line-height: 1.5;
+}
+.timeline-band {
+  margin: 28px 0;
+  height: 36px;
+  display: flex;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+}
+.era {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.95);
+  cursor: pointer;
+  transition: all 200ms cubic-bezier(0.4,0,0.2,1);
+  position: relative;
+}
+.era::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.1);
+  opacity: 0;
+  transition: opacity 200ms;
+}
+.era:hover::after {
+  opacity: 1;
+}
+.era:active {
+  transform: scale(0.98);
+}
+.events {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.event {
+  background: #fafafa;
+  border-left: 4px solid var(--era-color, #FF6A13);
+  border-radius: 10px;
+  padding: 18px 22px;
+  transition: all 180ms cubic-bezier(0.4,0,0.2,1);
+  opacity: 1;
+  transform: translateX(0);
+}
+.event[data-hidden="true"] {
+  display: none;
+}
+.event:hover {
+  background: #f5f5f5;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  transform: translateX(2px);
+}
+.event-date {
+  font-size: 12px;
+  font-weight: 700;
+  color: #888;
+  margin-bottom: 7px;
+  letter-spacing: 0.01em;
+}
+.event h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 10px;
+  color: #111;
+  line-height: 1.4;
+}
+.event-note {
+  font-size: 14px;
+  color: #444;
+  margin: 10px 0;
+  line-height: 1.6;
+}
+.gantt-chart {
+  margin: 28px 0;
+  background: #fafafa;
+  border-radius: 12px;
+  padding: 24px;
+}
+.gantt-row {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 20px;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid #e8e8e8;
+}
+.gantt-row:last-child {
+  border-bottom: none;
+}
+.gantt-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+.gantt-bar-container {
+  position: relative;
+  height: 28px;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
+}
+.gantt-bar {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  background: var(--bar-color, #FF6A13);
+  border-radius: 5px;
+  transition: all 250ms cubic-bezier(0.4,0,0.2,1);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+.gantt-bar:hover {
+  transform: scaleY(1.1);
+  box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+.year-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+  gap: 8px;
+  margin: 24px 0;
+}
+.year-btn {
+  border: 1px solid #d8d8d8;
+  background: #fff;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: #444;
+  transition: all 150ms cubic-bezier(0.4,0,0.2,1);
+  text-align: center;
+}
+.year-btn[aria-pressed="true"] {
+  background: var(--year-color, #FF6A13);
+  color: #fff;
+  border-color: var(--year-color, #FF6A13);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.year-btn:hover:not([aria-pressed="true"]) {
+  background: #f8f8f8;
+  border-color: #c8c8c8;
+}
+.quote-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 24px 0;
+}
+.quote-card {
+  border-left: 4px solid var(--quote-color, #FF6A13);
+  background: #fafafa;
+  border-radius: 12px;
+  padding: 20px 24px;
+  transition: all 180ms cubic-bezier(0.4,0,0.2,1);
+}
+.quote-card:hover {
+  background: #f5f5f5;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+.quote-en {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #333;
+  font-style: italic;
+  margin-bottom: 12px;
+}
+.quote-zh {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #666;
+}
+.people-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 22px;
+  margin: 28px 0;
+}
+.person-card {
+  background: linear-gradient(145deg, #fafafa, #fff);
+  border-radius: 14px;
+  padding: 24px;
+  transition: all 220ms cubic-bezier(0.4,0,0.2,1);
+  border: 2px solid transparent;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.person-card:hover {
+  background: linear-gradient(145deg, #f8f8f8, #fff);
+  border-color: var(--card-color, #FF6A13);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  transform: translateY(-2px);
+}
+.person-card h3 {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 10px;
+  color: #111;
+}
+.person-card .relation {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.6;
+}
+.network-container {
+  margin: 28px 0;
+  background: #fafafa;
+  border-radius: 12px;
+  padding: 24px;
+}
+.network-svg {
+  width: 100%;
+  height: 700px;
+}
+.node-circle {
+  cursor: pointer;
+  transition: all 150ms;
+}
+.node-circle:hover {
+  r: 8;
+}
+.edge-line {
+  transition: opacity 150ms;
+}
+.talks-table {
+  margin: 28px 0;
+  background: #fafafa;
+  border-radius: 12px;
+  padding: 24px;
+  overflow-x: auto;
+}
+.talks-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.talks-table th,
+.talks-table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid #e8e8e8;
+}
+.talks-table th {
+  font-size: 13px;
+  font-weight: 700;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.talks-table td {
+  font-size: 14px;
+  color: #333;
+}
+.talks-table tr:hover {
+  background: #f5f5f5;
+}
+.bars-chart {
+  margin: 28px 0;
+  background: #fafafa;
+  border-radius: 12px;
+  padding: 24px;
+}
+.bar-item {
+  display: grid;
+  grid-template-columns: 120px 1fr 80px;
+  gap: 16px;
+  align-items: center;
+  padding: 10px 0;
+}
+.bar-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+}
+.bar-track {
+  height: 28px;
+  background: #fff;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
+}
+.bar-fill {
+  height: 100%;
+  background: var(--bar-color, #FF6A13);
+  transition: width 500ms cubic-bezier(0.4,0,0.2,1);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+.bar-value {
+  font-size: 13px;
+  font-weight: 700;
+  color: #666;
+  text-align: right;
+}
+.toolbar {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 24px 0;
+}
+.filters {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.filters button {
+  border: 1px solid #d8d8d8;
+  background: #fff;
+  padding: 7px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: #444;
+  transition: all 150ms cubic-bezier(0.4,0,0.2,1);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.filters button[aria-pressed="true"] {
+  background: #111;
+  color: #fff;
+  border-color: #111;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+.filters button:hover:not([aria-pressed="true"]) {
+  background: #f8f8f8;
+  border-color: #c8c8c8;
+}
+.zh { display: inline; }
+.en { display: none; }
+html[data-lang="en"] .zh { display: none; }
+html[data-lang="en"] .en { display: inline; }
+@media (max-width: 900px) {
+  .app-container {
+    grid-template-columns: 1fr;
+    padding: 24px 18px;
+    gap: 32px;
+  }
+  .chapter-nav {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .portrait {
+    width: 140px;
+    margin: 0 auto;
+  }
+  .hero-content h1 {
+    font-size: 32px;
+    text-align: center;
+  }
+  .hero-content .kicker {
+    text-align: center;
+  }
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .gantt-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .people-grid {
+    grid-template-columns: 1fr;
+  }
+  .bar-item {
+    grid-template-columns: 80px 1fr 60px;
+    gap: 10px;
+  }
+  .year-picker {
+    grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+  }
+  .network-svg {
+    height: 500px;
+  }
+}
+</style>
+</head>
+<body>
+<header class="app-header">
+  <div class="header-row">
+    <a class="brand" href="../">People Atlas</a>
+    <p class="crumb"><span class="zh">沃伦·巴菲特</span><span class="en">Warren Buffett</span></p>
+    <div class="lang-toggle">
+      <button id="lang-zh" aria-pressed="true">中文</button>
+      <button id="lang-en" aria-pressed="false">EN</button>
+    </div>
+    <a class="github-link" href="https://github.com/yangwenmai/people-atlas">GitHub</a>
+  </div>
+</header>
+
+<div class="app-container">
+  <nav class="chapter-nav" id="chapter-nav">
+    <button data-section="timeline"><span class="zh">人生履历</span><span class="en">Timeline</span></button>
+    <button data-section="investments"><span class="zh">逐笔投资</span><span class="en">Investments</span></button>
+    <button data-section="letters"><span class="zh">股东信</span><span class="en">Letters</span></button>
+    <button data-section="people"><span class="zh">人物</span><span class="en">People</span></button>
+    <button data-section="network"><span class="zh">关系网</span><span class="en">Network</span></button>
+    <button data-section="talks"><span class="zh">访谈与大会</span><span class="en">Talks</span></button>
+    <button data-section="lunches"><span class="zh">慈善午餐</span><span class="en">Lunches</span></button>
+  </nav>
+
+  <main id="main-content">
+    <div class="hero">
+      <img class="portrait" src="./warren-buffett/assets/portraits/warren-buffett-2015-selectusa-cropped.jpg" alt="Warren Buffett">
+      <div class="hero-content">
+        <p class="kicker"><span class="zh">沃伦·巴菲特与伯克希尔</span><span class="en">Warren Buffett & Berkshire Hathaway</span></p>
+        <h1><span class="zh">沃伦·巴菲特</span><span class="en">Warren Buffett</span></h1>
+        <div class="stats" id="stats-container"></div>
+        <div class="lede">
+          <p><span class="zh">沃伦·巴菲特 1930 年 8 月 30 日生于内布拉斯加州奥马哈，2026 年 12 月 1 日去世，享年 96 岁。1965 年，他的合伙基金取得伯克希尔控制权；1967 年买入 National Indemnity 后，保险成为日后底座。</span><span class="en">Warren Buffett was born in Omaha, Nebraska on August 30, 1930, and passed away on December 1, 2026, at age 96. In 1965, his partnership fund took control of Berkshire; in 1967, after acquiring National Indemnity, insurance became the future foundation.</span></p>
+        </div>
+      </div>
+    </div>
+
+    <section class="section" id="timeline">
+      <h2><span class="zh">人生履历时间线</span><span class="en">Life Timeline</span></h2>
+      <p class="section-note"><span class="zh">共 <span id="timeline-count"></span> 条</span><span class="en"><span id="timeline-count-en"></span> entries</span></p>
+      <div class="timeline-band" id="timeline-band"></div>
+      <div class="toolbar">
+        <div class="filters" id="timeline-filters"></div>
+      </div>
+      <div class="events" id="events-container"></div>
+    </section>
+
+    <section class="section" id="investments">
+      <h2><span class="zh">逐笔投资档案</span><span class="en">Investment Portfolio</span></h2>
+      <p class="section-note"><span class="zh">共 <span id="inv-count"></span> 份</span><span class="en"><span id="inv-count-en"></span> files</span></p>
+      <div class="toolbar">
+        <div class="filters" id="investment-filters"></div>
+      </div>
+      <div class="gantt-chart" id="investments-gantt"></div>
+    </section>
+
+    <section class="section" id="letters">
+      <h2><span class="zh">年度股东信</span><span class="en">Annual Letters</span></h2>
+      <p class="section-note"><span class="zh">共 <span id="letters-count"></span> 封</span><span class="en"><span id="letters-count-en"></span> letters</span></p>
+      <div class="year-picker" id="year-picker"></div>
+      <div class="quote-cards" id="quote-cards"></div>
+    </section>
+
+    <section class="section" id="people">
+      <h2><span class="zh">人物关系</span><span class="en">People</span></h2>
+      <p class="section-note"><span class="zh">共 <span id="people-count"></span> 位</span><span class="en"><span id="people-count-en"></span> people</span></p>
+      <div class="people-grid" id="people-grid"></div>
+    </section>
+
+    <section class="section" id="network">
+      <h2><span class="zh">机构关系网</span><span class="en">Network Graph</span></h2>
+      <p class="section-note"><span class="zh">节点 <span id="nodes-count"></span>，关系 <span id="edges-count"></span></span><span class="en"><span id="nodes-count-en"></span> nodes, <span id="edges-count-en"></span> ties</span></p>
+      <div class="toolbar">
+        <div class="filters" id="network-filters"></div>
+      </div>
+      <div class="network-container">
+        <svg class="network-svg" id="network-svg"></svg>
+      </div>
+    </section>
+
+    <section class="section" id="talks">
+      <h2><span class="zh">访谈与大会视频</span><span class="en">Talks & Meetings</span></h2>
+      <p class="section-note"><span class="zh">共 <span id="talks-count"></span> 场</span><span class="en"><span id="talks-count-en"></span> talks</span></p>
+      <div class="toolbar">
+        <div class="filters" id="talks-filters"></div>
+      </div>
+      <div class="talks-table">
+        <table id="talks-table">
+          <thead>
+            <tr>
+              <th><span class="zh">日期</span><span class="en">Date</span></th>
+              <th><span class="zh">场合</span><span class="en">Venue</span></th>
+              <th><span class="zh">类型</span><span class="en">Type</span></th>
+            </tr>
+          </thead>
+          <tbody id="talks-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="lunches">
+      <h2><span class="zh">慈善午餐</span><span class="en">Charity Lunches</span></h2>
+      <p class="section-note"><span class="zh">共 <span id="lunches-count"></span> 场，合计 $<span id="lunches-total"></span></span><span class="en"><span id="lunches-count-en"></span> auctions, total $<span id="lunches-total-en"></span></span></p>
+      <div class="toolbar">
+        <div class="filters" id="lunch-filters">
+          <button id="lunch-linear" aria-pressed="true"><span class="zh">线性</span><span class="en">Linear</span></button>
+          <button id="lunch-log" aria-pressed="false"><span class="zh">对数</span><span class="en">Log</span></button>
+        </div>
+      </div>
+      <div class="bars-chart" id="lunches-bars"></div>
+    </section>
+  </main>
+</div>
+
+<script>
+// Data will be injected here
+const DATA = __DATA_PLACEHOLDER__;
+
+// Era colors (matching canvas VIVID palette)
+const COLORS = ["#FF6A13", "#FF2D78", "#7B4DFF", "#1E7BFF", "#00B8A9", "#FFB400"];
+const ERAS = [
+  { name: "少年与求学", en: "Youth and schooling", span: "1930–1955", from: 1930, to: 1956 },
+  { name: "合伙基金时代", en: "The partnership years", span: "1956–1969", from: 1956, to: 1970 },
+  { name: "伯克希尔成形", en: "Berkshire takes shape", span: "1970–1989", from: 1970, to: 1990 },
+  { name: "扩张与危机", en: "Expansion and crisis", span: "1990–2007", from: 1990, to: 2008 },
+  { name: "巨头与传承", en: "Scale and succession", span: "2008–2022", from: 2008, to: 2023 },
+  { name: "告别与交接", en: "Farewell and handover", span: "2023–2026", from: 2023, to: 2027 }
+];
+
+// Language toggle
+const langButtons = { zh: document.getElementById('lang-zh'), en: document.getElementById('lang-en') };
+function setLang(lang) {
+  document.documentElement.setAttribute('data-lang', lang);
+  document.documentElement.lang = lang === 'en' ? 'en' : 'zh-Hans';
+  langButtons.zh.setAttribute('aria-pressed', lang === 'zh');
+  langButtons.en.setAttribute('aria-pressed', lang === 'en');
+  localStorage.setItem('atlas-lang', lang);
+}
+langButtons.zh.addEventListener('click', () => setLang('zh'));
+langButtons.en.addEventListener('click', () => setLang('en'));
+
+const stored = localStorage.getItem('atlas-lang');
+if (stored === 'en') setLang('en');
+
+// Chapter navigation
+document.getElementById('chapter-nav').addEventListener('click', (e) => {
+  if (e.target.dataset.section) {
+    document.getElementById(e.target.dataset.section).scrollIntoView({ behavior: 'smooth' });
+  }
+});
+
+// Find era for a year
+function getEra(year) {
+  return ERAS.findIndex(e => year >= e.from && year < e.to);
+}
+
+// Render stats
+function renderStats() {
+  const stats = DATA.stats;
+  document.getElementById('timeline-count').textContent = stats.timeline;
+  document.getElementById('timeline-count-en').textContent = stats.timeline;
+  document.getElementById('inv-count').textContent = stats.investments;
+  document.getElementById('inv-count-en').textContent = stats.investments;
+  document.getElementById('letters-count').textContent = stats.letters;
+  document.getElementById('letters-count-en').textContent = stats.letters;
+  document.getElementById('people-count').textContent = stats.people;
+  document.getElementById('people-count-en').textContent = stats.people;
+  document.getElementById('nodes-count').textContent = stats.nodes;
+  document.getElementById('nodes-count-en').textContent = stats.nodes;
+  document.getElementById('edges-count').textContent = stats.edges;
+  document.getElementById('edges-count-en').textContent = stats.edges;
+  document.getElementById('talks-count').textContent = stats.talks;
+  document.getElementById('talks-count-en').textContent = stats.talks;
+  document.getElementById('lunches-count').textContent = stats.lunches;
+  document.getElementById('lunches-count-en').textContent = stats.lunches;
+  document.getElementById('lunches-total').textContent = DATA.lunches.total.toLocaleString();
+  document.getElementById('lunches-total-en').textContent = DATA.lunches.total.toLocaleString();
+  
+  const container = document.getElementById('stats-container');
+  const items = [
+    { n: stats.age, u: '岁', ue: 'years', l: '享年', le: 'Age' },
+    { n: stats.timeline, u: '条', ue: '', l: '人生履历', le: 'Timeline' },
+    { n: stats.investments, u: '份', ue: '', l: '逐笔投资', le: 'Investments' },
+    { n: stats.letters, u: '封', ue: '', l: '股东信', le: 'Letters' },
+    { n: stats.people, u: '位', ue: '', l: '人物', le: 'People' },
+    { n: `${stats.nodes}`, u: '个', ue: '', l: `节点·${stats.edges}边`, le: `Nodes·${stats.edges}` },
+    { n: stats.talks, u: '场', ue: '', l: '访谈与大会', le: 'Talks' },
+    { n: stats.lunches, u: '场', ue: '', l: '慈善午餐', le: 'Lunches' }
+  ];
+  container.innerHTML = items.map((s, i) => `
+    <div class="stat" style="--stat-color: ${COLORS[i % COLORS.length]}">
+      <div class="stat-n">${s.n}<span class="zh">${s.u}</span><span class="en">${s.ue}</span></div>
+      <div class="stat-l"><span class="zh">${s.l}</span><span class="en">${s.le}</span></div>
+    </div>
+  `).join('');
+}
+
+// Render timeline
+let currentEra = 'all';
+function renderTimeline() {
+  const band = document.getElementById('timeline-band');
+  band.innerHTML = ERAS.map((e, i) => `
+    <div class="era" style="background: ${COLORS[i]}" data-era="${i}">
+      <span class="zh">${e.name}</span>
+      <span class="en">${e.en}</span>
+    </div>
+  `).join('');
+  
+  band.addEventListener('click', (e) => {
+    const eraEl = e.target.closest('.era');
+    if (eraEl) filterTimeline(eraEl.dataset.era);
+  });
+  
+  const filters = document.getElementById('timeline-filters');
+  filters.innerHTML = `
+    <button data-era="all" aria-pressed="true"><span class="zh">全部</span><span class="en">All</span> ${DATA.timeline.count}</button>
+    ${ERAS.map((e, i) => {
+      const count = DATA.timeline.events.filter(ev => getEra(ev.year) === i).length;
+      return `<button data-era="${i}" aria-pressed="false">${e.span.split('–')[0]}<span class="zh">年代</span><span class="en">s</span> ${count}</button>`;
+    }).join('')}
+  `;
+  
+  filters.addEventListener('click', (e) => {
+    if (e.target.dataset.era !== undefined) filterTimeline(e.target.dataset.era);
+  });
+  
+  const container = document.getElementById('events-container');
+  container.innerHTML = DATA.timeline.events.map((e, i) => {
+    const eraIdx = getEra(e.year);
+    return `
+      <div class="event" data-era="${eraIdx}" style="--era-color: ${COLORS[eraIdx % COLORS.length]}">
+        <div class="event-date">${e.date}</div>
+        <h3><span class="zh">${e.title}</span>${e.titleEn ? `<span class="en">${e.titleEn}</span>` : ''}</h3>
+        ${e.note ? `<div class="event-note zh">${e.note}</div>` : ''}
+        ${e.noteEn ? `<div class="event-note en">${e.noteEn}</div>` : ''}
+      </div>
+    `;
+  }).join('');
+}
+
+function filterTimeline(era) {
+  currentEra = era;
+  const buttons = document.querySelectorAll('#timeline-filters button');
+  buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.era === era));
+  
+  const events = document.querySelectorAll('.event[data-era]');
+  events.forEach(e => {
+    if (era === 'all' || e.dataset.era === era) {
+      e.removeAttribute('data-hidden');
+    } else {
+      e.setAttribute('data-hidden', 'true');
+    }
+  });
+}
+
+// Render investments gantt
+function renderInvestments() {
+  const container = document.getElementById('investments-gantt');
+  const statuses = [...new Set(DATA.investments.investments.map(i => i.status))].filter(Boolean);
+  
+  const filters = document.getElementById('investment-filters');
+  filters.innerHTML = `
+    <button data-status="all" aria-pressed="true"><span class="zh">全部</span><span class="en">All</span></button>
+    ${statuses.map(s => `<button data-status="${s}" aria-pressed="false">${s}</button>`).join('')}
+  `;
+  
+  filters.addEventListener('click', (e) => {
+    if (e.target.dataset.status !== undefined) {
+      const status = e.target.dataset.status;
+      filters.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.status === status));
+      container.querySelectorAll('.gantt-row').forEach(r => {
+        if (status === 'all' || r.dataset.status === status) {
+          r.style.display = '';
+        } else {
+          r.style.display = 'none';
+        }
+      });
+    }
+  });
+  
+  container.innerHTML = DATA.investments.investments.map((inv, i) => {
+    const start = inv.startYear || 1960;
+    const end = inv.endYear || 2026;
+    const left = ((start - 1960) / 66) * 100;
+    const width = ((end - start) / 66) * 100;
+    return `
+      <div class="gantt-row" data-status="${inv.status}">
+        <div class="gantt-label"><span class="zh">${inv.name}</span><span class="en">${inv.nameEn}</span></div>
+        <div class="gantt-bar-container">
+          <div class="gantt-bar" style="left: ${left}%; width: ${width}%; --bar-color: ${COLORS[i % COLORS.length]}"></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// Render letters with year picker
+let currentYear = null;
+function renderLetters() {
+  const picker = document.getElementById('year-picker');
+  const years = DATA.letters.letters.map(l => l.year).sort((a, b) => a - b);
+  
+  picker.innerHTML = years.map((y, i) => {
+    const eraIdx = getEra(y);
+    return `<button class="year-btn" data-year="${y}" style="--year-color: ${COLORS[eraIdx % COLORS.length]}">${y}</button>`;
+  }).join('');
+  
+  picker.addEventListener('click', (e) => {
+    if (e.target.dataset.year) {
+      selectYear(parseInt(e.target.dataset.year));
+    }
+  });
+  
+  // Select first year with quotes
+  const firstWithQuotes = DATA.letters.letters.find(l => l.quotes && l.quotes.length > 0);
+  if (firstWithQuotes) selectYear(firstWithQuotes.year);
+}
+
+function selectYear(year) {
+  currentYear = year;
+  document.querySelectorAll('.year-btn').forEach(b => {
+    b.setAttribute('aria-pressed', b.dataset.year == year);
+  });
+  
+  const letter = DATA.letters.letters.find(l => l.year === year);
+  const container = document.getElementById('quote-cards');
+  
+  if (!letter || !letter.quotes || letter.quotes.length === 0) {
+    container.innerHTML = `<p class="section-note"><span class="zh">该年度摘句待补充</span><span class="en">Quotes for this year to be added</span></p>`;
+    return;
+  }
+  
+  const eraIdx = getEra(year);
+  container.innerHTML = letter.quotes.map(q => `
+    <div class="quote-card" style="--quote-color: ${COLORS[eraIdx % COLORS.length]}">
+      <div class="quote-en">"${q.en}"</div>
+      <div class="quote-zh"><span class="zh">译文：${q.zh}</span></div>
+    </div>
+  `).join('');
+}
+
+// Render people
+function renderPeople() {
+  const container = document.getElementById('people-grid');
+  
+  container.innerHTML = DATA.people.people.map((p, i) => `
+    <div class="person-card" style="--card-color: ${COLORS[p.group % COLORS.length]}">
+      <h3><span class="zh">${p.name}</span><span class="en">${p.nameEn}</span></h3>
+      <p class="relation"><span class="zh">${p.relation}</span><span class="en">${p.relationEn || p.relation}</span></p>
+    </div>
+  `).join('');
+}
+
+// Render network ring graph
+function renderNetwork() {
+  const svg = document.getElementById('network-svg');
+  const width = svg.clientWidth || 1000;
+  const height = 700;
+  const centerX = width / 2;
+  const centerY = height / 2;
+  const radius = Math.min(width, height) * 0.35;
+  
+  const nodes = DATA.network.nodes;
+  const edges = DATA.network.edges;
+  
+  // Group by type
+  const types = [...new Set(nodes.map(n => n.type))];
+  const nodesByType = types.map(t => nodes.filter(n => n.type === t));
+  
+  // Position nodes in a ring
+  const positions = [];
+  let startAngle = 0;
+  
+  nodesByType.forEach((group, groupIdx) => {
+    const groupSize = group.length;
+    const arcSize = (Math.PI * 2) / nodes.length * groupSize;
+    
+    group.forEach((node, i) => {
+      const angle = startAngle + (i / groupSize) * arcSize;
+      positions.push({
+        id: node.id,
+        x: centerX + radius * Math.cos(angle),
+        y: centerY + radius * Math.sin(angle),
+        type: node.type,
+        name: node.name,
+        groupIdx
+      });
+    });
+    
+    startAngle += arcSize;
+  });
+  
+  const posMap = new Map(positions.map(p => [p.id, p]));
+  
+  // Render edges
+  let edgesSvg = edges.map(edge => {
+    const from = posMap.get(nodes[edge[0]].id);
+    const to = posMap.get(nodes[edge[1]].id);
+    if (!from || !to) return '';
+    return `<line class="edge-line" x1="${from.x}" y1="${from.y}" x2="${to.x}" y2="${to.y}" stroke="#ddd" stroke-width="1" opacity="0.3"/>`;
+  }).join('');
+  
+  // Render nodes
+  let nodesSvg = positions.map(p => {
+    const color = COLORS[p.groupIdx % COLORS.length];
+    return `
+      <g class="node-group" data-node-id="${p.id}">
+        <circle class="node-circle" cx="${p.x}" cy="${p.y}" r="6" fill="${color}" stroke="#fff" stroke-width="2"/>
+        <title>${p.name}</title>
+      </g>
+    `;
+  }).join('');
+  
+  svg.innerHTML = `${edgesSvg}${nodesSvg}`;
+  
+  // Add type filters
+  const filters = document.getElementById('network-filters');
+  filters.innerHTML = `
+    <button data-type="all" aria-pressed="true"><span class="zh">全部</span><span class="en">All</span> ${nodes.length}</button>
+    ${types.map((t, i) => {
+      const count = nodes.filter(n => n.type === t).length;
+      return `<button data-type="${t}" aria-pressed="false">${t} ${count}</button>`;
+    }).join('')}
+  `;
+}
+
+// Render talks table
+function renderTalks() {
+  const tbody = document.getElementById('talks-tbody');
+  const talks = DATA.talks.talks.sort((a, b) => a.date.localeCompare(b.date));
+  
+  tbody.innerHTML = talks.map(t => `
+    <tr>
+      <td>${t.date}</td>
+      <td>${t.title}</td>
+      <td>${t.type}</td>
+    </tr>
+  `).join('');
+  
+  // Add type filters
+  const types = [...new Set(talks.map(t => t.type))];
+  const filters = document.getElementById('talks-filters');
+  filters.innerHTML = `
+    <button data-type="all" aria-pressed="true"><span class="zh">全部</span><span class="en">All</span> ${talks.length}</button>
+    ${types.map(t => `<button data-type="${t}" aria-pressed="false">${t}</button>`).join('')}
+  `;
+  
+  filters.addEventListener('click', (e) => {
+    if (e.target.dataset.type) {
+      const type = e.target.dataset.type;
+      filters.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.type === type));
+      tbody.querySelectorAll('tr').forEach((row, i) => {
+        if (type === 'all' || talks[i].type === type) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    }
+  });
+}
+
+// Render lunches
+let lunchScale = 'linear';
+function renderLunches() {
+  const container = document.getElementById('lunches-bars');
+  const data = DATA.lunches.lunches.sort((a, b) => a.year - b.year);
+  const max = Math.max(...data.map(l => l.amount));
+  
+  function getWidth(amount) {
+    if (lunchScale === 'log') {
+      return (Math.log10(amount + 1) / Math.log10(max + 1)) * 100;
+    }
+    return (amount / max) * 100;
+  }
+  
+  container.innerHTML = data.map((l, i) => {
+    const width = getWidth(l.amount);
+    return `
+      <div class="bar-item">
+        <div class="bar-label">${l.year}</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width: ${width}%; --bar-color: ${COLORS[i % COLORS.length]}"></div>
+        </div>
+        <div class="bar-value">$${(l.amount / 1000000).toFixed(1)}M</div>
+      </div>
+    `;
+  }).join('');
+  
+  const linearBtn = document.getElementById('lunch-linear');
+  const logBtn = document.getElementById('lunch-log');
+  
+  linearBtn.addEventListener('click', () => {
+    lunchScale = 'linear';
+    linearBtn.setAttribute('aria-pressed', 'true');
+    logBtn.setAttribute('aria-pressed', 'false');
+    renderLunches();
+  });
+  
+  logBtn.addEventListener('click', () => {
+    lunchScale = 'log';
+    linearBtn.setAttribute('aria-pressed', 'false');
+    logBtn.setAttribute('aria-pressed', 'true');
+    renderLunches();
+  });
+}
+
+// Initialize
+renderStats();
+renderTimeline();
+renderInvestments();
+renderLetters();
+renderPeople();
+renderNetwork();
+renderTalks();
+renderLunches();
+</script>
+</body>
+</html>

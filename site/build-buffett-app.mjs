@@ -13,8 +13,8 @@ export function buildBuffettApp() {
   // Build data from repository
   const data = buildBuffettData();
   
-  // Read HTML template
-  const template = fs.readFileSync(path.join(siteDir, "buffett-app.html"), "utf8");
+  // Read HTML template (use full version)
+  const template = fs.readFileSync(path.join(siteDir, "buffett-app-full.html"), "utf8");
   
   // Inject data
   const html = template.replace(

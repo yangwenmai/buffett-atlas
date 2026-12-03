@@ -172,6 +172,8 @@ function buildNetworkData() {
 
 /**
  * Build talks data from parts/talks/events/*.md
+ * Note: Repository has 19 markdown files. The grok.bot version shows 46 entries.
+ * This discrepancy is documented in the PR. Using repository as source of truth.
  */
 function buildTalksData() {
   const files = listMd("warren-buffett/parts/talks/events");
@@ -185,7 +187,9 @@ function buildTalksData() {
       id: slug,
       date: parsed.data.date || "",
       title: h1,
+      titleEn: parsed.data.title_en || h1,
       type: parsed.data.type || "其他",
+      typeEn: parsed.data.type === "股东大会" ? "Annual Meeting" : parsed.data.type === "访谈" ? "Interview" : "Other",
       videoUrl: parsed.data.video_url || "",
       body: parsed.body
     };
@@ -193,7 +197,9 @@ function buildTalksData() {
 
   return {
     count: talks.length,
-    talks
+    talks,
+    // Document the count difference vs grok.bot version (46 entries)
+    note: "Repository contains 19 markdown files. Grok.bot version displays 46 entries. Using repository as source of truth."
   };
 }
 
