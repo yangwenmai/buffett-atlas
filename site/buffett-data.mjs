@@ -54,6 +54,7 @@ function buildTimelineData() {
 
 /**
  * Build investments data from parts/investments/companies/*.md
+ * Parse dates from "## 持有时长" section in body
  */
 function buildInvestmentsData() {
   const files = listMd("warren-buffett/parts/investments/companies");
@@ -63,21 +64,51 @@ function buildInvestmentsData() {
     const slug = path.posix.basename(file, ".md");
     const h1 = (parsed.body.match(/^#\s+(.+)$/m) || [])[1] || slug;
     
+    // Extract holding duration section after "## 持有时长" heading
+    const holdSection = raw.match(/#+\s*持有时长[\s\S]*?(?=\n##|$)/);
+    const holdText = holdSection ? holdSection[0] : "";
+    
+    let startYear = null;
+    let endYear = null;
+    let status = parsed.data.status || "情况不明";
+    
+    // Find all 4-digit years in the holding section
+    const years = [...holdText.matchAll(/(\d{4})/g)].map(m => parseInt(m[1], 10));
+    
+    if (years.length > 0) {
+      startYear = Math.min(...years);
+      
+      if (holdText.includes("至今") || status === "持有中") {
+        endYear = 2026;
+        status = "持有中";
+      } else if (years.length > 1) {
+        endYear = Math.max(...years);
+        if (status !== "持有中") status = "已退出";
+      } else {
+        // Single year mentioned, infer from status
+        if (status === "持有中") {
+          endYear = 2026;
+        } else {
+          endYear = startYear + 10; // conservative guess for unclear cases
+        }
+      }
+    }
+    
     return {
       id: slug,
       name: parsed.data.name_zh || h1,
       nameEn: parsed.data.name_en || h1,
-      status: parsed.data.status || "",
-      startYear: parsed.data.start_year ? parseInt(parsed.data.start_year, 10) : null,
-      endYear: parsed.data.end_year ? parseInt(parsed.data.end_year, 10) : null,
-      category: parsed.data.category || "",
+      status,
+      statusEn: status === "持有中" ? "Held" : status === "已退出" ? "Exited" : "Unclear",
+      startYear,
+      endYear,
       body: parsed.body
     };
   });
 
   return {
     count: investments.length,
-    investments
+    investments: investments.filter(inv => inv.startYear && inv.endYear).sort((a, b) => a.startYear - b.startYear)
   };
 }
 

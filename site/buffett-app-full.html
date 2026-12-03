@@ -1021,6 +1021,19 @@ function renderInvestments() {
   container.innerHTML = DATA.investments.investments.map((inv, i) => {
     const start = inv.startYear;
     const end = inv.endYear;
+    
+    // Skip rows with invalid years
+    if (!start || !end || !isFinite(start) || !isFinite(end)) {
+      return `
+        <div class="gantt-row" data-status="${inv.status}">
+          <div class="gantt-label"><span class="zh">${inv.name}</span><span class="en">${inv.nameEn}</span></div>
+          <div class="gantt-bar-container">
+            <div class="gantt-bar" style="left: 0%; width: 100%; opacity: 0.2; --bar-color: #ccc"></div>
+          </div>
+        </div>
+      `;
+    }
+    
     const left = ((start - 1960) / 66) * 100;
     const width = Math.max(((end - start) / 66) * 100, 1); // min 1% width
     
@@ -1163,10 +1176,10 @@ function renderNetwork() {
   
   const posMap = new Map(positions.map(p => [p.id, p]));
   
-  // Render edges
+  // Render edges (edges are objects with {from, to, relation})
   let edgesSvg = edges.map(edge => {
-    const from = posMap.get(nodes[edge[0]].id);
-    const to = posMap.get(nodes[edge[1]].id);
+    const from = posMap.get(edge.from);
+    const to = posMap.get(edge.to);
     if (!from || !to) return '';
     return `<line class="edge-line" x1="${from.x}" y1="${from.y}" x2="${to.x}" y2="${to.y}" stroke="#ddd" stroke-width="1" opacity="0.3"/>`;
   }).join('');
@@ -1304,16 +1317,17 @@ function renderCareerDots() {
   ).join('');
 }
 
-// Initialize
+// Initialize with error isolation
 renderStats();
 renderCareerDots();
 renderTimeline();
-renderInvestments();
-renderLetters();
-renderPeople();
-renderNetwork();
-renderTalks();
-renderLunches();
+
+try { renderInvestments(); } catch (e) { console.error('renderInvestments failed:', e); }
+try { renderLetters(); } catch (e) { console.error('renderLetters failed:', e); }
+try { renderPeople(); } catch (e) { console.error('renderPeople failed:', e); }
+try { renderNetwork(); } catch (e) { console.error('renderNetwork failed:', e); }
+try { renderTalks(); } catch (e) { console.error('renderTalks failed:', e); }
+try { renderLunches(); } catch (e) { console.error('renderLunches failed:', e); }
 </script>
 </body>
 </html>
