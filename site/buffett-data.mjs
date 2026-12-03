@@ -130,10 +130,38 @@ function extractQuotes(body) {
 
 /**
  * Build people data from parts/people/profiles/*.md
- * Group people by role type (inferred from role field)
+ * Group people by role type (inferred from role field with explicit mappings)
  */
 function buildPeopleData() {
   const files = listMd("warren-buffett/parts/people/profiles");
+  
+  // Explicit group mappings by slug
+  const groupMap = {
+    "benjamin-graham": 0,
+    "charlie-munger": 0,
+    "walter-schloss": 0,
+    "bill-ruane": 0,
+    
+    "greg-abel": 1,
+    "ajit-jain": 1,
+    "ted-weschler": 1,
+    "todd-combs": 1,
+    "lou-simpson": 1,
+    
+    "thomas-murphy": 2,
+    "katharine-graham": 2,
+    "don-keough": 2,
+    "rose-blumkin": 2,
+    
+    "susan-t-buffett": 3,
+    "howard-g-buffett": 3,
+    "bill-gates": 3,
+    "carol-loomis": 3,
+    "walter-scott-jr": 3,
+    "joe-rosenfield": 3,
+    "david-s-gottesman": 3
+  };
+  
   const people = files.map((file) => {
     const raw = read(file);
     const parsed = parseFrontMatter(raw);
@@ -141,11 +169,15 @@ function buildPeopleData() {
     const h1 = (parsed.body.match(/^#\s+(.+)$/m) || [])[1] || slug;
     
     const role = parsed.data.role || "";
-    // Infer group from role keywords
-    let group = 3; // default: friends/family
-    if (role.includes("老师") || role.includes("合伙")) group = 0;
-    else if (role.includes("副主席") || role.includes("经理") || role.includes("投资")) group = 1;
-    else if (role.includes("企业家") || role.includes("创始")) group = 2;
+    
+    // Use explicit mapping first, then infer from role keywords
+    let group = groupMap[slug];
+    if (group === undefined) {
+      group = 3; // default: friends/family
+      if (role.includes("老师") || role.includes("合伙人") && !role.includes("首席")) group = 0;
+      else if (role.includes("副主席") || role.includes("首席") || role.includes("经理") || role.includes("投资")) group = 1;
+      else if (role.includes("企业家") || role.includes("创始") || role.includes("CEO") && slug !== "greg-abel") group = 2;
+    }
     
     return {
       id: slug,
@@ -224,37 +256,40 @@ function buildTalksData() {
 /**
  * Build lunches data from parts/lunches/auctions/*.md
  * Data is in markdown list format, not front matter
+ * Note: 2026-seat-at-the-table is excluded (separate event, not part of the original 21-dinner series)
  */
 function buildLunchesData() {
   const files = listMd("warren-buffett/parts/lunches/auctions");
-  const lunches = files.map((file) => {
-    const raw = read(file);
-    const parsed = parseFrontMatter(raw);
-    const filename = path.posix.basename(file, ".md");
-    
-    // Extract year from filename (handle both "2019" and "2026-seat-at-the-table")
-    const yearMatch = filename.match(/^(\d{4})/);
-    const year = yearMatch ? parseInt(yearMatch[1], 10) : 0;
-    
-    // Parse amount from markdown list (e.g., "- 得标价（美元）：4,567,888")
-    const amountMatch = raw.match(/得标价[^：]*：[^\d]*([\d,]+)/);
-    const amount = amountMatch ? parseInt(amountMatch[1].replace(/,/g, ""), 10) : 0;
-    
-    // Parse winner from markdown list
-    const winnerMatch = raw.match(/得主[^：]*：([^\n]+)/);
-    const winner = winnerMatch ? winnerMatch[1].trim() : "";
-    
-    return {
-      year,
-      amount,
-      winner,
-      body: parsed.body
-    };
-  });
+  const lunches = files
+    .filter(file => !file.includes("2026-seat-at-the-table")) // Exclude 2026 separate event
+    .map((file) => {
+      const raw = read(file);
+      const parsed = parseFrontMatter(raw);
+      const filename = path.posix.basename(file, ".md");
+      
+      // Extract year from filename
+      const yearMatch = filename.match(/^(\d{4})/);
+      const year = yearMatch ? parseInt(yearMatch[1], 10) : 0;
+      
+      // Parse amount from markdown list (e.g., "- 得标价（美元）：4,567,888")
+      const amountMatch = raw.match(/得标价[^：]*：[^\d]*([\d,]+)/);
+      const amount = amountMatch ? parseInt(amountMatch[1].replace(/,/g, ""), 10) : 0;
+      
+      // Parse winner from markdown list
+      const winnerMatch = raw.match(/得主[^：]*：([^\n]+)/);
+      const winner = winnerMatch ? winnerMatch[1].trim() : "";
+      
+      return {
+        year,
+        amount,
+        winner,
+        body: parsed.body
+      };
+    });
 
   return {
     count: lunches.length,
-    lunches: lunches.filter(l => l.year > 0),
+    lunches: lunches.filter(l => l.year > 0 && l.amount > 0),
     total: lunches.reduce((sum, l) => sum + l.amount, 0)
   };
 }

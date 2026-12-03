@@ -1233,6 +1233,8 @@ function renderTalks() {
 
 // Render lunches
 let lunchScale = 'linear';
+let lunchButtonsBound = false;
+
 function renderLunches() {
   const container = document.getElementById('lunches-bars');
   const data = DATA.lunches.lunches.sort((a, b) => a.year - b.year);
@@ -1258,22 +1260,26 @@ function renderLunches() {
     `;
   }).join('');
   
-  const linearBtn = document.getElementById('lunch-linear');
-  const logBtn = document.getElementById('lunch-log');
-  
-  linearBtn.addEventListener('click', () => {
-    lunchScale = 'linear';
-    linearBtn.setAttribute('aria-pressed', 'true');
-    logBtn.setAttribute('aria-pressed', 'false');
-    renderLunches();
-  });
-  
-  logBtn.addEventListener('click', () => {
-    lunchScale = 'log';
-    linearBtn.setAttribute('aria-pressed', 'false');
-    logBtn.setAttribute('aria-pressed', 'true');
-    renderLunches();
-  });
+  if (!lunchButtonsBound) {
+    const linearBtn = document.getElementById('lunch-linear');
+    const logBtn = document.getElementById('lunch-log');
+    
+    linearBtn.addEventListener('click', () => {
+      lunchScale = 'linear';
+      linearBtn.setAttribute('aria-pressed', 'true');
+      logBtn.setAttribute('aria-pressed', 'false');
+      renderLunches();
+    });
+    
+    logBtn.addEventListener('click', () => {
+      lunchScale = 'log';
+      linearBtn.setAttribute('aria-pressed', 'false');
+      logBtn.setAttribute('aria-pressed', 'true');
+      renderLunches();
+    });
+    
+    lunchButtonsBound = true;
+  }
 }
 
 // Render career dots
