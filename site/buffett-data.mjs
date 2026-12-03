@@ -243,45 +243,67 @@ function buildNetworkData() {
 }
 
 /**
- * Build talks data from parts/talks/events/*.md
- * Note: Repository has 19 markdown files. The grok.bot version shows 46 entries.
- * This discrepancy is documented in the PR. Using repository as source of truth.
- * Data is in markdown list format, not front matter.
+ * Build talks data from parts/talks/INDEX.md tables
+ * Includes: 伯克希尔年度股东大会 + 已整理的访谈 + 已核实但未写专文的访谈
+ * Excludes: 尚未核实视频链接 section
  */
 function buildTalksData() {
-  const files = listMd("warren-buffett/parts/talks/events");
-  const talks = files.map((file) => {
-    const raw = read(file);
-    const parsed = parseFrontMatter(raw);
-    const slug = path.posix.basename(file, ".md");
-    const h1 = (parsed.body.match(/^#\s+(.+)$/m) || [])[1] || slug;
+  const indexRaw = read("warren-buffett/parts/talks/INDEX.md");
+  const eventFiles = listMd("warren-buffett/parts/talks/events");
+  const eventSlugs = new Set(eventFiles.map(f => path.posix.basename(f, ".md")));
+  
+  const talks = [];
+  
+  // Parse markdown tables from INDEX.md
+  // Look for sections: 伯克希尔年度股东大会, 已整理的访谈, 已核到一手出处
+  const sections = [
+    { heading: "伯克希尔年度股东大会", type: "股东大会" },
+    { heading: "已整理的访谈", type: "访谈" },
+    { heading: "已核到一手出处、本轮未写专文的访谈", type: "访谈" }
+  ];
+  
+  for (const section of sections) {
+    // Find section and its table
+    const sectionMatch = indexRaw.match(new RegExp(`##\\s*${section.heading}[\\s\\S]*?\\n\\|[^\\n]+\\n\\|[-\\s:|]+\\n([\\s\\S]*?)(?=\\n##|\\n\\n##|$)`));
+    if (!sectionMatch) continue;
     
-    // Parse structured data from markdown lists
-    const dateMatch = raw.match(/日期[^：]*：([^\n]+)/);
-    const date = dateMatch ? dateMatch[1].trim() : slug.slice(0, 10);
+    const tableRows = sectionMatch[1].trim().split('\n').filter(line => line.startsWith('|'));
     
-    const venueMatch = raw.match(/场合[^：]*：([^\n]+)/);
-    const venue = venueMatch ? venueMatch[1].trim() : "";
-    
-    const typeMatch = raw.match(/类型[^：]*：([^\n]+)/);
-    const type = typeMatch ? typeMatch[1].trim() : "其他";
-    
-    return {
-      id: slug,
-      date,
-      title: h1,
-      venue,
-      type,
-      typeEn: type === "股东大会" ? "Annual Meeting" : type === "访谈" ? "Interview" : "Other",
-      body: parsed.body
-    };
-  });
-
+    for (const row of tableRows) {
+      const cells = row.split('|').map(c => c.trim()).filter(c => c);
+      if (cells.length < 3) continue;
+      
+      // Cells: 日期, 场合, 类型, 官方视频, 文字稿, 已有整理
+      const date = cells[0] ? cleanMarkdown(cells[0]) : "";
+      const venue = cells[1] ? cleanMarkdown(cells[1]) : "";
+      const hasNote = cells[5] ? cells[5].includes('✓') : false;
+      
+      // Create slug from date
+      const slug = date.replace(/[^0-9-]/g, '') || `talk-${talks.length}`;
+      
+      talks.push({
+        id: slug,
+        date,
+        venue,
+        type: section.type,
+        typeEn: section.type === "股东大会" ? "Annual Meeting" : "Interview",
+        hasNote,
+        hasEventFile: eventSlugs.has(slug)
+      });
+    }
+  }
+  
   return {
     count: talks.length,
     talks: talks.sort((a, b) => b.date.localeCompare(a.date)),
-    note: "Repository contains 19 markdown files. Grok.bot version displays 46 entries. Using repository as source of truth."
+    meetings: talks.filter(t => t.type === "股东大会").length,
+    interviews: talks.filter(t => t.type === "访谈").length
   };
+}
+
+function cleanMarkdown(text) {
+  // Remove markdown links: [text](url) → text
+  return text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').trim();
 }
 
 /**

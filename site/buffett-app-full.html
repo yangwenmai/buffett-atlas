@@ -385,6 +385,7 @@ body {
   background: #fff;
   border-radius: 6px;
   box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
+  overflow: hidden;
 }
 .gantt-bar {
   position: absolute;
@@ -924,7 +925,7 @@ function renderStats() {
     { n: stats.letters, u: '封', ue: '', l: `股东信·${stats.letters}封整理`, le: `Letters·${stats.letters} noted` },
     { n: stats.people, u: '位', ue: '', l: '人物档案', le: 'People' },
     { n: `${stats.nodes}`, u: '个', ue: '', l: `节点·${stats.edges}边`, le: `Nodes·${stats.edges}` },
-    { n: stats.talks, u: '场', ue: '', l: '访谈与大会', le: 'Talks' },
+    { n: stats.talks, u: '场', ue: '', l: `访谈与大会·${DATA.talks.meetings}场年会`, le: `Talks·${DATA.talks.meetings} meetings` },
     { n: stats.lunches, u: '场', ue: '', l: '慈善午餐', le: 'Lunches' }
   ];
   container.innerHTML = items.map((s, i) => `
@@ -999,9 +1000,14 @@ function renderInvestments() {
   const statuses = [...new Set(DATA.investments.investments.map(i => i.status))].filter(Boolean);
   
   const filters = document.getElementById('investment-filters');
+  const statusCounts = {};
+  DATA.investments.investments.forEach(inv => {
+    statusCounts[inv.status] = (statusCounts[inv.status] || 0) + 1;
+  });
+  
   filters.innerHTML = `
-    <button data-status="all" aria-pressed="true"><span class="zh">全部</span><span class="en">All</span></button>
-    ${statuses.map(s => `<button data-status="${s}" aria-pressed="false">${s}</button>`).join('')}
+    <button data-status="all" aria-pressed="true"><span class="zh">全部</span><span class="en">All</span> ${DATA.investments.investments.length}</button>
+    ${statuses.map(s => `<button data-status="${s}" aria-pressed="false">${s} ${statusCounts[s] || 0}</button>`).join('')}
   `;
   
   filters.addEventListener('click', (e) => {
@@ -1017,6 +1023,11 @@ function renderInvestments() {
       });
     }
   });
+  
+  // Find actual min year for axis
+  const minYear = Math.min(...DATA.investments.investments.map(inv => inv.startYear).filter(y => y && isFinite(y)));
+  const axisStart = Math.min(minYear, 1960);
+  const axisSpan = 2026 - axisStart;
   
   container.innerHTML = DATA.investments.investments.map((inv, i) => {
     const start = inv.startYear;
@@ -1034,8 +1045,8 @@ function renderInvestments() {
       `;
     }
     
-    const left = ((start - 1960) / 66) * 100;
-    const width = Math.max(((end - start) / 66) * 100, 1); // min 1% width
+    const left = Math.max(0, ((start - axisStart) / axisSpan) * 100);
+    const width = Math.min(100 - left, Math.max(((end - start) / axisSpan) * 100, 1));
     
     // Add visual distinction for status
     let barClass = 'gantt-bar';
@@ -1215,18 +1226,18 @@ function renderTalks() {
   
   tbody.innerHTML = talks.map(t => `
     <tr>
-      <td>${t.date}</td>
-      <td><span class="zh">${t.venue || t.title}</span><span class="en">${t.title}</span></td>
-      <td><span class="zh">${t.type}</span><span class="en">${t.typeEn}</span></td>
+      <td style="white-space: nowrap">${t.date}</td>
+      <td>${t.venue}</td>
+      <td style="white-space: nowrap"><span class="zh">${t.type}</span><span class="en">${t.typeEn}</span></td>
     </tr>
   `).join('');
   
-  // Add type filters
-  const types = [...new Set(talks.map(t => t.type))];
+  // Add type filters with counts
   const filters = document.getElementById('talks-filters');
   filters.innerHTML = `
     <button data-type="all" aria-pressed="true"><span class="zh">全部</span><span class="en">All</span> ${talks.length}</button>
-    ${types.map(t => `<button data-type="${t}" aria-pressed="false">${t}</button>`).join('')}
+    <button data-type="股东大会" aria-pressed="false"><span class="zh">股东大会</span><span class="en">Meetings</span> ${DATA.talks.meetings}</button>
+    <button data-type="访谈" aria-pressed="false"><span class="zh">访谈</span><span class="en">Interviews</span> ${DATA.talks.interviews}</button>
   `;
   
   filters.addEventListener('click', (e) => {
@@ -1262,13 +1273,18 @@ function renderLunches() {
   
   container.innerHTML = data.map((l, i) => {
     const width = getWidth(l.amount);
+    // Format amounts: <$1M as $XXK, else $X.XM
+    const formatted = l.amount < 1000000 
+      ? `$${Math.round(l.amount / 1000)}K`
+      : `$${(l.amount / 1000000).toFixed(1)}M`;
+    
     return `
       <div class="bar-item">
         <div class="bar-label">${l.year}</div>
         <div class="bar-track">
           <div class="bar-fill" style="width: ${width}%; --bar-color: ${COLORS[i % COLORS.length]}"></div>
         </div>
-        <div class="bar-value">$${(l.amount / 1000000).toFixed(1)}M</div>
+        <div class="bar-value">${formatted}</div>
       </div>
     `;
   }).join('');

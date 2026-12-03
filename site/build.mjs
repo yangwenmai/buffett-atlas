@@ -702,7 +702,7 @@ function main() {
   assert(buffett.letters === 29, `Buffett letters ${buffett.letters}`);
   assert(buffett.people === 20, `Buffett people ${buffett.people}`);
   assert(buffett.nodes === 151 && buffett.edges === 203, `Buffett network ${buffett.nodes}/${buffett.edges}`);
-  assert(buffett.talks === 19, `Buffett talks ${buffett.talks}`);
+  assert(buffett.talks >= 40, `Buffett talks ${buffett.talks} (should be 33 meetings + interviews from INDEX.md)`);
   assert(buffett.lunches === 21, `Buffett lunches ${buffett.lunches} (21 original Power of One series, excluding 2026 Seat at the Table)`);
   assert(homeHtml.includes('content="/people-atlas/"') || PRODUCTION_BASE !== "/people-atlas/", "production base missing");
   assert(homeHtml.includes("warren-buffett/") && homeHtml.includes("charles-munger/"), "home is missing a person");
