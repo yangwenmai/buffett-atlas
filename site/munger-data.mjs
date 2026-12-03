@@ -1,6 +1,6 @@
 /**
  * Interactive Charlie Munger page data, from charles-munger/ only.
- * Holding marks are transcribed from each company's「持有时长」section.
+ * Holding marks are read from parts/investments/spans.json.
  * Missing endpoints stay missing: no invented close year, price, or age.
  */
 import fs from "node:fs";
@@ -81,104 +81,54 @@ const ERAS = [
   { name: "卸任与告别", en: "Stepping back", span: "2020–2024", from: 2020, to: 2025 },
 ];
 
-const HOLDS = {
-  "wheeler-munger-co": {
-    status: "情况不明",
-    segments: [
-      {
-        start: 1962,
-        end: null,
-        flag: 2,
-        range: "1962 起",
-        note: "2020 与 2023 年信只写这一年成立合伙。结束年份和收益率都没写。",
-      },
-    ],
-  },
-  "blue-chip-stamps": {
-    status: "已退出",
-    segments: [
-      {
-        start: 1972,
-        end: 1983,
-        flag: 0,
-        range: "1972–1983",
-        note: "信里作为喜诗的买方出现，1983 年并入伯克希尔。芒格在蓝筹的法律职务，还没有核到官方文件。",
-      },
-    ],
-  },
-  "sees-candies": {
-    status: "持有中",
-    segments: [
-      {
-        start: 1972.01,
-        end: 2026,
-        flag: 0,
-        range: "1972-01-03 起，未见宣布出售",
-        note: "1991 年信写 1972 年 1 月 3 日由蓝筹买下控制权。此后信件没有宣布出售。右端是现在，不是一笔 2026 年的交易。",
-      },
-    ],
-  },
-  "berkshire-hathaway": {
-    status: "持有中",
-    segments: [
-      {
-        start: 1978,
-        end: 2023.91,
-        flag: 0,
-        range: "1978–2023-11-28",
-        note: "2021 年委托书写自 1978 年起任董事兼副主席。个人持股在 2021-03-03 有披露。去世之后股份如何处理，还没有同等披露。",
-      },
-    ],
-  },
-  "wesco-financial": {
-    status: "已退出",
-    segments: [
-      {
-        start: 1984,
-        end: 2011.48,
-        flag: 0,
-        range: "1984–2011-06-24",
-        note: "委托书：1984–2011 年任董事长兼首席执行官。2011-06-24 伯克希尔完成合并。更早的买入过程这里没有画。",
-      },
-    ],
-  },
-  "byd-company": {
-    status: "情况不明",
-    segments: [
-      {
-        start: 2008,
-        end: null,
-        flag: 2,
-        range: "2008 年信中的 10%",
-        note: "2008 年信写当时持有 10% 权益。买入价格、买入日、此后去向，以及芒格的具体角色，这封信都没写。",
-      },
-    ],
-  },
-  "daily-journal-corporation": {
-    status: "情况不明",
-    segments: [
-      {
-        start: 2020.17,
-        end: 2022.22,
-        flag: 2,
-        range: "2020-03-03–2022-03-22",
-        note: "只画出已写明的董事长身份：校方公告仍称董事长，到 2022-03-22 辞去该职。出任起点，和去世前是否仍是董事，没有写死。",
-      },
-    ],
-  },
-  "costco-wholesale": {
-    status: "情况不明",
-    segments: [
-      {
-        start: 2020.17,
-        end: 2021.17,
-        flag: 2,
-        range: "2020-03-03 与 2021 年委托书",
-        note: "这两处官方履历写他是董事。常见的「1997 年 1 月」没有从 Costco 或 SEC 原文核到，不画成任职起点。离任日期也没有。",
-      },
-    ],
-  },
-};
+function buildInvestmentsData() {
+  const spansPath = path.join(repoRoot, "charles-munger/parts/investments/spans.json");
+  const spansData = JSON.parse(fs.readFileSync(spansPath, "utf8"));
+  const files = listMd("charles-munger/parts/investments/companies");
+  const slugs = files.map((file) => path.posix.basename(file, ".md"));
+  const spanKeys = Object.keys(spansData);
+  const missing = slugs.filter((slug) => !spansData[slug]);
+  const extra = spanKeys.filter((slug) => !slugs.includes(slug));
+  if (missing.length || extra.length) {
+    throw new Error(`spans.json mismatch. missing=[${missing.join(", ")}] extra=[${extra.join(", ")}]`);
+  }
+  const investments = files.map((file) => {
+    const slug = path.posix.basename(file, ".md");
+    const hold = spansData[slug];
+    if (!hold || !Array.isArray(hold.segments) || hold.segments.length === 0) {
+      throw new Error(`Missing spans data for ${slug} — add it to charles-munger/parts/investments/spans.json`);
+    }
+    const parsed = parseFrontMatter(read(file));
+    if (parsed.data.status !== hold.status) {
+      throw new Error(`Status drift for ${slug}: file=${parsed.data.status} chart=${hold.status}`);
+    }
+    for (const seg of hold.segments) {
+      if (typeof seg.start !== "number" || !Number.isFinite(seg.start)) {
+        throw new Error(`Span for ${slug} is missing a numeric start`);
+      }
+      if (!(seg.end == null || (typeof seg.end === "number" && Number.isFinite(seg.end)))) {
+        throw new Error(`Span for ${slug} has an end that is neither a year nor an open end`);
+      }
+      if (![0, 1, 2].includes(seg.flag)) {
+        throw new Error(`Span for ${slug} has an unknown flag`);
+      }
+    }
+    const firstStart = Math.min(...hold.segments.map((seg) => seg.start));
+    return {
+      id: slug,
+      name: parsed.data.name_zh || slug,
+      nameEn: parsed.data.name_en || parsed.data.name_zh || slug,
+      status: hold.status,
+      statusEn: hold.status === "持有中" ? "Held" : hold.status === "已退出" ? "Exited" : "Unclear",
+      segments: hold.segments,
+      firstStart,
+    };
+  });
+  return {
+    count: investments.length,
+    investments: investments.sort((a, b) => a.firstStart - b.firstStart || a.name.localeCompare(b.name, "zh")),
+  };
+}
 
 function buildTimelineData() {
   const rel = "charles-munger/parts/timeline/timeline.md";
@@ -195,39 +145,6 @@ function buildTimelineData() {
       noteEn: inlineHtml(event.fields.enNote || ""),
       sourceHtml: event.fields.source ? `来源 ${inlineHtml(event.fields.source)}` : "",
     })),
-  };
-}
-
-function buildInvestmentsData() {
-  const files = listMd("charles-munger/parts/investments/companies");
-  const slugs = files.map((file) => path.posix.basename(file, ".md"));
-  const keys = Object.keys(HOLDS);
-  const missing = slugs.filter((slug) => !HOLDS[slug]);
-  const extra = keys.filter((slug) => !slugs.includes(slug));
-  if (missing.length || extra.length) {
-    throw new Error(`Munger hold marks mismatch. missing=[${missing.join(", ")}] extra=[${extra.join(", ")}]`);
-  }
-  const investments = files.map((file) => {
-    const slug = path.posix.basename(file, ".md");
-    const hold = HOLDS[slug];
-    const parsed = parseFrontMatter(read(file));
-    if (parsed.data.status !== hold.status) {
-      throw new Error(`Status drift for ${slug}: file=${parsed.data.status} chart=${hold.status}`);
-    }
-    const firstStart = Math.min(...hold.segments.map((seg) => seg.start));
-    return {
-      id: slug,
-      name: parsed.data.name_zh || slug,
-      nameEn: parsed.data.name_en || parsed.data.name_zh || slug,
-      status: hold.status,
-      statusEn: hold.status === "持有中" ? "Held" : hold.status === "已退出" ? "Exited" : "Unclear",
-      segments: hold.segments,
-      firstStart,
-    };
-  });
-  return {
-    count: investments.length,
-    investments: investments.sort((a, b) => a.firstStart - b.firstStart || a.name.localeCompare(b.name, "zh")),
   };
 }
 

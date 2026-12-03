@@ -44,6 +44,9 @@ const PEOPLE = [
     nameEn: "Warren Buffett",
     kickerZh: "沃伦·巴菲特与伯克希尔",
     kickerEn: "Warren Buffett and Berkshire Hathaway",
+    blurbZh: "伯克希尔的履历、投资、股东信与公开讲话。",
+    blurbEn: "Berkshire timeline, investments, shareholder letters, and public talks.",
+    cardAccent: "#FF6A13",
     accent: "#b8431f",
     portrait: "warren-buffett/assets/portraits/warren-buffett-2015-selectusa-cropped.jpg",
     portraitWidth: 818,
@@ -70,6 +73,11 @@ const PEOPLE = [
     nameEn: "Charles T. Munger",
     kickerZh: "查理·芒格、日报与 Wesco",
     kickerEn: "Charles Munger, the Daily Journal, and Wesco",
+    homeKickerZh: "查理·芒格与日报",
+    homeKickerEn: "Charles Munger and the Daily Journal",
+    blurbZh: "日报与 Wesco 的履历、投资、本人文字与公开讲话。",
+    blurbEn: "Daily Journal and Wesco: timeline, investments, his writings, and talks.",
+    cardAccent: "#00B8A9",
     accent: "#7B4DFF",
     portrait: "charles-munger/assets/portraits/charlie-munger-2010.jpg",
     portraitWidth: 1931,
@@ -182,8 +190,7 @@ try {
 ${opts.main}
 </main>
 <footer class="wrap foot">
-  <p>${bi("档案写在各人目录的 Markdown 里。", "The archive is the markdown in each person’s directory.")}</p>
-  <p><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://github.com/${REPO}">${REPO}</a></p>
+  <p><a href="${blob("LICENSE")}">CC BY 4.0</a> · <a href="https://github.com/${REPO}">${REPO}</a></p>
 </footer>
 <script src="${prefix}assets/site.js"></script>
 </body>
@@ -588,13 +595,16 @@ function homeCard(person, summary) {
         `<span class="home-chip" style="--chip:${["#FF6A13", "#FF2D78", "#7B4DFF", "#1E7BFF", "#00B8A9", "#FFB400", "#FF6A13"][index]}"><b>${n}</b> ${bi(zh, en)}</span>`,
     )
     .join("");
-  return `<a class="home-card" href="${person.id}/">
-<img src="assets/portraits/${path.posix.basename(person.portrait)}" alt="${escapeHtml(person.altZh)}" width="${person.portraitWidth}" height="${person.portraitHeight}">
+  const kickerZh = person.homeKickerZh || person.kickerZh;
+  const kickerEn = person.homeKickerEn || person.kickerEn;
+  return `<a class="home-card" href="${person.id}/" style="--card:${person.cardAccent}">
+<img src="assets/portraits/${path.posix.basename(person.portrait)}" alt="${escapeHtml(person.altZh)}" data-alt-zh="${escapeHtml(person.altZh)}" data-alt-en="${escapeHtml(person.altEn)}" width="${person.portraitWidth}" height="${person.portraitHeight}">
 <div>
-<p class="home-kicker">${bi(person.kickerZh, person.kickerEn)}</p>
+<p class="home-kicker">${bi(kickerZh, kickerEn)}</p>
 <h2>${bi(person.nameZh, person.nameEn)}</h2>
+<p class="home-blurb">${bi(person.blurbZh, person.blurbEn)}</p>
 <p class="home-chips">${chips}</p>
-<p class="home-go">${bi("进入", "Open")}</p>
+<p class="home-go">${bi("阅读", "Read")} →</p>
 </div>
 </a>`;
 }
@@ -606,7 +616,7 @@ function buildHome(summaries) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>人物图集 · People Atlas</title>
+<title>人物目录 · People Atlas</title>
 <link rel="canonical" href="${escapeHtml(canonical("/"))}">
 <link rel="icon" href="assets/favicon.svg">
 <script>
@@ -633,25 +643,31 @@ html[data-lang="en"] .en { display: inline; }
 .lang-toggle button[aria-pressed="true"] { background: #111; color: #fff; }
 .github-link { font-size: 13px; color: #111; font-weight: 600; text-decoration: none; opacity: 0.7; }
 .wrap { max-width: 1320px; margin: 0 auto; padding: 48px 24px 32px; }
+.page-kicker { margin: 0 0 8px; color: #7C3AED; font-size: 14px; font-weight: 600; }
 h1 { font-size: 42px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 12px; }
 .lead { max-width: 46rem; color: #333; margin: 0 0 28px; }
-.home-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; }
-.home-card { display: grid; grid-template-columns: 148px 1fr; gap: 18px; text-decoration: none; color: inherit; background: #fff; border: 1px solid #ececec; border-radius: 16px; padding: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
-.home-card img { width: 148px; height: 188px; object-fit: cover; border-radius: 12px; }
-.home-kicker { margin: 0 0 6px; color: #7C3AED; font-size: 13px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; }
-.home-card h2 { margin: 0 0 12px; font-size: 28px; letter-spacing: -0.02em; }
+.home-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 22px; }
+.home-card { display: grid; grid-template-columns: 148px 1fr; gap: 18px; text-decoration: none; color: inherit; background: #fff; border: 1px solid #e5e5e5; border-top: 4px solid var(--card, #FF6A13); border-radius: 16px; padding: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
+.home-card img { width: 148px; height: 188px; object-fit: cover; object-position: top; border-radius: 12px; }
+.home-kicker { margin: 0 0 6px; color: var(--card, #7C3AED); font-size: 13px; font-weight: 700; }
+.home-card h2 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.02em; }
+.home-blurb { margin: 0 0 12px; color: #333; font-size: 14px; line-height: 1.5; }
 .home-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
 .home-chip { background: var(--chip); color: #fff; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700; }
 .home-chip b { font-size: 14px; }
-.home-go { margin: 14px 0 0; font-weight: 800; color: #FF2D78; }
+.home-go { margin: 14px 0 0; font-weight: 800; color: var(--card, #FF6A13); }
 .foot { padding-top: 8px; color: #444; font-size: 14px; }
+.foot p { margin: 0; }
 .foot a { color: #1E7BFF; font-weight: 700; }
 @media (max-width: 900px) {
   .github-link { display: none; }
+  .header-row { gap: 12px; padding: 12px 16px; }
   .wrap { padding: 28px 16px; }
   h1 { font-size: 32px; }
-  .home-card { grid-template-columns: 1fr; }
+  .home-list { grid-template-columns: 1fr; }
+  .home-card { grid-template-columns: 140px 1fr; gap: 14px; align-items: start; }
   .home-card img { width: 140px; height: 176px; }
+  .home-card h2 { font-size: 24px; }
 }
 </style>
 </head>
@@ -668,13 +684,13 @@ h1 { font-size: 42px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 12p
   </div>
 </header>
 <main class="wrap">
-  <h1>${bi("人物图集", "People Atlas")}</h1>
-  <p class="lead">${bi("已经整理好的人物档案。现在有两位。", "The people collected so far. Two of them.")}</p>
+  <p class="page-kicker">People Atlas</p>
+  <h1>${bi("人物目录", "People")}</h1>
+  <p class="lead">${bi("沃伦·巴菲特与查理·芒格的公开履历、投资和文字，逐条注明出处。", "Public timelines, investments, and writings of Warren Buffett and Charles Munger, each note tied to a source.")}</p>
   <div class="home-list">${cards}</div>
 </main>
 <footer class="wrap foot">
-  <p>${bi("档案写在各人目录的 Markdown 里。", "The archive is the markdown in each person’s directory.")}</p>
-  <p><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://github.com/${REPO}">${REPO}</a></p>
+  <p><a href="https://github.com/${REPO}/blob/main/LICENSE">CC BY 4.0</a> · <a href="https://github.com/${REPO}">${REPO}</a></p>
 </footer>
 <script>
 const langButtons = { zh: document.getElementById('lang-zh'), en: document.getElementById('lang-en') };
@@ -684,6 +700,9 @@ function setLang(lang) {
   langButtons.zh.setAttribute('aria-pressed', lang === 'zh');
   langButtons.en.setAttribute('aria-pressed', lang === 'en');
   localStorage.setItem('atlas-lang', lang);
+  document.querySelectorAll('[data-alt-zh]').forEach((img) => {
+    img.alt = lang === 'en' ? img.dataset.altEn : img.dataset.altZh;
+  });
 }
 langButtons.zh.addEventListener('click', () => setLang('zh'));
 langButtons.en.addEventListener('click', () => setLang('en'));
@@ -791,13 +810,31 @@ function main() {
   assert(buffett.nodes === 151 && buffett.edges === 203, `Buffett network ${buffett.nodes}/${buffett.edges}`);
   assert(buffett.talks >= 40, `Buffett talks ${buffett.talks} (should be 33 meetings + interviews from INDEX.md)`);
   assert(buffett.lunches === 21, `Buffett lunches ${buffett.lunches} (21 original Power of One series, excluding 2026 Seat at the Table)`);
+  assert(homeHtml.includes("<title>人物目录 · People Atlas</title>"), "home title is not the catalog title");
+  assert(homeHtml.includes("沃伦·巴菲特与查理·芒格的公开履历、投资和文字，逐条注明出处。"), "home lede drifted");
+  assert(homeHtml.includes("Public timelines, investments, and writings of Warren Buffett and Charles Munger, each note tied to a source."), "home English lede drifted");
+  assert(homeHtml.includes("伯克希尔的履历、投资、股东信与公开讲话。"), "Buffett card blurb missing");
+  assert(homeHtml.includes("日报与 Wesco 的履历、投资、本人文字与公开讲话。"), "Munger card blurb missing");
+  assert(homeHtml.includes("查理·芒格与日报"), "Munger card kicker drifted");
+  assert(homeHtml.includes(">阅读<") && homeHtml.includes(">Read<"), "home entry is not 阅读 / Read");
+  assert(homeHtml.includes("--card:#FF6A13") && homeHtml.includes("--card:#00B8A9"), "home cards lost their distinct accents");
+  assert(!homeHtml.includes("人物图集"), "home still says 人物图集");
+  assert(!homeHtml.includes("已经整理好"), "home still uses the archive-status lede");
+  assert(!homeHtml.includes("进入"), "home still says 进入");
+  assert(!homeHtml.includes("档案写在"), "home still explains where the markdown lives");
+  assert(!homeHtml.includes("Markdown"), "home still mentions Markdown");
   assert(homeHtml.includes("warren-buffett/") && homeHtml.includes("charles-munger/"), "home is missing a person");
   assert(homeHtml.includes("yangwenmai/people-atlas"), "home footer lost the repository");
   assert(homeHtml.includes("CC BY 4.0"), "home footer lost the license");
+  assert((homeHtml.match(/CC BY 4\.0/g) || []).length === 1, "home footer is no longer a single license line");
   assert(!homeHtml.includes("buffett-atlas"), "home still mentions the old repository");
   assert(!homeHtml.includes("CONTRIBUTING"), "home still links the contributor guide");
   assert(!homeHtml.includes("生产环境"), "home still explains the production path");
   assert(!homeHtml.includes("#6e4426"), "home still uses the old brown");
+  assert(!homeHtml.includes("#b8431f") && !homeHtml.includes("#7c2d12"), "home still uses the paper-theme accent");
+  assert(mungerHtml.includes("1962 起"), "Munger spans lost the Wheeler mark");
+  assert(mungerHtml.includes("买入价格、买入日"), "Munger spans lost the BYD gap");
+  assert(mungerHtml.includes("1997 年 1 月"), "Munger spans lost the Costco caveat");
   assert(fs.existsSync(path.join(dist, "assets", "portraits", "charlie-munger-2010.jpg")), "Munger portrait was not copied");
   console.log(`Built ${dist}`);
   console.log(`production base ${PRODUCTION_BASE}`);

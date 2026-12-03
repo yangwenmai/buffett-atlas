@@ -98,6 +98,7 @@ export function bakePersonChrome(html, page) {
   if (page.includeLunches === false) {
     out = out.replace(/\s*<section class="section" id="lunches">[\s\S]*?<\/section>/, "");
     out = out.replace(/\s*<button data-section="lunches">[\s\S]*?<\/button>/, "");
+    out = out.replace('<div class="app-container">', '<div class="app-container scroll-tail">');
   }
   return out;
 }

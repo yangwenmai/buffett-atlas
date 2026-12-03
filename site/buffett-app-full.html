@@ -91,6 +91,9 @@ body {
   gap: 48px;
   align-items: start;
 }
+.app-container.scroll-tail {
+  padding-bottom: calc(100vh - 8rem);
+}
 .chapter-nav {
   position: sticky;
   top: 90px;
@@ -759,6 +762,9 @@ html[data-lang="en"] .en { display: inline; }
     grid-template-columns: 1fr;
     padding: 24px 18px;
     gap: 32px;
+  }
+  .app-container.scroll-tail {
+    padding-bottom: calc(100vh - 11rem);
   }
   .app-container > * { min-width: 0; max-width: 100%; }
   .section { scroll-margin-top: 148px; }
