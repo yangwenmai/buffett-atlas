@@ -1,0 +1,38 @@
+{
+  "benjamin-graham": {
+    "file": "benjamin-graham.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Benjamin_Graham_(1894-1976)_in_1950.jpg",
+    "license": "Public domain",
+    "credit": "佚名，1950 年。Public domain。Wikimedia Commons File:Benjamin Graham (1894-1976) in 1950.jpg"
+  },
+  "bill-gates": {
+    "file": "bill-gates.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bill_Gates_2017_(cropped).jpg",
+    "license": "CC BY 3.0 de",
+    "credit": "Kuhlmann / MSC，2017 年慕尼黑安全会议。CC BY 3.0 de。Wikimedia Commons File:Bill Gates 2017 (cropped).jpg"
+  },
+  "charlie-munger": {
+    "file": "charlie-munger.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Charlie_Munger_2.jpg",
+    "license": "CC BY 2.0",
+    "credit": "Nick Webb，2010-05-05。CC BY 2.0。原发布于 Flickr 4588663010，经 Wikimedia Commons File:Charlie Munger 2.jpg。本文件与 charles-munger/assets/portraits/charlie-munger-2010.jpg 为同一张，未裁切。"
+  },
+  "howard-g-buffett": {
+    "file": "howard-g-buffett.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Howard_Graham_Buffett.jpg",
+    "license": "Public domain",
+    "credit": "美国国务院，2011-10-24，华盛顿。Public domain。Wikimedia Commons File:Howard Graham Buffett.jpg"
+  },
+  "katharine-graham": {
+    "file": "katharine-graham.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Katharine_Graham_927-9432_(cropped).jpg",
+    "license": "CC0",
+    "credit": "Anefo / 荷兰国家档案馆。CC0。Wikimedia Commons File:Katharine Graham 927-9432 (cropped).jpg"
+  },
+  "thomas-murphy": {
+    "file": "thomas-murphy.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Thomas_Murphy_Capital_Cities_Communications,_New_York_City.jpg",
+    "license": "Public domain",
+    "credit": "Bernard Gotfryd，1985-03-18，美国国会图书馆。Public domain。Wikimedia Commons File:Thomas Murphy Capital Cities Communications, New York City.jpg"
+  }
+}
