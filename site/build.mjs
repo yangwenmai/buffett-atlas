@@ -808,7 +808,7 @@ function main() {
   assert(buffett.letters === 29, `Buffett letters ${buffett.letters}`);
   assert(buffett.people === 20, `Buffett people ${buffett.people}`);
   assert(buffett.nodes === 151 && buffett.edges === 203, `Buffett network ${buffett.nodes}/${buffett.edges}`);
-  assert(buffett.talks >= 40, `Buffett talks ${buffett.talks} (should be 33 meetings + interviews from INDEX.md)`);
+  assert(buffett.talks === 42, `Buffett talks ${buffett.talks}, expected 42`);
   assert(buffett.lunches === 21, `Buffett lunches ${buffett.lunches} (21 original Power of One series, excluding 2026 Seat at the Table)`);
   assert(homeHtml.includes("<title>人物目录 · People Atlas</title>"), "home title is not the catalog title");
   assert(homeHtml.includes("沃伦·巴菲特与查理·芒格的公开履历、投资和文字，逐条注明出处。"), "home lede drifted");
