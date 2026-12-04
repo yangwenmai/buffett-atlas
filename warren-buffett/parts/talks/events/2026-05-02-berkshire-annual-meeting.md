@@ -7,7 +7,7 @@
   - [上午场](https://buffett.cnbc.com/video/2026/05/04/morning-session---2026-meeting.html)（档案说明：首席执行官阿贝尔与保险负责人贾殷回答问题）
   - [下午场](https://buffett.cnbc.com/video/2026/05/04/afternoon-session---2026-meeting.html)（档案说明：阿贝尔与 BNSF 的 Katie Farmer、NetJets 的 Adam Johnson 一同出场）
   - [精华剪辑](https://buffett.cnbc.com/video/2026/05/04/2026-annual-meeting-highlight-reel.html)
-- 其他一手出处（如官方逐字稿）：同一档案的同步逐字稿。本条第一稿未能从已抓取的上午场页面抽出完整逐字稿，故不摘巴菲特当场的原话。会议日程与提问安排见伯克希尔 [2026 股东指南](https://www.berkshirehathaway.com/meet01/visguide2026.pdf)。同日另有 Becky Quick 对主席巴菲特的访谈，见 [2026-05-02-cnbc-interview-chair.md](2026-05-02-cnbc-interview-chair.md)。
+- 其他一手出处（如官方逐字稿）：同一档案的同步逐字稿。上午场页面未见完整逐字稿，故不摘巴菲特当场的原话。会议日程与提问安排见伯克希尔 [2026 股东指南](https://www.berkshirehathaway.com/meet01/visguide2026.pdf)。同日另有 Becky Quick 对主席巴菲特的访谈，见 [2026-05-02-cnbc-interview-chair.md](2026-05-02-cnbc-interview-chair.md)。
 - 整理状态：已有要点（巴菲特场内简短发言尚未摘句）
 
 ## 这一场是什么

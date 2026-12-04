@@ -9,7 +9,7 @@
 
 ## 这一场是什么
 
-1994 年在南加州大学的讲话，通行标题为 *A Lesson on Elementary, Worldly Wisdom As It Relates to Investment Management and Business*。这是芒格被引用最多的公开讲话之一。文稿整理见 `parts/letters/essays/1994-worldly-wisdom.md`。
+1994 年在南加州大学的讲话，通行标题为 *A Lesson on Elementary, Worldly Wisdom As It Relates to Investment Management and Business*。这是芒格被引用最多的公开讲话之一。文稿见[同题条目](../../letters/essays/1994-worldly-wisdom.md)。
 
 ## 要点
 

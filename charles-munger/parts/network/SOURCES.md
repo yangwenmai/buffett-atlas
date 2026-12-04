@@ -5,7 +5,7 @@
 - 伯克希尔 2021 年委托书：https://www.berkshirehathaway.com/2021ProxyStmt.pdf
 - 伯克希尔新闻稿：2023-11-28 https://berkshirehathaway.com/news/nov2823.pdf ；2011-06-24 https://berkshirehathaway.com/news/jun2411.pdf
 - 股东信：1978、1991、2008、2020、2023；2014 年芒格专信
-- Wesco 致股东信 1997–2009（已通读开篇的年份见 `parts/letters/INDEX.md`）
+- Wesco 致股东信 1997–2009（已通读开篇的年份见文稿索引）
 - Daily Journal Corporation Form 8-K（2022-03-22）：https://www.sec.gov/Archives/edgar/data/783412/000143774922007289/djco20220325_8k.htm
 - Munger, Tolles & Olson 纪念文：https://www.mto.com/news/in-memoriam-charlie-munger-1924-2023/
 - Caltech 2020-03-03 杰出校友奖公告

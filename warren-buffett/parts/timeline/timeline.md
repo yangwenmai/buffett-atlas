@@ -1,12 +1,6 @@
 # 沃伦·巴菲特人生履历时间线
 
-第一稿。只收已核到来源的公开节点，不是逐日日记。正文为中文；本人著名原话保留英文，并附中文译文。年份、数字和引语均来自伯克希尔官方信件、官方新闻稿，或巴菲特本人署名文字。若一条事实只见于二手叙述，会在说明里标明，并仍给出网址。不编造日期、引语或数字。
-
-官方新闻稿和信末署期按发布地（多为美国奥马哈或信中写明的当地日期）照录，不把只有日历日期的公告强行换算成亚洲/上海日期。带时区的时刻会另标亚洲/上海。
-
-投资交易的细目见 `parts/investments/`，股东信整理见 `parts/letters/`，人物关系见 `parts/people/`，慈善午餐见 `parts/lunches/`。
-
----
+只收录已核到来源的公开节点，不是逐日日记。日期按来源所记，不另行换算。二手叙述会标明，并给出网址。
 
 ### 1930-08-30
 
@@ -107,7 +101,7 @@
 ### 1972 初
 
 - 事件：蓝筹邮票公司以 2,500 万美元买入喜诗糖果
-- 说明：1983 年股东信写：Blue Chip Stamps bought See’s early in 1972 for $25 million, at which time See’s had about $8 million of net tangible assets. … See’s was earning about $2 million after tax at the time.（蓝筹邮票在 1972 年初以 2,500 万美元买入喜诗，当时喜诗约有 800 万美元净有形资产。……喜诗当时的税后利润大约是 200 万美元。）这是他后来反复用来说明“精彩生意”的经典案例：回报主要不是来自存货和厂房，而是来自消费者多年愉快体验形成的声誉。详细投资档案见 `parts/investments/`。
+- 说明：1983 年股东信写：Blue Chip Stamps bought See’s early in 1972 for $25 million, at which time See’s had about $8 million of net tangible assets. … See’s was earning about $2 million after tax at the time.（蓝筹邮票在 1972 年初以 2,500 万美元买入喜诗，当时喜诗约有 800 万美元净有形资产。……喜诗当时的税后利润大约是 200 万美元。）这是他后来反复用来说明“精彩生意”的经典案例：回报主要不是来自存货和厂房，而是来自消费者多年愉快体验形成的声誉。
 - 来源：[1983 年股东信](https://berkshirehathaway.com/letters/1983.html)；相关回顾亦见 [1991 年股东信](https://berkshirehathaway.com/letters/1991.html)
 
 ### 1973
@@ -191,8 +185,8 @@
 ### 2000
 
 - 事件：开始为旧金山 GLIDE Foundation 拍卖慈善午餐
-- 说明：GLIDE 与 eBay 后来的官方说明写，这场后来称为 Power of One 的拍卖由已故的 Susie Buffett 构想，2000 年首办；最初是现场拍卖，得标价 25,000 美元，收益全部归 GLIDE。精确拍卖日尚未用当年公告核实。2003 年起改到 eBay。巴菲特本人主持的系列在 2022 年终场结束，细目见 lunches 专栏。
-- 来源：[GLIDE 2022-06-17 终场新闻稿](https://www.glide.org/press-releases/glide-ebay-and-warren-buffett-celebrate-the-grand-finale-power-of-one-charity-auction-lunch-with-record-breaking-winning-bid/)；[GLIDE 2024 年沿革页](https://www.glide.org/2024-power-of-one-auction-passes-the-torch/)；整理见 [parts/lunches/INDEX.md](../lunches/INDEX.md)、[2000 年专文](../lunches/auctions/2000.md)
+- 说明：GLIDE 与 eBay 后来的官方说明写，这场后来称为 Power of One 的拍卖由已故的 Susie Buffett 构想，2000 年首办；最初是现场拍卖，得标价 25,000 美元，收益全部归 GLIDE。精确拍卖日尚未用当年公告核实。2003 年起改到 eBay。巴菲特本人主持的系列在 2022 年终场结束。
+- 来源：[GLIDE 2022-06-17 终场新闻稿](https://www.glide.org/press-releases/glide-ebay-and-warren-buffett-celebrate-the-grand-finale-power-of-one-charity-auction-lunch-with-record-breaking-winning-bid/)；[GLIDE 2024 年沿革页](https://www.glide.org/2024-power-of-one-auction-passes-the-torch/)；整理见[慈善午餐索引](../lunches/INDEX.md)、[2000 年专文](../lunches/auctions/2000.md)
 
 ### 2006-06-26
 
@@ -233,7 +227,7 @@
 ### 2011-09-12
 
 - 事件：宣布泰德·韦施勒将于 2012 年初加入伯克希尔任投资经理
-- 说明：官方公告宣布第二位投资经理：当时 50 岁、来自弗吉尼亚州夏洛茨维尔的 Ted Weschler 将结束自己的基金，于 2012 年初加入，与 2010 年加入的托德·库姆斯一起工作。公告本身不提慈善午餐。GLIDE 后来的沿革页写，韦施勒是 2010 年和 2011 年 Power of One 拍卖的得主，当时要求匿名，2011 年加入伯克希尔前后，这一参与才被公开。身份披露见《财富》Carol Loomis 的报道及 CNBC 转述，细目见 lunches 专栏与人物档案。
+- 说明：官方公告宣布第二位投资经理：当时 50 岁、来自弗吉尼亚州夏洛茨维尔的 Ted Weschler 将结束自己的基金，于 2012 年初加入，与 2010 年加入的托德·库姆斯一起工作。公告本身不提慈善午餐。GLIDE 后来的沿革页写，韦施勒是 2010 年和 2011 年 Power of One 拍卖的得主，当时要求匿名，2011 年加入伯克希尔前后，这一参与才被公开。身份披露见《财富》Carol Loomis 的报道及 CNBC 转述。
 - 来源：[2011-09-12 公告](https://www.berkshirehathaway.com/news/sep1211.pdf)；[GLIDE 2024 年沿革页](https://www.glide.org/2024-power-of-one-auction-passes-the-torch/)；[CNBC 2011-09-12，转述 Loomis / Fortune](https://www.cnbc.com/2011/09/12/53m-dinners-with-warren-buffett-lead-to-dream-job-for-money-manager.html)；[韦施勒档案](../people/profiles/ted-weschler.md)；[2010 年](../lunches/auctions/2010.md)、[2011 年](../lunches/auctions/2011.md) 午餐专文
 
 ### 2013

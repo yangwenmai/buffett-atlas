@@ -1,6 +1,6 @@
 # 巴菲特慈善午餐（GLIDE Power of One）
 
-本页是 `parts/lunches/` 的主入口。2000 年至 2022 年，沃伦·巴菲特（Warren Buffett）为旧金山 GLIDE Foundation 拍卖与他共进一餐的机会，后来多称为 Power of One Charity Auction Lunch。单场整理在 `auctions/`。2026 年另有一场受该传统启发、但官方明确「独立举办」的合作拍卖，不计入原系列的 21 场，见文末与 [2026 年专文](auctions/2026-seat-at-the-table.md)。
+2000 年至 2022 年，沃伦·巴菲特（Warren Buffett）为旧金山 GLIDE Foundation 拍卖与他共进一餐的机会，后来多称为 Power of One Charity Auction Lunch。2026 年另有一场受该传统启发、但官方明确独立举办的合作拍卖，不计入原系列的 21 场，见文末与 [2026 年专文](auctions/2026-seat-at-the-table.md)。
 
 **时点：** 材料核到 2026 年 12 月 2 日（Asia/Shanghai）。不编造成交价、得主姓名或用餐日期。
 

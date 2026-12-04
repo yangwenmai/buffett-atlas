@@ -1,12 +1,6 @@
 # 查理·芒格人生履历时间线
 
-第一稿。只收已核到来源的公开节点，不是逐日日记。正文为中文，并附对应英文（`Event` / `Note`），便于页面切换语言。本人著名原话保留英文，并附中文译文。年份、数字和引语均来自芒格署名信件、监管披露、当事机构官方新闻稿，或巴菲特在伯克希尔股东信中的亲笔叙述（使用时标明叙述者）。若一条事实只见于二手叙述，会在说明里标明，并仍给出网址。不编造日期、引语或数字。
-
-官方新闻稿和信末署期按发布地照录。去世地点：伯克希尔官方新闻稿只写 “a California hospital”（一家加州医院），不把报社或讣告里更具体的城市写成定论。
-
-投资交易的细目见 `parts/investments/`，芒格本人的文稿见 `parts/letters/`，人物关系见 `parts/people/`。
-
----
+只收录已核到来源的公开节点，不是逐日日记。日期按来源所记。去世地点以伯克希尔新闻稿为准：一家加州医院。
 
 ### 1924-01-01
 
@@ -180,8 +174,8 @@
 
 - 事件：为伯克希尔五十周年撰写《副主席的想法——过去与未来》
 - Event: Wrote "Vice Chairman's Thoughts -- Past and Future" for Berkshire's 50th anniversary
-- 说明：这封信是芒格本人署名、写给伯克希尔股东的专信，开头写：I closely watched the 50-year history of Berkshire's uncommon success under Warren Buffett.（我近距离观察了伯克希尔在沃伦·巴菲特领导下五十年不寻常的成功。）信中说明他打算独立补充巴菲特的纪念文字，并列举「伯克希尔体系」的管理原则。这是本库「文稿」部分收录的伯克希尔文件，因为它是芒格自己写的，而不是年度股东信。整理见 `parts/letters/essays/2014-vice-chairmans-thoughts.md`。
-- Note: This is a special letter to Berkshire shareholders signed by Munger himself. It opens: "I closely watched the 50-year history of Berkshire's uncommon success under Warren Buffett." He says he will independently supplement whatever celebratory comment comes from Buffett, and he sets out the policies of "the Berkshire system." It belongs in this atlas's letters section because it is Munger's own writing, not the annual shareholder letter. Notes are in `parts/letters/essays/2014-vice-chairmans-thoughts.md`.
+- 说明：这封信是芒格本人署名、写给伯克希尔股东的专信，开头写：I closely watched the 50-year history of Berkshire's uncommon success under Warren Buffett.（我近距离观察了伯克希尔在沃伦·巴菲特领导下五十年不寻常的成功。）信中说明他打算独立补充巴菲特的纪念文字，并列举「伯克希尔体系」的管理原则。这封信收在文稿里，因为它是芒格自己写的，而不是年度股东信。见[《副主席的想法》](../letters/essays/2014-vice-chairmans-thoughts.md)。
+- Note: This is a special letter to Berkshire shareholders signed by Munger himself. It opens: "I closely watched the 50-year history of Berkshire's uncommon success under Warren Buffett." He says he will independently supplement whatever celebratory comment comes from Buffett, and he sets out the policies of "the Berkshire system." It is filed with his writings because it is Munger's own writing, not the annual shareholder letter. See [Vice Chairman's Thoughts](../letters/essays/2014-vice-chairmans-thoughts.md).
 - 来源：[Vice Chairman's Thoughts – Past and Future](https://www.berkshirehathaway.com/SpecialLetters/CTM%20past%20present%20future%202014.pdf)
 
 ### 2020-03-03
